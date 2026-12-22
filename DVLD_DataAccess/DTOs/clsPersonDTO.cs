@@ -4,7 +4,7 @@ namespace DVLD_DataAccess.DTOs
 {
     public class clsPersonDTO
     {
-        public int? ID { set; get; }
+        public int? Id { set; get; }
 
         public string NationalNumber { set; get; }
 

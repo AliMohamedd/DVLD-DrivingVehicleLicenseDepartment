@@ -33,7 +33,7 @@ namespace DVLD_DataAccess.Data
                             {
                                 personDTO = new clsPersonDTO();
 
-                                personDTO.ID = iD;
+                                personDTO.Id = iD;
                                 personDTO.NationalNumber = reader["NationalNo"].ToString();
                                 personDTO.FirstName = reader["FirstName"].ToString();
                                 personDTO.SecondName = reader["SecondName"].ToString();
@@ -96,7 +96,7 @@ namespace DVLD_DataAccess.Data
                                 personDTO = new clsPersonDTO();
 
                                 personDTO.NationalNumber = nationalNumber;
-                                personDTO.ID = (int)reader["PersonID"];
+                                personDTO.Id = (int)reader["PersonID"];
                                 personDTO.FirstName = reader["FirstName"].ToString();
                                 personDTO.SecondName = reader["SecondName"].ToString();
                                 personDTO.LastName = reader["LastName"].ToString();
@@ -221,7 +221,7 @@ namespace DVLD_DataAccess.Data
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@PersonID", personDTO.ID);
+                        command.Parameters.AddWithValue("@PersonID", personDTO.Id);
                         command.Parameters.AddWithValue("@nationalNumber", personDTO.NationalNumber);
                         command.Parameters.AddWithValue("@firstName", personDTO.FirstName);
                         command.Parameters.AddWithValue("@secondName", personDTO.SecondName);
