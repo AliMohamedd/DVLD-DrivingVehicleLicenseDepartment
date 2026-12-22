@@ -46,7 +46,7 @@ namespace DVLD_Business
 
         public int? NationalityCountryID { set; get; }
 
-        //public clsCountry countryInfo;
+        public clsCountry countryInfo;
 
         public string ImagePath { set; get; }
 
@@ -82,9 +82,9 @@ namespace DVLD_Business
             this.Address = personDTO.Address;
             this.Phone = personDTO.Phone;
             this.Email = personDTO.Email;
-            //this.nationalityCountryID = personDTO.nationalityCountryID;
+            this.NationalityCountryID = personDTO.NationalityCountryID;
             this.ImagePath = personDTO.ImagePath;
-            //this.countryInfo = clsCountry.Find(nationalityCountryID);
+            this.countryInfo = clsCountry.Find((int)this.NationalityCountryID);
 
             _Mode = enMode.Update;
         }
@@ -148,7 +148,7 @@ namespace DVLD_Business
                     if (_AddNewPerson())
                     {
                         _Mode = enMode.Update;
-                        //countryInfo = clsCountry.Find(nationalityCountryID);
+                        countryInfo = clsCountry.Find((int)this.NationalityCountryID);
                         return true;
                     }
                     else
@@ -158,7 +158,7 @@ namespace DVLD_Business
                 case enMode.Update:
                     if (_UpdatePerson())
                     {
-                        //countryInfo = clsCountry.Find(nationalityCountryID);
+                        countryInfo = clsCountry.Find((int)this.NationalityCountryID);
                         return true;
                     }
                     else
