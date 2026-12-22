@@ -1,37 +1,33 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace DVLD_DataAccess.DTOs
 {
     public class clsPersonDTO
     {
-        public int ID { set; get; }
+        public int? ID { set; get; }
 
-        public string nationalNumber { set; get; }
+        public string NationalNumber { set; get; }
 
-        public string firstName { set; get; }
+        public string FirstName { set; get; }
 
-        public string secondName { set; get; }
+        public string SecondName { set; get; }
 
-        public string thirdName { set; get; }
+        public string ThirdName { set; get; }
 
-        public string lastName { set; get; }
+        public string LastName { set; get; }
 
-        public DateTime dateOfBirth { set; get; }
+        public DateTime? DateOfBirth { set; get; }
 
-        public byte gendor { set; get; }
+        public byte? Gendor { set; get; }
 
-        public string address { set; get; }
+        public string Address { set; get; }
 
-        public string phone { set; get; }
+        public string Phone { set; get; }
 
-        public string email { set; get; }
+        public string Email { set; get; }
 
-        public int nationalityCountryID { set; get; }
+        public int? NationalityCountryID { set; get; }
 
-        public string imagePath { set; get; }
+        public string ImagePath { set; get; }
     }
 }

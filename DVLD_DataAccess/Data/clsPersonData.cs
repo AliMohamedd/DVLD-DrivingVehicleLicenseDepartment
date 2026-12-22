@@ -34,31 +34,31 @@ namespace DVLD_DataAccess.Data
                                 personDTO = new clsPersonDTO();
 
                                 personDTO.ID = iD;
-                                personDTO.nationalNumber = reader["NationalNo"].ToString();
-                                personDTO.firstName = reader["FirstName"].ToString();
-                                personDTO.secondName = reader["SecondName"].ToString();
-                                personDTO.lastName = reader["LastName"].ToString();
-                                personDTO.dateOfBirth = (DateTime)reader["DateOfBirth"];
-                                personDTO.gendor = (byte)reader["Gendor"];
-                                personDTO.address = reader["Address"].ToString();
-                                personDTO.phone = reader["Phone"].ToString();
-                                personDTO.nationalityCountryID = (int)reader["NationalityCountryID"];
+                                personDTO.NationalNumber = reader["NationalNo"].ToString();
+                                personDTO.FirstName = reader["FirstName"].ToString();
+                                personDTO.SecondName = reader["SecondName"].ToString();
+                                personDTO.LastName = reader["LastName"].ToString();
+                                personDTO.DateOfBirth = (DateTime)reader["DateOfBirth"];
+                                personDTO.Gendor = (byte)reader["Gendor"];
+                                personDTO.Address = reader["Address"].ToString();
+                                personDTO.Phone = reader["Phone"].ToString();
+                                personDTO.NationalityCountryID = (int)reader["NationalityCountryID"];
 
 
                                 if (reader["ThirdName"] != DBNull.Value)
-                                    personDTO.thirdName = reader["ThirdName"].ToString();
+                                    personDTO.ThirdName = reader["ThirdName"].ToString();
                                 else
-                                    personDTO.thirdName = "";
+                                    personDTO.ThirdName = "";
 
                                 if (reader["Email"] != DBNull.Value)
-                                    personDTO.email = reader["Email"].ToString();
+                                    personDTO.Email = reader["Email"].ToString();
                                 else
-                                    personDTO.email = "";
+                                    personDTO.Email = "";
 
                                 if (reader["ImagePath"] != DBNull.Value)
-                                    personDTO.imagePath = reader["ImagePath"].ToString();
+                                    personDTO.ImagePath = reader["ImagePath"].ToString();
                                 else
-                                    personDTO.imagePath = "";
+                                    personDTO.ImagePath = "";
                             }
                         }
                     }
@@ -95,31 +95,31 @@ namespace DVLD_DataAccess.Data
                             {
                                 personDTO = new clsPersonDTO();
 
-                                personDTO.nationalNumber = nationalNumber;
+                                personDTO.NationalNumber = nationalNumber;
                                 personDTO.ID = (int)reader["PersonID"];
-                                personDTO.firstName = reader["FirstName"].ToString();
-                                personDTO.secondName = reader["SecondName"].ToString();
-                                personDTO.lastName = reader["LastName"].ToString();
-                                personDTO.dateOfBirth = (DateTime)reader["DateOfBirth"];
-                                personDTO.gendor = (byte)reader["Gendor"];
-                                personDTO.address = reader["Address"].ToString();
-                                personDTO.phone = reader["Phone"].ToString();
-                                personDTO.nationalityCountryID = (int)reader["NationalityCountryID"];
+                                personDTO.FirstName = reader["FirstName"].ToString();
+                                personDTO.SecondName = reader["SecondName"].ToString();
+                                personDTO.LastName = reader["LastName"].ToString();
+                                personDTO.DateOfBirth = (DateTime)reader["DateOfBirth"];
+                                personDTO.Gendor = (byte)reader["Gendor"];
+                                personDTO.Address = reader["Address"].ToString();
+                                personDTO.Phone = reader["Phone"].ToString();
+                                personDTO.NationalityCountryID = (int)reader["NationalityCountryID"];
 
                                 if (reader["ThirdName"] != DBNull.Value)
-                                    personDTO.thirdName = reader["ThirdName"].ToString();
+                                    personDTO.ThirdName = reader["ThirdName"].ToString();
                                 else
-                                    personDTO.thirdName = "";
+                                    personDTO.ThirdName = "";
 
                                 if (reader["Email"] != DBNull.Value)
-                                    personDTO.email = reader["Email"].ToString();
+                                    personDTO.Email = reader["Email"].ToString();
                                 else
-                                    personDTO.email = "";
+                                    personDTO.Email = "";
 
                                 if (reader["ImagePath"] != DBNull.Value)
-                                    personDTO.imagePath = reader["ImagePath"].ToString();
+                                    personDTO.ImagePath = reader["ImagePath"].ToString();
                                 else
-                                    personDTO.imagePath = "";
+                                    personDTO.ImagePath = "";
                             }
                         }
                     }
@@ -151,30 +151,30 @@ namespace DVLD_DataAccess.Data
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@nationalNumber", personDTO.nationalNumber);
-                        command.Parameters.AddWithValue("@firstName", personDTO.firstName);
-                        command.Parameters.AddWithValue("@secondName", personDTO.secondName);
-                        command.Parameters.AddWithValue("@lastName", personDTO.lastName);
-                        command.Parameters.AddWithValue("@dateOfBirth", personDTO.dateOfBirth);
-                        command.Parameters.AddWithValue("@gendor", personDTO.gendor);
-                        command.Parameters.AddWithValue("@address", personDTO.address);
-                        command.Parameters.AddWithValue("@phone", personDTO.phone);
-                        command.Parameters.AddWithValue("@nationalityCountryID", personDTO.nationalityCountryID);
+                        command.Parameters.AddWithValue("@nationalNumber", personDTO.NationalNumber);
+                        command.Parameters.AddWithValue("@firstName", personDTO.FirstName);
+                        command.Parameters.AddWithValue("@secondName", personDTO.SecondName);
+                        command.Parameters.AddWithValue("@lastName", personDTO.LastName);
+                        command.Parameters.AddWithValue("@dateOfBirth", personDTO.DateOfBirth);
+                        command.Parameters.AddWithValue("@gendor", personDTO.Gendor);
+                        command.Parameters.AddWithValue("@address", personDTO.Address);
+                        command.Parameters.AddWithValue("@phone", personDTO.Phone);
+                        command.Parameters.AddWithValue("@nationalityCountryID", personDTO.NationalityCountryID);
 
-                        if (string.IsNullOrEmpty(personDTO.thirdName))
+                        if (string.IsNullOrEmpty(personDTO.ThirdName))
                             command.Parameters.AddWithValue("@thirdName", System.DBNull.Value);
                         else
-                            command.Parameters.AddWithValue("@thirdName", personDTO.thirdName);
+                            command.Parameters.AddWithValue("@thirdName", personDTO.ThirdName);
 
-                        if (string.IsNullOrEmpty(personDTO.email))
+                        if (string.IsNullOrEmpty(personDTO.Email))
                             command.Parameters.AddWithValue("@email", DBNull.Value);
                         else
-                            command.Parameters.AddWithValue("@email", personDTO.email);
+                            command.Parameters.AddWithValue("@email", personDTO.Email);
 
-                        if (string.IsNullOrEmpty(personDTO.imagePath))
+                        if (string.IsNullOrEmpty(personDTO.ImagePath))
                             command.Parameters.AddWithValue("@imagePath", DBNull.Value);
                         else
-                            command.Parameters.AddWithValue("@imagePath", personDTO.imagePath);
+                            command.Parameters.AddWithValue("@imagePath", personDTO.ImagePath);
 
                         connection.Open();
 
@@ -222,30 +222,30 @@ namespace DVLD_DataAccess.Data
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@PersonID", personDTO.ID);
-                        command.Parameters.AddWithValue("@nationalNumber", personDTO.nationalNumber);
-                        command.Parameters.AddWithValue("@firstName", personDTO.firstName);
-                        command.Parameters.AddWithValue("@secondName", personDTO.secondName);
-                        command.Parameters.AddWithValue("@lastName", personDTO.lastName);
-                        command.Parameters.AddWithValue("@dateOfBirth", personDTO.dateOfBirth);
-                        command.Parameters.AddWithValue("@gendor", personDTO.gendor);
-                        command.Parameters.AddWithValue("@address", personDTO.address);
-                        command.Parameters.AddWithValue("@phone", personDTO.phone);
-                        command.Parameters.AddWithValue("@nationalityCountryID", personDTO.nationalityCountryID);
+                        command.Parameters.AddWithValue("@nationalNumber", personDTO.NationalNumber);
+                        command.Parameters.AddWithValue("@firstName", personDTO.FirstName);
+                        command.Parameters.AddWithValue("@secondName", personDTO.SecondName);
+                        command.Parameters.AddWithValue("@lastName", personDTO.LastName);
+                        command.Parameters.AddWithValue("@dateOfBirth", personDTO.DateOfBirth);
+                        command.Parameters.AddWithValue("@gendor", personDTO.Gendor);
+                        command.Parameters.AddWithValue("@address", personDTO.Address);
+                        command.Parameters.AddWithValue("@phone", personDTO.Phone);
+                        command.Parameters.AddWithValue("@nationalityCountryID", personDTO.NationalityCountryID);
 
-                        if (string.IsNullOrEmpty(personDTO.thirdName))
+                        if (string.IsNullOrEmpty(personDTO.ThirdName))
                             command.Parameters.AddWithValue("@thirdName", System.DBNull.Value);
                         else
-                            command.Parameters.AddWithValue("@thirdName", personDTO.thirdName);
+                            command.Parameters.AddWithValue("@thirdName", personDTO.ThirdName);
 
-                        if (string.IsNullOrEmpty(personDTO.email))
+                        if (string.IsNullOrEmpty(personDTO.Email))
                             command.Parameters.AddWithValue("@email", DBNull.Value);
                         else
-                            command.Parameters.AddWithValue("@email", personDTO.email);
+                            command.Parameters.AddWithValue("@email", personDTO.Email);
 
-                        if (string.IsNullOrEmpty(personDTO.imagePath))
+                        if (string.IsNullOrEmpty(personDTO.ImagePath))
                             command.Parameters.AddWithValue("@imagePath", DBNull.Value);
                         else
-                            command.Parameters.AddWithValue("@imagePath", personDTO.imagePath);
+                            command.Parameters.AddWithValue("@imagePath", personDTO.ImagePath);
 
                         connection.Open();
 
