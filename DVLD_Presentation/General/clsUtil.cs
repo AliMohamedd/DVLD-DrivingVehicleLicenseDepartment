@@ -74,6 +74,32 @@ namespace DVLD_Presentation.General
             pictureBox.Invalidate();
         }
 
+        public static System.Drawing.Image CropImageToSquare(System.Drawing.Image originalImage, int size)
+        {
+            int cropSize = Math.Min(originalImage.Width, originalImage.Height);
+
+            int x = (originalImage.Width - cropSize) / 2;
+            int y = (originalImage.Height - cropSize) / 2;
+
+            Bitmap croppedImage = new Bitmap(size, size);
+
+            using (Graphics g = Graphics.FromImage(croppedImage))
+            {
+                g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+                g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
+
+                g.DrawImage(
+                    originalImage,
+                    new Rectangle(0, 0, size, size),
+                    new Rectangle(x, y, cropSize, cropSize),
+                    GraphicsUnit.Pixel
+                );
+            }
+
+            return croppedImage;
+        }
+
         public static string GenerateGUID()
         {
 
