@@ -124,7 +124,10 @@ namespace DVLD_Presentation.People.Controls
 
         private void lnklblEditPersonInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            frmAddUpdatePerson frm 
+            frmAddUpdatePerson frm = new frmAddUpdatePerson(_PersonID);
+            frm.ShowDialog();
+
+            LoadPersonInfo(_PersonID);
         }
     }
 }

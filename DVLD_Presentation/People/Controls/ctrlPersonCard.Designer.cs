@@ -73,6 +73,7 @@
             // 
             // gbPersonInformation
             // 
+            this.gbPersonInformation.BackColor = System.Drawing.Color.White;
             this.gbPersonInformation.Controls.Add(this.lnklblEditPersonInfo);
             this.gbPersonInformation.Controls.Add(this.pbPersonImage);
             this.gbPersonInformation.Controls.Add(this.pbIconCountry);
