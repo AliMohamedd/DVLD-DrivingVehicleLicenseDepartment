@@ -85,6 +85,7 @@ namespace DVLD_Presentation.People.Controls
         {
             lnklblEditPersonInfo.Visible = true;
 
+            _PersonID = (int)_Person.Id;
             lblPersonIdValue.Text = _Person.Id.ToString();
             lblNameValue.Text = _Person.FullName;
             lblNationalNoValue.Text = _Person.NationalNumber;
@@ -123,7 +124,7 @@ namespace DVLD_Presentation.People.Controls
 
         private void lnklblEditPersonInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-
+            frmAddUpdatePerson frm 
         }
     }
 }
