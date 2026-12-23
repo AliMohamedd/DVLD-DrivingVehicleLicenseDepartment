@@ -51,7 +51,7 @@ namespace DVLD_DataAccess.Data
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = "SELECT * FROM Countries WHERE CountryID = @countryName";
+                    string query = "SELECT * FROM Countries WHERE CountryName = @countryName";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {

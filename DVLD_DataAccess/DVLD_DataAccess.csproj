@@ -41,11 +41,13 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="clsSettings.cs" />
+    <Compile Include="Data\clsCountryData.cs" />
+    <Compile Include="Data\clsPersonData.cs" />
+    <Compile Include="DTOs\clsCountryDTO.cs" />
+    <Compile Include="DTOs\clsPersonDTO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Data\" />
-    <Folder Include="DTOs\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
