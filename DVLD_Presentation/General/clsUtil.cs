@@ -115,7 +115,6 @@ namespace DVLD_Presentation.General
             FileInfo fi = new FileInfo(fileName);
             string extn = fi.Extension;
             return GenerateGUID() + extn;
-
         }
 
         public static bool CopyImageToProjectImagesFolder(ref string sourceFile)
@@ -125,17 +124,27 @@ namespace DVLD_Presentation.General
             // with GUID with the same extention, then it will update the sourceFileName with the new name.
 
             string DestinationFolder = clsGlobal.ImagesSourcePath;
-
+            DirectoryInfo directory = new DirectoryInfo(
+                      AppDomain.CurrentDomain.BaseDirectory).Parent.Parent;
             string FullDestinationPath = Path.Combine(
-               AppDomain.CurrentDomain.BaseDirectory,
+               directory.FullName,
                DestinationFolder);
+
+          // DirectoryInfo directory = new DirectoryInfo(
+          //          AppDomain.CurrentDomain.BaseDirectory);
+          // string imagesPath = Path.Combine(
+          // directory.FullName,
+          // "DVLD_Presentation",
+          // "People_Images"
+          // );
 
             if (!CreateFolderIfDoesNotExist(FullDestinationPath))
             {
                 return false;
             }
 
-            string destinationFile = DestinationFolder + ReplaceFileNameWithGUID(sourceFile);
+            string FileName = ReplaceFileNameWithGUID(sourceFile);
+            string destinationFile = FullDestinationPath + "\\" + FileName;
             try
             {
                 File.Copy(sourceFile, destinationFile, true);
@@ -147,8 +156,20 @@ namespace DVLD_Presentation.General
                 return false;
             }
 
-            sourceFile = destinationFile;
+            //Return only name of image
+            sourceFile = FileName;
             return true;
+        }
+
+        public static string LoadImagePath(string fileName)
+        {
+            string DestinationFolder = clsGlobal.ImagesSourcePath;
+            DirectoryInfo directory = new DirectoryInfo(
+                      AppDomain.CurrentDomain.BaseDirectory).Parent.Parent;
+            string FullDestinationPath = Path.Combine(
+               directory.FullName,
+               DestinationFolder, fileName);
+            return FullDestinationPath;
         }
     }
 }

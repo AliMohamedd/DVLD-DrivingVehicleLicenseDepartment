@@ -21,6 +21,7 @@ namespace DVLD_Presentation.People
         private int _PersonID;
         private string _LoadedNationalNo;
         private string _LoadedImagePath;
+        private string _NewImageFileName;
         clsPerson _Person;
 
         public frmAddUpdatePerson()
@@ -124,9 +125,9 @@ namespace DVLD_Presentation.People
             //load person image incase it was set.
             if (_Person.ImagePath != "")
             {
-                pbPersonImage.ImageLocation = _Person.ImagePath;
+                pbPersonImage.ImageLocation = clsUtil.LoadImagePath(_Person.ImagePath);
                 clsUtil.ApplyCircularDarkOverlay(pbPersonImage, false, 100);
-                _LoadedImagePath = _Person.ImagePath;
+                _LoadedImagePath = clsUtil.LoadImagePath(_Person.ImagePath);
             }       
 
             //hide/show the remove linke incase there is no image for the person.
@@ -311,7 +312,6 @@ namespace DVLD_Presentation.People
             lnklblSetImage.Left += 51;
             lnklblClearImage.Visible = false;
             pbPersonImage.ImageLocation = null;
-            //_IsImageChanged = true;
 
             if (rbMale.Checked)
                 pbPersonImage.Image = Resources.Male_512;
@@ -349,7 +349,8 @@ namespace DVLD_Presentation.People
 
 
             //_Person.ImagePath contains the old Image, we check if it changed then we copy the new image
-            if (_Person.ImagePath != pbPersonImage.ImageLocation)
+            string imagePath = clsUtil.LoadImagePath(_Person.ImagePath);
+            if (imagePath != pbPersonImage.ImageLocation)
             {
                 if (_Person.ImagePath != "")
                 {
@@ -357,7 +358,8 @@ namespace DVLD_Presentation.People
 
                     try
                     {
-                        File.Delete(_Person.ImagePath);
+                        
+                        File.Delete(imagePath);
                     }
                     catch (IOException)
                     {
@@ -373,7 +375,8 @@ namespace DVLD_Presentation.People
 
                     if (clsUtil.CopyImageToProjectImagesFolder(ref SourceImageFile))
                     {
-                        pbPersonImage.ImageLocation = SourceImageFile;
+                        pbPersonImage.ImageLocation = clsUtil.LoadImagePath(SourceImageFile);
+                        _NewImageFileName = SourceImageFile;
                         return true;
                     }
                     else
@@ -409,7 +412,7 @@ namespace DVLD_Presentation.People
             _Person.NationalityCountryID = NationalityCountryID;
 
             if (pbPersonImage.ImageLocation != null)
-                _Person.ImagePath = pbPersonImage.ImageLocation;
+                _Person.ImagePath = _NewImageFileName;
             else
                 _Person.ImagePath = "";
         }
@@ -434,8 +437,11 @@ namespace DVLD_Presentation.People
                 //change form mode to update.
                 _Mode = enMode.Update;
                 clsUtil.SetLabelTextCentered(lblTitle, "Update Person");
-                _LoadedImagePath = _Person.ImagePath;
 
+                if (pbPersonImage.ImageLocation != null)
+                    _LoadedImagePath = clsUtil.LoadImagePath(_Person.ImagePath);
+                else
+                    _LoadedImagePath = null;
 
                 MessageBox.Show("Data Saved Successfully.", "Saved",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
