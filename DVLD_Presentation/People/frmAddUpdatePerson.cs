@@ -385,6 +385,8 @@ namespace DVLD_Presentation.People
                         return false;
                     }
                 }
+                else
+                    _NewImageFileName = "";
 
             }
             return true;
