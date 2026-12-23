@@ -32,10 +32,10 @@
             this.ctrlPersonCard1 = new DVLD_Presentation.People.Controls.ctrlPersonCard();
             this.gbFilters = new System.Windows.Forms.GroupBox();
             this.tbFilterValue = new System.Windows.Forms.TextBox();
-            this.cbSearchFilter = new System.Windows.Forms.ComboBox();
-            this.lblFindBy = new System.Windows.Forms.Label();
             this.btnSearchPerson = new System.Windows.Forms.Button();
             this.btnAddNewPerson = new System.Windows.Forms.Button();
+            this.cbSearchFilter = new System.Windows.Forms.ComboBox();
+            this.lblFindBy = new System.Windows.Forms.Label();
             this.epValidateInput = new System.Windows.Forms.ErrorProvider(this.components);
             this.gbFilters.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.epValidateInput)).BeginInit();
@@ -57,7 +57,7 @@
             this.gbFilters.Controls.Add(this.btnAddNewPerson);
             this.gbFilters.Controls.Add(this.cbSearchFilter);
             this.gbFilters.Controls.Add(this.lblFindBy);
-            this.gbFilters.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold);
+            this.gbFilters.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.gbFilters.Location = new System.Drawing.Point(0, 3);
             this.gbFilters.Name = "gbFilters";
             this.gbFilters.Size = new System.Drawing.Size(841, 66);
@@ -68,39 +68,13 @@
             // tbFilterValue
             // 
             this.tbFilterValue.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.tbFilterValue.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbFilterValue.Location = new System.Drawing.Point(318, 29);
+            this.tbFilterValue.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.tbFilterValue.Location = new System.Drawing.Point(335, 25);
             this.tbFilterValue.Name = "tbFilterValue";
-            this.tbFilterValue.Size = new System.Drawing.Size(246, 23);
+            this.tbFilterValue.Size = new System.Drawing.Size(246, 29);
             this.tbFilterValue.TabIndex = 2;
             this.tbFilterValue.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.tbFilterValue_KeyPress);
             this.tbFilterValue.Validating += new System.ComponentModel.CancelEventHandler(this.tbFilterValue_Validating);
-            // 
-            // cbSearchFilter
-            // 
-            this.cbSearchFilter.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.cbSearchFilter.BackColor = System.Drawing.SystemColors.ControlLight;
-            this.cbSearchFilter.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbSearchFilter.FormattingEnabled = true;
-            this.cbSearchFilter.Items.AddRange(new object[] {
-            "Person ID",
-            "National No."});
-            this.cbSearchFilter.Location = new System.Drawing.Point(77, 29);
-            this.cbSearchFilter.Name = "cbSearchFilter";
-            this.cbSearchFilter.Size = new System.Drawing.Size(235, 23);
-            this.cbSearchFilter.TabIndex = 1;
-            this.cbSearchFilter.SelectedIndexChanged += new System.EventHandler(this.cbSearchFilter_SelectedIndexChanged);
-            // 
-            // lblFindBy
-            // 
-            this.lblFindBy.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.lblFindBy.AutoSize = true;
-            this.lblFindBy.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.lblFindBy.Location = new System.Drawing.Point(19, 32);
-            this.lblFindBy.Name = "lblFindBy";
-            this.lblFindBy.Size = new System.Drawing.Size(66, 17);
-            this.lblFindBy.TabIndex = 6;
-            this.lblFindBy.Text = "Find By:  ";
             // 
             // btnSearchPerson
             // 
@@ -110,7 +84,7 @@
             this.btnSearchPerson.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btnSearchPerson.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSearchPerson.Image = global::DVLD_Presentation.Properties.Resources.SearchPerson;
-            this.btnSearchPerson.Location = new System.Drawing.Point(589, 24);
+            this.btnSearchPerson.Location = new System.Drawing.Point(602, 23);
             this.btnSearchPerson.Name = "btnSearchPerson";
             this.btnSearchPerson.Size = new System.Drawing.Size(32, 32);
             this.btnSearchPerson.TabIndex = 3;
@@ -125,12 +99,39 @@
             this.btnAddNewPerson.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btnAddNewPerson.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAddNewPerson.Image = global::DVLD_Presentation.Properties.Resources.AddPerson_32;
-            this.btnAddNewPerson.Location = new System.Drawing.Point(627, 24);
+            this.btnAddNewPerson.Location = new System.Drawing.Point(640, 23);
             this.btnAddNewPerson.Name = "btnAddNewPerson";
             this.btnAddNewPerson.Size = new System.Drawing.Size(32, 32);
             this.btnAddNewPerson.TabIndex = 4;
             this.btnAddNewPerson.UseVisualStyleBackColor = false;
             this.btnAddNewPerson.Click += new System.EventHandler(this.btnAddNewPerson_Click);
+            // 
+            // cbSearchFilter
+            // 
+            this.cbSearchFilter.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.cbSearchFilter.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.cbSearchFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbSearchFilter.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.cbSearchFilter.FormattingEnabled = true;
+            this.cbSearchFilter.Items.AddRange(new object[] {
+            "Person ID",
+            "National No."});
+            this.cbSearchFilter.Location = new System.Drawing.Point(94, 25);
+            this.cbSearchFilter.Name = "cbSearchFilter";
+            this.cbSearchFilter.Size = new System.Drawing.Size(235, 29);
+            this.cbSearchFilter.TabIndex = 1;
+            this.cbSearchFilter.SelectedIndexChanged += new System.EventHandler(this.cbSearchFilter_SelectedIndexChanged);
+            // 
+            // lblFindBy
+            // 
+            this.lblFindBy.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.lblFindBy.AutoSize = true;
+            this.lblFindBy.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.lblFindBy.Location = new System.Drawing.Point(19, 29);
+            this.lblFindBy.Name = "lblFindBy";
+            this.lblFindBy.Size = new System.Drawing.Size(78, 21);
+            this.lblFindBy.TabIndex = 6;
+            this.lblFindBy.Text = "Find By:  ";
             // 
             // epValidateInput
             // 

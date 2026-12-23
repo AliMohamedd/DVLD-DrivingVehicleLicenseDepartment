@@ -104,7 +104,7 @@
             this.gbPersonInformation.Controls.Add(this.lblGendor);
             this.gbPersonInformation.Controls.Add(this.lblEmail);
             this.gbPersonInformation.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.gbPersonInformation.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold);
+            this.gbPersonInformation.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.gbPersonInformation.Location = new System.Drawing.Point(0, 0);
             this.gbPersonInformation.Name = "gbPersonInformation";
             this.gbPersonInformation.Size = new System.Drawing.Size(841, 245);
@@ -115,6 +115,7 @@
             // lnklblEditPersonInfo
             // 
             this.lnklblEditPersonInfo.AutoSize = true;
+            this.lnklblEditPersonInfo.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lnklblEditPersonInfo.Location = new System.Drawing.Point(693, 32);
             this.lnklblEditPersonInfo.Name = "lnklblEditPersonInfo";
             this.lnklblEditPersonInfo.Size = new System.Drawing.Size(121, 20);
@@ -127,173 +128,173 @@
             // lblCountry
             // 
             this.lblCountry.AutoSize = true;
-            this.lblCountry.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCountry.Location = new System.Drawing.Point(434, 173);
+            this.lblCountry.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.lblCountry.Location = new System.Drawing.Point(424, 173);
             this.lblCountry.Name = "lblCountry";
-            this.lblCountry.Size = new System.Drawing.Size(62, 17);
+            this.lblCountry.Size = new System.Drawing.Size(76, 21);
             this.lblCountry.TabIndex = 36;
             this.lblCountry.Text = "Country:";
             // 
             // lblPhone
             // 
             this.lblPhone.AutoSize = true;
-            this.lblPhone.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPhone.Location = new System.Drawing.Point(445, 138);
+            this.lblPhone.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.lblPhone.Location = new System.Drawing.Point(437, 138);
             this.lblPhone.Name = "lblPhone";
-            this.lblPhone.Size = new System.Drawing.Size(51, 17);
+            this.lblPhone.Size = new System.Drawing.Size(63, 21);
             this.lblPhone.TabIndex = 35;
             this.lblPhone.Text = "Phone:";
             // 
             // lblDateOfBirth
             // 
             this.lblDateOfBirth.AutoSize = true;
-            this.lblDateOfBirth.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDateOfBirth.Location = new System.Drawing.Point(402, 103);
+            this.lblDateOfBirth.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.lblDateOfBirth.Location = new System.Drawing.Point(387, 103);
             this.lblDateOfBirth.Name = "lblDateOfBirth";
-            this.lblDateOfBirth.Size = new System.Drawing.Size(94, 17);
+            this.lblDateOfBirth.Size = new System.Drawing.Size(113, 21);
             this.lblDateOfBirth.TabIndex = 34;
             this.lblDateOfBirth.Text = "Date Of Birth:";
             // 
             // lblAddress
             // 
             this.lblAddress.AutoSize = true;
-            this.lblAddress.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblAddress.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.lblAddress.Location = new System.Drawing.Point(10, 208);
             this.lblAddress.Name = "lblAddress";
-            this.lblAddress.Size = new System.Drawing.Size(61, 17);
+            this.lblAddress.Size = new System.Drawing.Size(74, 21);
             this.lblAddress.TabIndex = 33;
             this.lblAddress.Text = "Address:";
             // 
             // lblAddressValue
             // 
             this.lblAddressValue.AutoSize = true;
-            this.lblAddressValue.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblAddressValue.Location = new System.Drawing.Point(161, 208);
+            this.lblAddressValue.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.lblAddressValue.Location = new System.Drawing.Point(163, 208);
             this.lblAddressValue.Name = "lblAddressValue";
-            this.lblAddressValue.Size = new System.Drawing.Size(0, 17);
+            this.lblAddressValue.Size = new System.Drawing.Size(0, 21);
             this.lblAddressValue.TabIndex = 37;
             // 
             // lblCountryValue
             // 
             this.lblCountryValue.AutoSize = true;
-            this.lblCountryValue.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCountryValue.Location = new System.Drawing.Point(541, 173);
+            this.lblCountryValue.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.lblCountryValue.Location = new System.Drawing.Point(545, 173);
             this.lblCountryValue.Name = "lblCountryValue";
-            this.lblCountryValue.Size = new System.Drawing.Size(0, 17);
+            this.lblCountryValue.Size = new System.Drawing.Size(0, 21);
             this.lblCountryValue.TabIndex = 31;
             // 
             // lblEmailValue
             // 
             this.lblEmailValue.AutoSize = true;
-            this.lblEmailValue.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblEmailValue.Location = new System.Drawing.Point(161, 173);
+            this.lblEmailValue.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.lblEmailValue.Location = new System.Drawing.Point(163, 173);
             this.lblEmailValue.Name = "lblEmailValue";
-            this.lblEmailValue.Size = new System.Drawing.Size(0, 17);
+            this.lblEmailValue.Size = new System.Drawing.Size(0, 21);
             this.lblEmailValue.TabIndex = 30;
             // 
             // lblPhoneValue
             // 
             this.lblPhoneValue.AutoSize = true;
-            this.lblPhoneValue.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPhoneValue.Location = new System.Drawing.Point(541, 138);
+            this.lblPhoneValue.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.lblPhoneValue.Location = new System.Drawing.Point(545, 138);
             this.lblPhoneValue.Name = "lblPhoneValue";
-            this.lblPhoneValue.Size = new System.Drawing.Size(0, 17);
+            this.lblPhoneValue.Size = new System.Drawing.Size(0, 21);
             this.lblPhoneValue.TabIndex = 32;
             // 
             // lblGendorValue
             // 
             this.lblGendorValue.AutoSize = true;
-            this.lblGendorValue.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblGendorValue.Location = new System.Drawing.Point(161, 138);
+            this.lblGendorValue.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.lblGendorValue.Location = new System.Drawing.Point(163, 138);
             this.lblGendorValue.Name = "lblGendorValue";
-            this.lblGendorValue.Size = new System.Drawing.Size(0, 17);
+            this.lblGendorValue.Size = new System.Drawing.Size(0, 21);
             this.lblGendorValue.TabIndex = 28;
             // 
             // lblDateOfBirthValue
             // 
             this.lblDateOfBirthValue.AutoSize = true;
-            this.lblDateOfBirthValue.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDateOfBirthValue.Location = new System.Drawing.Point(541, 103);
+            this.lblDateOfBirthValue.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.lblDateOfBirthValue.Location = new System.Drawing.Point(545, 103);
             this.lblDateOfBirthValue.Name = "lblDateOfBirthValue";
-            this.lblDateOfBirthValue.Size = new System.Drawing.Size(0, 17);
+            this.lblDateOfBirthValue.Size = new System.Drawing.Size(0, 21);
             this.lblDateOfBirthValue.TabIndex = 27;
             // 
             // lblNationalNoValue
             // 
             this.lblNationalNoValue.AutoSize = true;
-            this.lblNationalNoValue.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNationalNoValue.Location = new System.Drawing.Point(161, 103);
+            this.lblNationalNoValue.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.lblNationalNoValue.Location = new System.Drawing.Point(163, 103);
             this.lblNationalNoValue.Name = "lblNationalNoValue";
-            this.lblNationalNoValue.Size = new System.Drawing.Size(0, 17);
+            this.lblNationalNoValue.Size = new System.Drawing.Size(0, 21);
             this.lblNationalNoValue.TabIndex = 26;
             // 
             // lblNameValue
             // 
             this.lblNameValue.AutoSize = true;
-            this.lblNameValue.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNameValue.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.lblNameValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblNameValue.Location = new System.Drawing.Point(161, 68);
+            this.lblNameValue.Location = new System.Drawing.Point(163, 68);
             this.lblNameValue.Name = "lblNameValue";
-            this.lblNameValue.Size = new System.Drawing.Size(0, 17);
+            this.lblNameValue.Size = new System.Drawing.Size(0, 21);
             this.lblNameValue.TabIndex = 25;
             // 
             // lblPersonIdValue
             // 
             this.lblPersonIdValue.AutoSize = true;
-            this.lblPersonIdValue.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPersonIdValue.Location = new System.Drawing.Point(161, 36);
+            this.lblPersonIdValue.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.lblPersonIdValue.Location = new System.Drawing.Point(163, 36);
             this.lblPersonIdValue.Name = "lblPersonIdValue";
-            this.lblPersonIdValue.Size = new System.Drawing.Size(33, 17);
+            this.lblPersonIdValue.Size = new System.Drawing.Size(38, 21);
             this.lblPersonIdValue.TabIndex = 24;
             this.lblPersonIdValue.Text = "N/A";
             // 
             // lblPersonID
             // 
             this.lblPersonID.AutoSize = true;
-            this.lblPersonID.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPersonID.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.lblPersonID.Location = new System.Drawing.Point(10, 37);
             this.lblPersonID.Name = "lblPersonID";
-            this.lblPersonID.Size = new System.Drawing.Size(72, 17);
+            this.lblPersonID.Size = new System.Drawing.Size(87, 21);
             this.lblPersonID.TabIndex = 23;
             this.lblPersonID.Text = "Person ID:";
             // 
             // lblName
             // 
             this.lblName.AutoSize = true;
-            this.lblName.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblName.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.lblName.Location = new System.Drawing.Point(10, 68);
             this.lblName.Name = "lblName";
-            this.lblName.Size = new System.Drawing.Size(48, 17);
+            this.lblName.Size = new System.Drawing.Size(60, 21);
             this.lblName.TabIndex = 22;
             this.lblName.Text = "Name:";
             // 
             // lblNationalNo
             // 
             this.lblNationalNo.AutoSize = true;
-            this.lblNationalNo.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNationalNo.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.lblNationalNo.Location = new System.Drawing.Point(10, 103);
             this.lblNationalNo.Name = "lblNationalNo";
-            this.lblNationalNo.Size = new System.Drawing.Size(87, 17);
+            this.lblNationalNo.Size = new System.Drawing.Size(108, 21);
             this.lblNationalNo.TabIndex = 21;
             this.lblNationalNo.Text = "National No:";
             // 
             // lblGendor
             // 
             this.lblGendor.AutoSize = true;
-            this.lblGendor.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblGendor.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.lblGendor.Location = new System.Drawing.Point(10, 138);
             this.lblGendor.Name = "lblGendor";
-            this.lblGendor.Size = new System.Drawing.Size(58, 17);
+            this.lblGendor.Size = new System.Drawing.Size(71, 21);
             this.lblGendor.TabIndex = 29;
             this.lblGendor.Text = "Gendor:";
             // 
             // lblEmail
             // 
             this.lblEmail.AutoSize = true;
-            this.lblEmail.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblEmail.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.lblEmail.Location = new System.Drawing.Point(10, 173);
             this.lblEmail.Name = "lblEmail";
-            this.lblEmail.Size = new System.Drawing.Size(46, 17);
+            this.lblEmail.Size = new System.Drawing.Size(57, 21);
             this.lblEmail.TabIndex = 38;
             this.lblEmail.Text = "Email:";
             // 
@@ -312,7 +313,7 @@
             // 
             this.pbIconCountry.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.pbIconCountry.Image = global::DVLD_Presentation.Properties.Resources.Country_32;
-            this.pbIconCountry.Location = new System.Drawing.Point(500, 167);
+            this.pbIconCountry.Location = new System.Drawing.Point(504, 167);
             this.pbIconCountry.Name = "pbIconCountry";
             this.pbIconCountry.Size = new System.Drawing.Size(32, 32);
             this.pbIconCountry.TabIndex = 45;
@@ -322,7 +323,7 @@
             // 
             this.pbIconPhone.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.pbIconPhone.Image = global::DVLD_Presentation.Properties.Resources.Phone_32;
-            this.pbIconPhone.Location = new System.Drawing.Point(500, 132);
+            this.pbIconPhone.Location = new System.Drawing.Point(504, 132);
             this.pbIconPhone.Name = "pbIconPhone";
             this.pbIconPhone.Size = new System.Drawing.Size(32, 32);
             this.pbIconPhone.TabIndex = 46;
@@ -332,7 +333,7 @@
             // 
             this.pbIconCalender.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.pbIconCalender.Image = global::DVLD_Presentation.Properties.Resources.Calendar_32;
-            this.pbIconCalender.Location = new System.Drawing.Point(500, 97);
+            this.pbIconCalender.Location = new System.Drawing.Point(504, 97);
             this.pbIconCalender.Name = "pbIconCalender";
             this.pbIconCalender.Size = new System.Drawing.Size(32, 32);
             this.pbIconCalender.TabIndex = 47;
@@ -342,7 +343,7 @@
             // 
             this.PbIconID.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.PbIconID.Image = global::DVLD_Presentation.Properties.Resources.Number_32;
-            this.PbIconID.Location = new System.Drawing.Point(120, 28);
+            this.PbIconID.Location = new System.Drawing.Point(122, 28);
             this.PbIconID.Name = "PbIconID";
             this.PbIconID.Size = new System.Drawing.Size(32, 32);
             this.PbIconID.TabIndex = 39;
@@ -352,7 +353,7 @@
             // 
             this.pbIconAddress.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.pbIconAddress.Image = global::DVLD_Presentation.Properties.Resources.Address_32;
-            this.pbIconAddress.Location = new System.Drawing.Point(120, 202);
+            this.pbIconAddress.Location = new System.Drawing.Point(122, 202);
             this.pbIconAddress.Name = "pbIconAddress";
             this.pbIconAddress.Size = new System.Drawing.Size(32, 32);
             this.pbIconAddress.TabIndex = 40;
@@ -362,7 +363,7 @@
             // 
             this.pbIconEmail.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.pbIconEmail.Image = global::DVLD_Presentation.Properties.Resources.Email_32;
-            this.pbIconEmail.Location = new System.Drawing.Point(120, 167);
+            this.pbIconEmail.Location = new System.Drawing.Point(122, 167);
             this.pbIconEmail.Name = "pbIconEmail";
             this.pbIconEmail.Size = new System.Drawing.Size(32, 32);
             this.pbIconEmail.TabIndex = 41;
@@ -372,7 +373,7 @@
             // 
             this.pbIconGendor.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.pbIconGendor.Image = global::DVLD_Presentation.Properties.Resources.Man_32;
-            this.pbIconGendor.Location = new System.Drawing.Point(120, 132);
+            this.pbIconGendor.Location = new System.Drawing.Point(122, 132);
             this.pbIconGendor.Name = "pbIconGendor";
             this.pbIconGendor.Size = new System.Drawing.Size(32, 32);
             this.pbIconGendor.TabIndex = 42;
@@ -382,7 +383,7 @@
             // 
             this.pbIconName.BackgroundImage = global::DVLD_Presentation.Properties.Resources.Person_32;
             this.pbIconName.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.pbIconName.Location = new System.Drawing.Point(120, 62);
+            this.pbIconName.Location = new System.Drawing.Point(122, 62);
             this.pbIconName.Name = "pbIconName";
             this.pbIconName.Size = new System.Drawing.Size(32, 32);
             this.pbIconName.TabIndex = 43;
@@ -392,7 +393,7 @@
             // 
             this.pbIconNationalNo.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.pbIconNationalNo.Image = global::DVLD_Presentation.Properties.Resources.Number_32;
-            this.pbIconNationalNo.Location = new System.Drawing.Point(120, 97);
+            this.pbIconNationalNo.Location = new System.Drawing.Point(122, 97);
             this.pbIconNationalNo.Name = "pbIconNationalNo";
             this.pbIconNationalNo.Size = new System.Drawing.Size(32, 32);
             this.pbIconNationalNo.TabIndex = 44;

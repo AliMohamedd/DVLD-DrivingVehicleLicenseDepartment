@@ -102,6 +102,7 @@ namespace DVLD_Presentation.People
             }
 
             _LoadedNationalNo = _Person.NationalNumber;
+            _NewImageFileName = _Person.ImagePath;
 
             lblPersonIdValue.Text = _PersonID.ToString();
             tbFirstName.Text = _Person.FirstName;
