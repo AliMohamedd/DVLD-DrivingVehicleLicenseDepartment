@@ -14,7 +14,7 @@ namespace DVLD_Presentation
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmFindPerson());
+            Application.Run(new frmListPeople());
         }
     }
 }

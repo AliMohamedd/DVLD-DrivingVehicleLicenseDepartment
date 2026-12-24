@@ -197,5 +197,31 @@ namespace DVLD_Presentation.General
                DestinationFolder, fileName);
             return FullDestinationPath;
         }
+
+        internal static bool DeletePersonImage(string imagePath)
+        {
+            if (string.IsNullOrEmpty(imagePath))
+                return true;
+
+            string DestinationFolder = clsGlobal.ImagesSourcePath;
+            DirectoryInfo directory = new DirectoryInfo(
+                      AppDomain.CurrentDomain.BaseDirectory).Parent.Parent;
+            string FullDestinationPath = Path.Combine(
+               directory.FullName,
+               DestinationFolder, imagePath);
+
+            try
+            {
+
+                File.Delete(FullDestinationPath);
+                return true;
+            }
+            catch (IOException)
+            {
+                // We could not delete the file.
+                //log it later   
+                return false;
+            }
+        }
     }
 }

@@ -14,8 +14,13 @@ namespace DVLD_Presentation.People
         private enum enMode { AddNew = 0, Update = 1 };
         public enum enGendor { Male = 0, Female = 1 };
 
+        //Event for returning PersonId.
         public delegate void DataBackEventHandler(object sender, int PersonID);
         public event DataBackEventHandler DataBack;
+
+        //Event for indicating that the person added or updated.
+        public event Action OnPersonAddedOrEdited;
+
 
         private enMode _Mode;
         private int _PersonID;
@@ -450,8 +455,12 @@ namespace DVLD_Presentation.People
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
 
-                // Trigger the event to send data back to the caller form.
-                DataBack?.Invoke(this, (int)_Person.Id);
+                //Trigger the events to the caller form.
+                if (DataBack != null)
+                    DataBack?.Invoke(this, (int)_Person.Id);
+
+                if (OnPersonAddedOrEdited != null)
+                    OnPersonAddedOrEdited?.Invoke();
             }
             else
                 MessageBox.Show("Error: Data Is not Saved Successfully.", "Error",

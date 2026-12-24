@@ -129,10 +129,23 @@ namespace DVLD_Presentation.People.Controls
             // Check if the pressed key is Enter (character code 13)
             if (e.KeyChar == (char)13)
                 btnSearchPerson.PerformClick();
-            
+
             //this will allow only digits if person id is selected
             if (cbSearchFilter.Text == "Person ID")
-                e.Handled = !char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar);
+            {
+                if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
+                {
+                    e.Handled = true;
+                    epValidateInput.SetError(tbFilterValue,
+                    "ID is only numbers");
+                }
+                else
+                {
+                    e.Handled = false;
+                    epValidateInput.SetError(tbFilterValue,
+                    "");
+                }
+            }
         }
 
         private void tbFilterValue_Validating(object sender, CancelEventArgs e)

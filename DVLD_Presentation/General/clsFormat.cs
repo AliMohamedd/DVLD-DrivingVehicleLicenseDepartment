@@ -12,5 +12,10 @@ namespace DVLD_Presentation.General
         {
             return dt.ToString("dd/MMM/yyyy");
         }
+
+        public static string DateFormat()
+        {
+            return "dd/MMM/yyyy";
+        }
     }
 }
