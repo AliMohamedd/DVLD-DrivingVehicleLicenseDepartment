@@ -292,6 +292,7 @@
             this.Controls.Add(this.dtpFilterValue);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Name = "frmListPeople";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "List People";
             this.Load += new System.EventHandler(this.frmListPeople_Load);
             this.Shown += new System.EventHandler(this.frmListPeople_Shown);
