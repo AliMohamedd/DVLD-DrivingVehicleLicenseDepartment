@@ -198,7 +198,7 @@ namespace DVLD_Presentation.General
             return FullDestinationPath;
         }
 
-        internal static bool DeletePersonImage(string imagePath)
+        public static bool DeletePersonImage(string imagePath)
         {
             if (string.IsNullOrEmpty(imagePath))
                 return true;
@@ -222,6 +222,67 @@ namespace DVLD_Presentation.General
                 //log it later   
                 return false;
             }
+        }
+
+        public static void DataGridView_Paint(object sender, PaintEventArgs e)
+        {
+            DataGridView dgv = sender as DataGridView;
+
+            if (dgv == null || dgv.Tag == null)
+                return;
+
+            //if (dgv.AllowUserToAddRows)
+            //    recordsCount--;
+
+            if (dgv.Rows.Count == 0)
+            {
+
+                using (SolidBrush brush = new SolidBrush(Color.LightGray))
+                {
+                    e.Graphics.FillRectangle(brush, dgv.ClientRectangle);
+                }
+
+                using (Pen pen = new Pen(Color.Gray, 2))
+                {
+                    e.Graphics.DrawRectangle(
+                        pen,
+                        0,
+                        0,
+                        dgv.ClientSize.Width,
+                        dgv.ClientSize.Height 
+                    );
+                }
+
+                TextRenderer.DrawText(
+                    e.Graphics,
+                    dgv.Tag.ToString(),
+                    new Font("Segoe UI", 14, FontStyle.Bold),
+                    dgv.ClientRectangle,
+                    Color.Gray,
+                    TextFormatFlags.HorizontalCenter |
+                    TextFormatFlags.VerticalCenter
+                );
+            }
+        }
+
+        private static void _DGVShowEmptyMessage(DataGridView dgv, string message)
+        {
+            dgv.Tag = message;
+            dgv.Refresh();
+        }
+
+        private static void _DGVHideEmptyMessage(DataGridView dgv)
+        {
+            dgv.Tag = null;
+            dgv.Refresh();
+        }
+
+        public static void IsDataGridViewEmpty(DataGridView dgv, string message)
+        {
+            if (dgv.Rows.Count > 0)
+                _DGVHideEmptyMessage(dgv);
+            else
+                _DGVShowEmptyMessage(dgv, message);
         }
     }
 }

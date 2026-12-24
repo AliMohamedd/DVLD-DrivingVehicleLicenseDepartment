@@ -21,6 +21,7 @@ namespace DVLD_Presentation.People
         private string _LastFilter;
 
         private clsPerson _DeletedPerson;
+        private bool _IsColumnsHeadersInitiated;
 
         public frmListPeople()
         {
@@ -49,6 +50,9 @@ namespace DVLD_Presentation.People
             dgvPeople.DataSource = _dtPeople;
             lblRecordsValue.Text = dgvPeople.Rows.Count.ToString();
             dgvPeople.CurrentCell = null;
+
+            clsUtil.IsDataGridViewEmpty(dgvPeople, "No people to show");
+            _BuildColumnsHeaders();
 
             _LoadPrevFilter();
 
@@ -96,20 +100,10 @@ namespace DVLD_Presentation.People
             tsmiDelete.Click += tsmiDelete_Click;
         }
 
-        private void _OnLoad()
+        private void _BuildColumnsHeaders()
         {
-            _LoadCountriesToComboBox();
-            _PrepareContextMenueOptions();
-
-            cbSearchFilter.SelectedIndex = 0;
-            lblRecordsValue.Text = dgvPeople.Rows.Count.ToString();
-
-            dgvPeople.DataSource = _dtPeople;
-            dgvPeople.ReadOnly = true;
-            dgvPeople.AllowUserToAddRows = false;
-            dgvPeople.AllowUserToDeleteRows = false;
-            dgvPeople.ClearSelection();
-
+            if (_IsColumnsHeadersInitiated)
+                return;
 
             if (dgvPeople.Rows.Count > 0)
             {
@@ -146,7 +140,29 @@ namespace DVLD_Presentation.People
 
                 dgvPeople.Columns[10].HeaderText = "Email";
                 dgvPeople.Columns[10].Width = 187;
+
+                _IsColumnsHeadersInitiated = true;
             }
+        }
+
+        private void _OnLoad()
+        {
+            _LoadCountriesToComboBox();
+            _PrepareContextMenueOptions();
+
+            _IsColumnsHeadersInitiated = false;
+            cbSearchFilter.SelectedIndex = 0;
+            lblRecordsValue.Text = dgvPeople.Rows.Count.ToString();
+
+            dgvPeople.DataSource = _dtPeople;
+            dgvPeople.ReadOnly = true;
+            dgvPeople.AllowUserToAddRows = false;
+            dgvPeople.AllowUserToDeleteRows = false;
+            dgvPeople.ClearSelection();
+            dgvPeople.Paint += clsUtil.DataGridView_Paint;
+            clsUtil.IsDataGridViewEmpty(dgvPeople, "No people to show");
+
+            _BuildColumnsHeaders();
         }
 
         private void frmListPeople_Load(object sender, EventArgs e)
