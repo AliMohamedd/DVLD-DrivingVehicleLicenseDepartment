@@ -1,4 +1,5 @@
 ﻿//using DVLD_Presentation.People;
+using DVLD_Presentation.People;
 using DVLD_Presentation.Properties;
 using System;
 using System.CodeDom;
@@ -309,16 +310,19 @@ namespace DVLD_Presentation
                 Resources.People_64);
             _tsmiPeople.Font = new Font("Segoe UI", _menuSize, FontStyle.Bold);
             _tsmiPeople.ImageScaling = ToolStripItemImageScaling.None;
+            _tsmiPeople.Click += tsmiPeople_Click;
 
             _tsmiDrivers = new ToolStripMenuItem("Drivers",
                 Resources.Drivers_64);
             _tsmiDrivers.Font = new Font("Segoe UI", _menuSize, FontStyle.Bold);
             _tsmiDrivers.ImageScaling = ToolStripItemImageScaling.None;
+            _tsmiDrivers.Click += tsmiDrivers_Click;
 
             _tsmiUsers = new ToolStripMenuItem("Users",
                 Resources.users_64);
             _tsmiUsers.Font = new Font("Segoe UI", _menuSize, FontStyle.Bold);
             _tsmiUsers.ImageScaling = ToolStripItemImageScaling.None;
+            _tsmiUsers.Click += tsmiUsers_Click;
 
             _tsmiAccountSettings = new ToolStripMenuItem("Account Settings",
                 Resources.account_settings_64);
@@ -425,7 +429,8 @@ namespace DVLD_Presentation
         // People section.
         private void tsmiPeople_Click(object sender, EventArgs e)
         {
-            throw new NotImplementedException();
+            frmListPeople frm = new frmListPeople();
+            frm.ShowDialog();
         }
 
         // Drivers section.
