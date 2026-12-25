@@ -1,0 +1,151 @@
+﻿using DVLD_DataAccess.Data;
+using DVLD_DataAccess.DTOs;
+using System.Data;
+
+namespace DVLD_Business
+{
+    public class clsUser
+    {
+        private enum enMode { AddNew = 0, Update = 1 }
+        private enMode _Mode;
+
+        public int UserID { private set; get; }
+        public int PersonID { set; get; }
+        public clsPerson PersonInfo;
+        public string UserName { set; get; }
+        private string Password { get; }
+        public bool IsActive { set; get; }
+
+        public clsUser()
+        {
+            this.UserID = -1;
+            this.PersonID = -1;
+            this.UserName = string.Empty;
+            this.Password = string.Empty;
+            this.IsActive = false;
+
+            this._Mode = enMode.AddNew;
+        }
+
+        private clsUser(clsUserDTO UserDTO)
+        {
+            this.UserID = UserDTO.UserID;
+            this.PersonID = UserDTO.PersonID;
+            this.PersonInfo = clsPerson.Find(PersonID);
+            this.UserName = UserDTO.UserName;
+            this.Password = UserDTO.Password;
+            this.IsActive = UserDTO.IsActive;
+
+            _Mode = enMode.Update;
+        }
+
+        
+
+        public static clsUser FindByUserID(int iD)
+        {
+            clsUserDTO userDTO = clsUserData.GetUserInfoByUserID(iD);
+
+            return (userDTO == null) ? null : new clsUser(userDTO);
+        }
+
+        public static clsUser FindByPersonID(int iD)
+        {
+            clsUserDTO userDTO = clsUserData.GetUserInfoByPersonID(iD);
+
+            return (userDTO == null) ? null : new clsUser(userDTO);
+        }
+
+        public static clsUser FindByUsernameAndPassword(string userName, string password)
+        {
+            clsUserDTO userDTO = clsUserData.GetUserInfoByUsernameAndPassword(userName, password);
+
+            return (userDTO == null) ? null : new clsUser(userDTO);
+        }
+
+        private clsUserDTO _ToDTO()
+        {
+            clsUserDTO userDTO = new clsUserDTO();
+
+            userDTO.UserID = UserID;
+            userDTO.PersonID = PersonID;
+            userDTO.UserName = UserName;
+            userDTO.Password = Password;
+            userDTO.IsActive = IsActive;
+
+            return userDTO;
+        }
+
+        private bool _AddNewUser()
+        {
+            clsUserDTO userDTO = _ToDTO();
+
+            this.UserID = clsUserData.AddNewUser(userDTO);
+
+            return (this.UserID != -1);
+        }
+
+        private bool _UpdateUser()
+        {
+            clsUserDTO userDTO = _ToDTO();
+
+            return (clsUserData.UpdateUser(userDTO));
+        }
+
+        public bool Save()
+        {
+            switch (_Mode)
+            {
+                case enMode.AddNew:
+                    if (_AddNewUser())
+                    {
+                        _Mode = enMode.Update;
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
+                case enMode.Update:
+                    if (_UpdateUser())
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
+            }
+            return false;
+        }
+
+        public bool Delete()
+        {
+            return clsUserData.DeleteUser(this.UserID);
+        }
+
+        public static bool Delete(int ID)
+        {
+            return clsUserData.DeleteUser(ID);
+        }
+
+        public static DataTable GetAllUsers()
+        {
+            return clsUserData.GetAllUsers();
+        }
+
+        public static bool IsUserExist(int userId)
+        {
+            return clsUserData.IsUserExist(userId);
+        }
+        
+        public static bool IsUserExist(string UserName)
+        {
+            return clsUserData.IsUserExist(UserName);
+        }
+
+        public static bool IsUserExistForPersonID(int personId)
+        {
+            return clsUserData.IsUserExistForPersonID(personId);
+        }
+    }
+}
