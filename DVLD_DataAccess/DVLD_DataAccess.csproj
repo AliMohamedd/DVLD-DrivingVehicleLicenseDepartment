@@ -44,8 +44,10 @@
     <Compile Include="clsSettings.cs" />
     <Compile Include="Data\clsCountryData.cs" />
     <Compile Include="Data\clsPersonData.cs" />
+    <Compile Include="Data\clsUserData.cs" />
     <Compile Include="DTOs\clsCountryDTO.cs" />
     <Compile Include="DTOs\clsPersonDTO.cs" />
+    <Compile Include="DTOs\clsUserDTO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup />

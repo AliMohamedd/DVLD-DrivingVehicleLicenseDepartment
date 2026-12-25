@@ -198,5 +198,8 @@
   <ItemGroup>
     <None Include="Resources\Add Person 40.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Users\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
