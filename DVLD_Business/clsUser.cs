@@ -1,4 +1,5 @@
-﻿using DVLD_DataAccess.Data;
+﻿using DVLD_Business.Security;
+using DVLD_DataAccess.Data;
 using DVLD_DataAccess.DTOs;
 using System.Data;
 
@@ -9,19 +10,19 @@ namespace DVLD_Business
         private enum enMode { AddNew = 0, Update = 1 }
         private enMode _Mode;
 
-        public int UserID { private set; get; }
+        public int Id { private set; get; }
         public int PersonID { set; get; }
         public clsPerson PersonInfo;
         public string UserName { set; get; }
-        private string Password { get; }
+        private string _Password;
         public bool IsActive { set; get; }
 
         public clsUser()
         {
-            this.UserID = -1;
+            this.Id = -1;
             this.PersonID = -1;
             this.UserName = string.Empty;
-            this.Password = string.Empty;
+            this._Password = string.Empty;
             this.IsActive = false;
 
             this._Mode = enMode.AddNew;
@@ -29,17 +30,15 @@ namespace DVLD_Business
 
         private clsUser(clsUserDTO UserDTO)
         {
-            this.UserID = UserDTO.UserID;
+            this.Id = UserDTO.UserID;
             this.PersonID = UserDTO.PersonID;
             this.PersonInfo = clsPerson.Find(PersonID);
             this.UserName = UserDTO.UserName;
-            this.Password = UserDTO.Password;
+            this._Password = UserDTO.Password;
             this.IsActive = UserDTO.IsActive;
 
             _Mode = enMode.Update;
         }
-
-        
 
         public static clsUser FindByUserID(int iD)
         {
@@ -57,19 +56,21 @@ namespace DVLD_Business
 
         public static clsUser FindByUsernameAndPassword(string userName, string password)
         {
-            clsUserDTO userDTO = clsUserData.GetUserInfoByUsernameAndPassword(userName, password);
+            clsUserDTO userDTO = clsUserData.GetUserInfoByUsername(userName);
 
-            return (userDTO == null) ? null : new clsUser(userDTO);
+            return (userDTO == null ||
+                    !clsPasswordEncryptionHandler.VerifyPassword(password, userDTO.Password))
+                    ? null : new clsUser(userDTO);
         }
 
         private clsUserDTO _ToDTO()
         {
             clsUserDTO userDTO = new clsUserDTO();
 
-            userDTO.UserID = UserID;
+            userDTO.UserID = Id;
             userDTO.PersonID = PersonID;
             userDTO.UserName = UserName;
-            userDTO.Password = Password;
+            userDTO.Password = _Password;
             userDTO.IsActive = IsActive;
 
             return userDTO;
@@ -79,9 +80,9 @@ namespace DVLD_Business
         {
             clsUserDTO userDTO = _ToDTO();
 
-            this.UserID = clsUserData.AddNewUser(userDTO);
+            this.Id = clsUserData.AddNewUser(userDTO);
 
-            return (this.UserID != -1);
+            return (this.Id != -1);
         }
 
         private bool _UpdateUser()
@@ -120,7 +121,19 @@ namespace DVLD_Business
 
         public bool Delete()
         {
-            return clsUserData.DeleteUser(this.UserID);
+            return clsUserData.DeleteUser(this.Id);
+        }
+
+        public bool ChangePassword(string oldPassword, string newPassword)
+        {
+            if (!clsPasswordEncryptionHandler.VerifyPassword(oldPassword, this._Password))
+                return false;
+
+            string newHashedPassword = string.Empty;
+            if (!clsPasswordEncryptionHandler.HashPassword(newPassword, ref newHashedPassword))
+                return false;
+
+            return clsUserData.ChangePassword(this.Id, this._Password, newHashedPassword);
         }
 
         public static bool Delete(int ID)

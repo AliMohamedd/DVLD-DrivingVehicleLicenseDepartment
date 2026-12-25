@@ -31,12 +31,9 @@ namespace DVLD_DataAccess.Data
 
                                 userDTO.UserID = iD;
                                 userDTO.PersonID = (int)reader["PersonID"];
-                                userDTO.UserName = reader["UserName"].ToString();
+                                userDTO.UserName = reader["UserName"].ToString();                    
+                                userDTO.Password = reader["Password"].ToString();
                                 userDTO.IsActive = (bool)reader["IsActive"];
-                                if (reader["Password"] != DBNull.Value)
-                                    userDTO.Password = reader["Password"].ToString();
-                                else
-                                    userDTO.Password = "";
                             }
                         }
                     }
@@ -72,15 +69,11 @@ namespace DVLD_DataAccess.Data
                             {
                                 userDTO = new clsUserDTO();
 
-                                userDTO.UserName = reader["UserName"].ToString();
                                 userDTO.UserID = (int)reader["UserID"];
                                 userDTO.PersonID = iD;
+                                userDTO.UserName = reader["UserName"].ToString();
+                                userDTO.Password = reader["Password"].ToString();
                                 userDTO.IsActive = (bool)reader["IsActive"];
-
-                                if (reader["Password"] != DBNull.Value)
-                                    userDTO.Password = reader["Password"].ToString();
-                                else
-                                    userDTO.Password = "";
                             }
                         }
                     }
@@ -94,7 +87,7 @@ namespace DVLD_DataAccess.Data
             return userDTO;
         }
 
-        public static clsUserDTO GetUserInfoByUsernameAndPassword(string userName, string password)
+        public static clsUserDTO GetUserInfoByUsername(string userName)
         {
             clsUserDTO userDTO = null;
 
@@ -103,12 +96,11 @@ namespace DVLD_DataAccess.Data
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
                     string query = @"SELECT * FROM Users 
-                                     WHERE UserName = @userName AND Password = @password;";
+                                     WHERE UserName = @userName;";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@userName", userName);
-                        command.Parameters.AddWithValue("@password", password);
 
                         connection.Open();
 
@@ -122,7 +114,7 @@ namespace DVLD_DataAccess.Data
                                 userDTO.UserID = (int)reader["UserID"];
                                 userDTO.PersonID = (int)reader["PersonID"];
                                 userDTO.IsActive = (bool)reader["IsActive"];
-                                userDTO.Password = password;
+                                userDTO.Password = reader["Password"].ToString();
                             }
                         }
                     }
