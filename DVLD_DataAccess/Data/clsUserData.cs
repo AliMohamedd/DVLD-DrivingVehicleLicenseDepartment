@@ -1,5 +1,4 @@
 ﻿using DVLD_DataAccess.DTOs;
-using System;
 using System.Data;
 using System.Data.SqlClient;
 
@@ -29,11 +28,12 @@ namespace DVLD_DataAccess.Data
                             {
                                 userDTO = new clsUserDTO();
 
-                                userDTO.UserID = iD;
+                                userDTO.Id = iD;
                                 userDTO.PersonID = (int)reader["PersonID"];
                                 userDTO.UserName = reader["UserName"].ToString();                    
                                 userDTO.Password = reader["Password"].ToString();
                                 userDTO.IsActive = (bool)reader["IsActive"];
+                                userDTO.IsInitiatedPass = (bool)reader["IsInitiatedPass"];
                             }
                         }
                     }
@@ -69,11 +69,12 @@ namespace DVLD_DataAccess.Data
                             {
                                 userDTO = new clsUserDTO();
 
-                                userDTO.UserID = (int)reader["UserID"];
+                                userDTO.Id = (int)reader["UserID"];
                                 userDTO.PersonID = iD;
                                 userDTO.UserName = reader["UserName"].ToString();
                                 userDTO.Password = reader["Password"].ToString();
                                 userDTO.IsActive = (bool)reader["IsActive"];
+                                userDTO.IsInitiatedPass = (bool)reader["IsInitiatedPass"];
                             }
                         }
                     }
@@ -111,10 +112,11 @@ namespace DVLD_DataAccess.Data
                                 userDTO = new clsUserDTO();
 
                                 userDTO.UserName = userName;
-                                userDTO.UserID = (int)reader["UserID"];
+                                userDTO.Id = (int)reader["UserID"];
                                 userDTO.PersonID = (int)reader["PersonID"];
                                 userDTO.IsActive = (bool)reader["IsActive"];
                                 userDTO.Password = reader["Password"].ToString();
+                                userDTO.IsInitiatedPass = (bool)reader["IsInitiatedPass"];
                             }
                         }
                     }
@@ -136,8 +138,10 @@ namespace DVLD_DataAccess.Data
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = @"INSERT INTO Users (PersonID, UserName, Password, IsActive)
-                                     VALUES (@personID, @userName, @password, @isActive);
+                    string query = @"INSERT INTO Users (PersonID, UserName, Password, IsActive,
+                                     IsInitiatedPass)
+                                     VALUES (@personID, @userName, @password, @isActive,
+                                     @isInitiatedPass);
                                      SELECT SCOPE_IDENTITY();";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
@@ -146,6 +150,8 @@ namespace DVLD_DataAccess.Data
                         command.Parameters.AddWithValue("@userName", userDTO.UserName);
                         command.Parameters.AddWithValue("@password", userDTO.Password);
                         command.Parameters.AddWithValue("@isActive", userDTO.IsActive);
+                        command.Parameters.AddWithValue("@isInitiatedPass",
+                            userDTO.IsInitiatedPass);
 
                         connection.Open();
 
@@ -177,15 +183,18 @@ namespace DVLD_DataAccess.Data
                     string query = @"Update Users SET UserName = @userName, 
                                               Password = @password,
                                               IsActive = @isActive,
+                                              IsInitiatedPass = @isInitiatedPass
                                               WHERE UserID = @userId;";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@userId", userDTO.UserID);
+                        command.Parameters.AddWithValue("@userId", userDTO.Id);
                         command.Parameters.AddWithValue("@userName", userDTO.UserName);
                         command.Parameters.AddWithValue("@password", userDTO.Password);
                         command.Parameters.AddWithValue("@isActive", userDTO.IsActive);
-                        
+                        command.Parameters.AddWithValue("@isInitiatedPass",
+                            userDTO.IsInitiatedPass);
+
                         connection.Open();
 
                         affectedRows = command.ExecuteNonQuery();
@@ -360,8 +369,10 @@ namespace DVLD_DataAccess.Data
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = @"Update  Users SET Password = @newPassword
-                                     WHERE UserID = @userID AND Password = @oldPassword";
+                    string query = @"Update  Users SET Password = @newPassword,
+                                                       IsInitiatedPass = 0
+                                     WHERE UserID = @userID AND 
+                                     (IsInitiatedPass = 1 OR Password = @oldPassword)";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {

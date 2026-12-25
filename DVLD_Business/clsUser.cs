@@ -16,6 +16,7 @@ namespace DVLD_Business
         public string UserName { set; get; }
         private string _Password;
         public bool IsActive { set; get; }
+        public bool IsInitiatedPass { set; get; }
 
         public clsUser()
         {
@@ -24,18 +25,20 @@ namespace DVLD_Business
             this.UserName = string.Empty;
             this._Password = string.Empty;
             this.IsActive = false;
+            this.IsInitiatedPass = false;
 
             this._Mode = enMode.AddNew;
         }
 
         private clsUser(clsUserDTO UserDTO)
         {
-            this.Id = UserDTO.UserID;
+            this.Id = UserDTO.Id;
             this.PersonID = UserDTO.PersonID;
             this.PersonInfo = clsPerson.Find(PersonID);
             this.UserName = UserDTO.UserName;
             this._Password = UserDTO.Password;
             this.IsActive = UserDTO.IsActive;
+            this.IsInitiatedPass = UserDTO.IsInitiatedPass;
 
             _Mode = enMode.Update;
         }
@@ -67,11 +70,12 @@ namespace DVLD_Business
         {
             clsUserDTO userDTO = new clsUserDTO();
 
-            userDTO.UserID = Id;
-            userDTO.PersonID = PersonID;
-            userDTO.UserName = UserName;
-            userDTO.Password = _Password;
-            userDTO.IsActive = IsActive;
+            userDTO.Id = this.Id;
+            userDTO.PersonID = this.PersonID;
+            userDTO.UserName = this.UserName;
+            userDTO.Password = this._Password;
+            userDTO.IsActive = this.IsActive;
+            userDTO.IsInitiatedPass = this.IsInitiatedPass;
 
             return userDTO;
         }

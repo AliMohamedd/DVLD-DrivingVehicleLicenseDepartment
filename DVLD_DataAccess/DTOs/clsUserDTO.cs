@@ -2,7 +2,7 @@
 {
     public class clsUserDTO
     {
-        public int UserID { set; get; }
+        public int Id { set; get; }
 
         public int PersonID { set; get; }
 
@@ -11,5 +11,7 @@
         public string Password { set; get; }
 
         public bool IsActive { set; get; }
+
+        public bool IsInitiatedPass { set; get; }
     }
 }
