@@ -117,103 +117,293 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
-    <value>939, 620</value>
-  </data>
   <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="btnSave.TabIndex" type="System.Int32, mscorlib">
-    <value>23</value>
+  <data name="lblSaveFailed.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
   </data>
-  <data name="&gt;&gt;btnBack.Name" xml:space="preserve">
-    <value>btnBack</value>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="lblSaveFailed.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 12pt, style=Bold</value>
   </data>
-  <data name="lblPassword.Text" xml:space="preserve">
-    <value>Password:</value>
+  <data name="lblSaveFailed.Location" type="System.Drawing.Point, System.Drawing">
+    <value>44, 561</value>
   </data>
-  <data name="&gt;&gt;tbConfirmPassword.Name" xml:space="preserve">
-    <value>tbConfirmPassword</value>
+  <data name="lblSaveFailed.Size" type="System.Drawing.Size, System.Drawing">
+    <value>263, 20</value>
   </data>
-  <data name="&gt;&gt;pbIconUserName.ZOrder" xml:space="preserve">
-    <value>9</value>
+  <data name="lblSaveFailed.TabIndex" type="System.Int32, mscorlib">
+    <value>24</value>
   </data>
-  <data name="tpLoginInfo.TabIndex" type="System.Int32, mscorlib">
-    <value>1</value>
+  <data name="lblSaveFailed.Text" xml:space="preserve">
+    <value>Please correct the invalid fields.</value>
   </data>
-  <data name="btnGeneratePassword.Location" type="System.Drawing.Point, System.Drawing">
-    <value>617, 344</value>
-  </data>
-  <data name="cbShowPassword.Location" type="System.Drawing.Point, System.Drawing">
-    <value>474, 179</value>
-  </data>
-  <data name="ctrlPersonCardWithSearch1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>842, 328</value>
-  </data>
-  <data name="btnClose.TabIndex" type="System.Int32, mscorlib">
-    <value>22</value>
-  </data>
-  <data name="lblConfirmPassword.TabIndex" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="lblPassword.TabIndex" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="&gt;&gt;ctrlPersonCardWithSearch1.Name" xml:space="preserve">
-    <value>ctrlPersonCardWithSearch1</value>
+  <data name="lblSaveFailed.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
   </data>
   <data name="&gt;&gt;lblSaveFailed.Name" xml:space="preserve">
     <value>lblSaveFailed</value>
   </data>
-  <data name="&gt;&gt;tcAddEditUser.Name" xml:space="preserve">
-    <value>tcAddEditUser</value>
+  <data name="&gt;&gt;lblSaveFailed.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="tpPersonalInfo.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;tcAddEditUser.Parent" xml:space="preserve">
+  <data name="&gt;&gt;lblSaveFailed.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
-  <data name="tpLoginInfo.Location" type="System.Drawing.Point, System.Drawing">
-    <value>4, 29</value>
+  <data name="&gt;&gt;lblSaveFailed.ZOrder" xml:space="preserve">
+    <value>0</value>
   </data>
-  <data name="&gt;&gt;lblPassword.Parent" xml:space="preserve">
-    <value>tpLoginInfo</value>
-  </data>
-  <data name="&gt;&gt;lblPassword.ZOrder" xml:space="preserve">
-    <value>8</value>
-  </data>
-  <data name="&gt;&gt;pbPassword.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;cbShowPassword.Name" xml:space="preserve">
-    <value>cbShowPassword</value>
-  </data>
-  <data name="tbUserName.Location" type="System.Drawing.Point, System.Drawing">
-    <value>276, 110</value>
-  </data>
-  <data name="&gt;&gt;btnSave.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="btnClose.Size" type="System.Drawing.Size, System.Drawing">
-    <value>135, 36</value>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="btnSave.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
   </data>
   <data name="btnSave.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 12pt</value>
   </data>
-  <data name="&gt;&gt;cbIsActive.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="btnSave.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
   </data>
-  <data name="&gt;&gt;pbIconUserName.Name" xml:space="preserve">
-    <value>pbIconUserName</value>
+  <data name="btnSave.Location" type="System.Drawing.Point, System.Drawing">
+    <value>770, 553</value>
+  </data>
+  <data name="btnSave.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 36</value>
+  </data>
+  <data name="btnSave.TabIndex" type="System.Int32, mscorlib">
+    <value>23</value>
+  </data>
+  <data name="btnSave.Text" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="&gt;&gt;btnSave.Name" xml:space="preserve">
+    <value>btnSave</value>
+  </data>
+  <data name="&gt;&gt;btnSave.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btnSave.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;btnSave.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="btnClose.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btnClose.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 12pt</value>
+  </data>
+  <data name="btnClose.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="btnClose.Location" type="System.Drawing.Point, System.Drawing">
+    <value>629, 553</value>
+  </data>
+  <data name="btnClose.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 36</value>
+  </data>
+  <data name="btnClose.TabIndex" type="System.Int32, mscorlib">
+    <value>22</value>
+  </data>
+  <data name="btnClose.Text" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="&gt;&gt;btnClose.Name" xml:space="preserve">
+    <value>btnClose</value>
+  </data>
+  <data name="&gt;&gt;btnClose.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btnClose.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;btnClose.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;tpPersonalInfo.Name" xml:space="preserve">
+    <value>tpPersonalInfo</value>
+  </data>
+  <data name="&gt;&gt;tpPersonalInfo.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tpPersonalInfo.Parent" xml:space="preserve">
+    <value>tcAddEditUser</value>
+  </data>
+  <data name="&gt;&gt;tpPersonalInfo.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;tpLoginInfo.Name" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;tpLoginInfo.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tpLoginInfo.Parent" xml:space="preserve">
+    <value>tcAddEditUser</value>
+  </data>
+  <data name="&gt;&gt;tpLoginInfo.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="tcAddEditUser.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 12pt</value>
+  </data>
+  <data name="tcAddEditUser.Location" type="System.Drawing.Point, System.Drawing">
+    <value>31, 101</value>
+  </data>
+  <data name="tcAddEditUser.Size" type="System.Drawing.Size, System.Drawing">
+    <value>876, 428</value>
+  </data>
+  <data name="tcAddEditUser.TabIndex" type="System.Int32, mscorlib">
+    <value>21</value>
+  </data>
+  <data name="&gt;&gt;tcAddEditUser.Name" xml:space="preserve">
+    <value>tcAddEditUser</value>
+  </data>
+  <data name="&gt;&gt;tcAddEditUser.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabControl, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tcAddEditUser.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;tcAddEditUser.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;ctrlPersonCardWithSearch1.Name" xml:space="preserve">
+    <value>ctrlPersonCardWithSearch1</value>
+  </data>
+  <data name="&gt;&gt;ctrlPersonCardWithSearch1.Type" xml:space="preserve">
+    <value>DVLD_Presentation.People.Controls.ctrlPersonCardWithSearch, DVLD_Presentation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;ctrlPersonCardWithSearch1.Parent" xml:space="preserve">
+    <value>tpPersonalInfo</value>
+  </data>
+  <data name="&gt;&gt;ctrlPersonCardWithSearch1.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;btnNext.Name" xml:space="preserve">
+    <value>btnNext</value>
+  </data>
+  <data name="&gt;&gt;btnNext.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btnNext.Parent" xml:space="preserve">
+    <value>tpPersonalInfo</value>
+  </data>
+  <data name="&gt;&gt;btnNext.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="tpPersonalInfo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 29</value>
+  </data>
+  <data name="tpPersonalInfo.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 3, 3, 3</value>
+  </data>
+  <data name="tpPersonalInfo.Size" type="System.Drawing.Size, System.Drawing">
+    <value>868, 395</value>
+  </data>
+  <data name="tpPersonalInfo.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="tpPersonalInfo.Text" xml:space="preserve">
+    <value>Personal Info</value>
+  </data>
+  <data name="&gt;&gt;tpPersonalInfo.Name" xml:space="preserve">
+    <value>tpPersonalInfo</value>
+  </data>
+  <data name="&gt;&gt;tpPersonalInfo.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tpPersonalInfo.Parent" xml:space="preserve">
+    <value>tcAddEditUser</value>
+  </data>
+  <data name="&gt;&gt;tpPersonalInfo.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="ctrlPersonCardWithSearch1.AutoSizeMode" type="System.Windows.Forms.AutoSizeMode, System.Windows.Forms">
+    <value>GrowAndShrink</value>
+  </data>
+  <data name="ctrlPersonCardWithSearch1.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 8.25pt</value>
+  </data>
+  <data name="ctrlPersonCardWithSearch1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>13, 12</value>
+  </data>
+  <data name="ctrlPersonCardWithSearch1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>842, 328</value>
+  </data>
+  <data name="ctrlPersonCardWithSearch1.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;ctrlPersonCardWithSearch1.Name" xml:space="preserve">
+    <value>ctrlPersonCardWithSearch1</value>
+  </data>
+  <data name="&gt;&gt;ctrlPersonCardWithSearch1.Type" xml:space="preserve">
+    <value>DVLD_Presentation.People.Controls.ctrlPersonCardWithSearch, DVLD_Presentation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;ctrlPersonCardWithSearch1.Parent" xml:space="preserve">
+    <value>tpPersonalInfo</value>
+  </data>
+  <data name="&gt;&gt;ctrlPersonCardWithSearch1.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="btnNext.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 12pt</value>
+  </data>
+  <data name="btnNext.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btnNext.Location" type="System.Drawing.Point, System.Drawing">
+    <value>721, 344</value>
+  </data>
+  <data name="btnNext.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 36</value>
+  </data>
+  <data name="btnNext.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="btnNext.Text" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="&gt;&gt;btnNext.Name" xml:space="preserve">
+    <value>btnNext</value>
+  </data>
+  <data name="&gt;&gt;btnNext.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btnNext.Parent" xml:space="preserve">
+    <value>tpPersonalInfo</value>
+  </data>
+  <data name="&gt;&gt;btnNext.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;btnGeneratePassword.Name" xml:space="preserve">
+    <value>btnGeneratePassword</value>
+  </data>
+  <data name="&gt;&gt;btnGeneratePassword.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btnGeneratePassword.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;btnGeneratePassword.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;tbConfirmPassword.Name" xml:space="preserve">
+    <value>tbConfirmPassword</value>
+  </data>
+  <data name="&gt;&gt;tbConfirmPassword.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tbConfirmPassword.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;tbConfirmPassword.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;cbShowPassword.Name" xml:space="preserve">
+    <value>cbShowPassword</value>
   </data>
   <data name="&gt;&gt;cbShowPassword.Type" xml:space="preserve">
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="btnGeneratePassword.Size" type="System.Drawing.Size, System.Drawing">
-    <value>238, 36</value>
-  </data>
-  <data name="cbIsActive.Text" xml:space="preserve">
-    <value>Is Active</value>
   </data>
   <data name="&gt;&gt;cbShowPassword.Parent" xml:space="preserve">
     <value>tpLoginInfo</value>
@@ -221,624 +411,650 @@
   <data name="&gt;&gt;cbShowPassword.ZOrder" xml:space="preserve">
     <value>2</value>
   </data>
-  <data name="lblConfirmPassword.Text" xml:space="preserve">
-    <value>Confirm Password:</value>
+  <data name="&gt;&gt;btnBack.Name" xml:space="preserve">
+    <value>btnBack</value>
   </data>
-  <data name="&gt;&gt;lblConfirmPassword.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="PbIconID.Size" type="System.Drawing.Size, System.Drawing">
-    <value>32, 32</value>
-  </data>
-  <data name="&gt;&gt;tcAddEditUser.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
-  <data name="&gt;&gt;lblConfirmPassword.Name" xml:space="preserve">
-    <value>lblConfirmPassword</value>
-  </data>
-  <data name="&gt;&gt;PbIconID.Parent" xml:space="preserve">
-    <value>tpLoginInfo</value>
-  </data>
-  <data name="cbIsActive.Location" type="System.Drawing.Point, System.Drawing">
-    <value>276, 297</value>
-  </data>
-  <data name="lblTitle.Size" type="System.Drawing.Size, System.Drawing">
-    <value>0, 37</value>
-  </data>
-  <data name="&gt;&gt;tpPersonalInfo.Name" xml:space="preserve">
-    <value>tpPersonalInfo</value>
-  </data>
-  <data name="&gt;&gt;$this.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;PbIconID.Name" xml:space="preserve">
-    <value>PbIconID</value>
-  </data>
-  <data name="&gt;&gt;tbConfirmPassword.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="pbConfirmationPassword.Location" type="System.Drawing.Point, System.Drawing">
-    <value>216, 243</value>
-  </data>
-  <data name="cbShowPassword.Text" xml:space="preserve">
-    <value>Show Password</value>
-  </data>
-  <data name="lblUserIdValue.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 12pt, style=Bold</value>
-  </data>
-  <data name="&gt;&gt;tbConfirmPassword.Parent" xml:space="preserve">
-    <value>tpLoginInfo</value>
-  </data>
-  <data name="btnGeneratePassword.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="&gt;&gt;cbIsActive.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
-  <data name="tbConfirmPassword.Location" type="System.Drawing.Point, System.Drawing">
-    <value>276, 246</value>
-  </data>
-  <data name="ctrlPersonCardWithSearch1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>13, 12</value>
-  </data>
-  <data name="btnNext.Location" type="System.Drawing.Point, System.Drawing">
-    <value>721, 344</value>
-  </data>
-  <data name="&gt;&gt;ctrlPersonCardWithSearch1.Parent" xml:space="preserve">
-    <value>tpPersonalInfo</value>
-  </data>
-  <data name="lblSaveFailed.TabIndex" type="System.Int32, mscorlib">
-    <value>24</value>
-  </data>
-  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="btnSave.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="&gt;&gt;lblConfirmPassword.Parent" xml:space="preserve">
-    <value>tpLoginInfo</value>
-  </data>
-  <data name="btnClose.Location" type="System.Drawing.Point, System.Drawing">
-    <value>629, 553</value>
-  </data>
-  <data name="btnGeneratePassword.Text" xml:space="preserve">
-    <value>Generate Password</value>
-  </data>
-  <data name="pbPassword.TabIndex" type="System.Int32, mscorlib">
-    <value>6</value>
-  </data>
-  <data name="tpPersonalInfo.Size" type="System.Drawing.Size, System.Drawing">
-    <value>868, 395</value>
-  </data>
-  <data name="tpPersonalInfo.Location" type="System.Drawing.Point, System.Drawing">
-    <value>4, 29</value>
-  </data>
-  <data name="lblUserIdValue.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="$this.StartPosition" type="System.Windows.Forms.FormStartPosition, System.Windows.Forms">
-    <value>CenterParent</value>
-  </data>
-  <data name="tcAddEditUser.Size" type="System.Drawing.Size, System.Drawing">
-    <value>876, 428</value>
-  </data>
-  <data name="&gt;&gt;pbPassword.ZOrder" xml:space="preserve">
-    <value>13</value>
-  </data>
-  <data name="cbShowPassword.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="&gt;&gt;pbConfirmationPassword.Parent" xml:space="preserve">
-    <value>tpLoginInfo</value>
-  </data>
-  <data name="&gt;&gt;lblUserName.Parent" xml:space="preserve">
-    <value>tpLoginInfo</value>
-  </data>
-  <data name="&gt;&gt;tpLoginInfo.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="btnNext.Text" xml:space="preserve">
-    <value>Next</value>
-  </data>
-  <data name="tbPassword.Location" type="System.Drawing.Point, System.Drawing">
-    <value>276, 178</value>
-  </data>
-  <data name="lblSaveFailed.Size" type="System.Drawing.Size, System.Drawing">
-    <value>263, 20</value>
-  </data>
-  <data name="cbShowPassword.TabIndex" type="System.Int32, mscorlib">
-    <value>5</value>
-  </data>
-  <data name="&gt;&gt;tbPassword.ZOrder" xml:space="preserve">
-    <value>5</value>
-  </data>
-  <data name="&gt;&gt;lblUserID.Parent" xml:space="preserve">
-    <value>tpLoginInfo</value>
-  </data>
-  <data name="tbPassword.TabIndex" type="System.Int32, mscorlib">
-    <value>4</value>
-  </data>
-  <data name="lblUserName.Text" xml:space="preserve">
-    <value>Username:</value>
-  </data>
-  <data name="lblUserIdValue.Size" type="System.Drawing.Size, System.Drawing">
-    <value>41, 21</value>
-  </data>
-  <data name="&gt;&gt;lblUserName.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="lblSaveFailed.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="pbPassword.Location" type="System.Drawing.Point, System.Drawing">
-    <value>216, 175</value>
-  </data>
-  <data name="pbConfirmationPassword.Size" type="System.Drawing.Size, System.Drawing">
-    <value>32, 32</value>
-  </data>
-  <data name="&gt;&gt;btnClose.Name" xml:space="preserve">
-    <value>btnClose</value>
-  </data>
-  <data name="pbIconUserName.Size" type="System.Drawing.Size, System.Drawing">
-    <value>32, 32</value>
-  </data>
-  <data name="btnSave.Text" xml:space="preserve">
-    <value>Save</value>
-  </data>
-  <data name="&gt;&gt;btnGeneratePassword.Parent" xml:space="preserve">
-    <value>tpLoginInfo</value>
-  </data>
-  <data name="&gt;&gt;lblSaveFailed.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;btnGeneratePassword.Type" xml:space="preserve">
+  <data name="&gt;&gt;btnBack.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="tpLoginInfo.Size" type="System.Drawing.Size, System.Drawing">
-    <value>868, 395</value>
-  </data>
-  <data name="&gt;&gt;PbIconID.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="lblSaveFailed.Text" xml:space="preserve">
-    <value>Please correct the invalid fields.</value>
-  </data>
-  <data name="lblUserID.Text" xml:space="preserve">
-    <value>User ID:</value>
-  </data>
-  <data name="btnBack.Size" type="System.Drawing.Size, System.Drawing">
-    <value>135, 36</value>
-  </data>
-  <data name="lblSaveFailed.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="&gt;&gt;tpPersonalInfo.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;btnNext.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;lblUserID.Name" xml:space="preserve">
-    <value>lblUserID</value>
-  </data>
-  <data name="&gt;&gt;btnBack.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
-  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
-    <value>6, 13</value>
-  </data>
-  <data name="&gt;&gt;pbConfirmationPassword.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="tbConfirmPassword.TabIndex" type="System.Int32, mscorlib">
-    <value>6</value>
-  </data>
-  <data name="&gt;&gt;btnClose.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;pbConfirmationPassword.ZOrder" xml:space="preserve">
-    <value>12</value>
-  </data>
-  <data name="&gt;&gt;ctrlPersonCardWithSearch1.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;lblUserIdValue.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="lblPassword.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="$this.Text" xml:space="preserve">
-    <value>Add / Update User</value>
-  </data>
-  <data name="tpPersonalInfo.Text" xml:space="preserve">
-    <value>Personal Info</value>
-  </data>
-  <data name="pbConfirmationPassword.TabIndex" type="System.Int32, mscorlib">
-    <value>6</value>
-  </data>
-  <data name="lblUserID.TabIndex" type="System.Int32, mscorlib">
-    <value>2</value>
-  </data>
-  <data name="tbUserName.TabIndex" type="System.Int32, mscorlib">
-    <value>3</value>
-  </data>
-  <data name="ctrlPersonCardWithSearch1.TabIndex" type="System.Int32, mscorlib">
-    <value>3</value>
-  </data>
-  <data name="lblConfirmPassword.Size" type="System.Drawing.Size, System.Drawing">
-    <value>152, 21</value>
-  </data>
-  <data name="&gt;&gt;tbPassword.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;btnGeneratePassword.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="lblConfirmPassword.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="&gt;&gt;btnSave.Name" xml:space="preserve">
-    <value>btnSave</value>
-  </data>
-  <data name="btnGeneratePassword.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft Sans Serif, 12pt</value>
-  </data>
-  <data name="btnBack.TabIndex" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="&gt;&gt;pbPassword.Parent" xml:space="preserve">
-    <value>tpLoginInfo</value>
-  </data>
-  <data name="lblTitle.Location" type="System.Drawing.Point, System.Drawing">
-    <value>470, 31</value>
-  </data>
-  <data name="&gt;&gt;tbUserName.Parent" xml:space="preserve">
-    <value>tpLoginInfo</value>
-  </data>
-  <data name="lblUserIdValue.TabIndex" type="System.Int32, mscorlib">
-    <value>7</value>
-  </data>
-  <data name="pbPassword.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
-    <value>Center</value>
-  </data>
-  <data name="lblSaveFailed.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft Sans Serif, 12pt, style=Bold</value>
-  </data>
-  <data name="lblUserIdValue.Location" type="System.Drawing.Point, System.Drawing">
-    <value>273, 47</value>
-  </data>
-  <data name="&gt;&gt;cbIsActive.Name" xml:space="preserve">
-    <value>cbIsActive</value>
-  </data>
-  <data name="btnNext.TabIndex" type="System.Int32, mscorlib">
-    <value>2</value>
   </data>
   <data name="&gt;&gt;btnBack.Parent" xml:space="preserve">
     <value>tpLoginInfo</value>
   </data>
-  <data name="btnClose.Text" xml:space="preserve">
-    <value>Close</value>
+  <data name="&gt;&gt;btnBack.ZOrder" xml:space="preserve">
+    <value>3</value>
   </data>
-  <data name="btnClose.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
+  <data name="&gt;&gt;cbIsActive.Name" xml:space="preserve">
+    <value>cbIsActive</value>
   </data>
-  <data name="&gt;&gt;pbPassword.Name" xml:space="preserve">
-    <value>pbPassword</value>
+  <data name="&gt;&gt;cbIsActive.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;cbIsActive.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;cbIsActive.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;tbPassword.Name" xml:space="preserve">
+    <value>tbPassword</value>
+  </data>
+  <data name="&gt;&gt;tbPassword.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbPassword.Parent" xml:space="preserve">
     <value>tpLoginInfo</value>
   </data>
-  <data name="lblUserName.Location" type="System.Drawing.Point, System.Drawing">
-    <value>109, 113</value>
+  <data name="&gt;&gt;tbPassword.ZOrder" xml:space="preserve">
+    <value>5</value>
   </data>
-  <data name="lblTitle.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
+  <data name="&gt;&gt;tbUserName.Name" xml:space="preserve">
+    <value>tbUserName</value>
   </data>
-  <data name="tbConfirmPassword.Size" type="System.Drawing.Size, System.Drawing">
-    <value>168, 26</value>
+  <data name="&gt;&gt;tbUserName.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;cbIsActive.Parent" xml:space="preserve">
+  <data name="&gt;&gt;tbUserName.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;tbUserName.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="&gt;&gt;lblConfirmPassword.Name" xml:space="preserve">
+    <value>lblConfirmPassword</value>
+  </data>
+  <data name="&gt;&gt;lblConfirmPassword.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblConfirmPassword.Parent" xml:space="preserve">
     <value>tpLoginInfo</value>
   </data>
   <data name="&gt;&gt;lblConfirmPassword.ZOrder" xml:space="preserve">
     <value>7</value>
   </data>
-  <data name="lblTitle.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft Sans Serif, 24pt, style=Bold</value>
+  <data name="&gt;&gt;lblPassword.Name" xml:space="preserve">
+    <value>lblPassword</value>
+  </data>
+  <data name="&gt;&gt;lblPassword.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblPassword.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;lblPassword.ZOrder" xml:space="preserve">
+    <value>8</value>
+  </data>
+  <data name="&gt;&gt;pbIconUserName.Name" xml:space="preserve">
+    <value>pbIconUserName</value>
   </data>
   <data name="&gt;&gt;pbIconUserName.Type" xml:space="preserve">
     <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="cbShowPassword.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 12pt</value>
+  <data name="&gt;&gt;pbIconUserName.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
   </data>
-  <data name="&gt;&gt;epValidateInput.Name" xml:space="preserve">
-    <value>epValidateInput</value>
+  <data name="&gt;&gt;pbIconUserName.ZOrder" xml:space="preserve">
+    <value>9</value>
   </data>
-  <data name="&gt;&gt;tbUserName.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="&gt;&gt;lblUserName.Name" xml:space="preserve">
+    <value>lblUserName</value>
   </data>
-  <data name="btnNext.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft Sans Serif, 12pt</value>
+  <data name="&gt;&gt;lblUserName.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="btnClose.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft Sans Serif, 12pt</value>
+  <data name="&gt;&gt;lblUserName.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
   </data>
-  <data name="&gt;&gt;$this.Name" xml:space="preserve">
-    <value>frmAddUpdateUser</value>
+  <data name="&gt;&gt;lblUserName.ZOrder" xml:space="preserve">
+    <value>10</value>
   </data>
-  <data name="&gt;&gt;tbConfirmPassword.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;lblUserIdValue.Name" xml:space="preserve">
+    <value>lblUserIdValue</value>
+  </data>
+  <data name="&gt;&gt;lblUserIdValue.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblUserIdValue.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;lblUserIdValue.ZOrder" xml:space="preserve">
+    <value>11</value>
+  </data>
+  <data name="&gt;&gt;pbConfirmationPassword.Name" xml:space="preserve">
+    <value>pbConfirmationPassword</value>
+  </data>
+  <data name="&gt;&gt;pbConfirmationPassword.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pbConfirmationPassword.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;pbConfirmationPassword.ZOrder" xml:space="preserve">
+    <value>12</value>
+  </data>
+  <data name="&gt;&gt;pbPassword.Name" xml:space="preserve">
+    <value>pbPassword</value>
+  </data>
+  <data name="&gt;&gt;pbPassword.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pbPassword.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;pbPassword.ZOrder" xml:space="preserve">
+    <value>13</value>
+  </data>
+  <data name="&gt;&gt;PbIconID.Name" xml:space="preserve">
+    <value>PbIconID</value>
+  </data>
+  <data name="&gt;&gt;PbIconID.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;PbIconID.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;PbIconID.ZOrder" xml:space="preserve">
+    <value>14</value>
+  </data>
+  <data name="&gt;&gt;lblUserID.Name" xml:space="preserve">
+    <value>lblUserID</value>
+  </data>
+  <data name="&gt;&gt;lblUserID.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblUserID.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;lblUserID.ZOrder" xml:space="preserve">
+    <value>15</value>
+  </data>
+  <data name="tpLoginInfo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 29</value>
+  </data>
+  <data name="tpLoginInfo.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 3, 3, 3</value>
+  </data>
+  <data name="tpLoginInfo.Size" type="System.Drawing.Size, System.Drawing">
+    <value>868, 395</value>
+  </data>
+  <data name="tpLoginInfo.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
   </data>
-  <data name="cbIsActive.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
+  <data name="tpLoginInfo.Text" xml:space="preserve">
+    <value>Login Info</value>
   </data>
-  <data name="&gt;&gt;tcAddEditUser.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabControl, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="lblUserName.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 12pt, style=Bold</value>
-  </data>
-  <data name="pbPassword.Size" type="System.Drawing.Size, System.Drawing">
-    <value>32, 32</value>
-  </data>
-  <data name="lblConfirmPassword.Location" type="System.Drawing.Point, System.Drawing">
-    <value>48, 249</value>
-  </data>
-  <data name="btnBack.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft Sans Serif, 12pt</value>
-  </data>
-  <data name="&gt;&gt;pbIconUserName.Parent" xml:space="preserve">
+  <data name="&gt;&gt;tpLoginInfo.Name" xml:space="preserve">
     <value>tpLoginInfo</value>
   </data>
   <data name="&gt;&gt;tpLoginInfo.Type" xml:space="preserve">
     <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;lblUserID.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="&gt;&gt;tpLoginInfo.Parent" xml:space="preserve">
+    <value>tcAddEditUser</value>
   </data>
-  <data name="&gt;&gt;lblTitle.Parent" xml:space="preserve">
-    <value>$this</value>
+  <data name="&gt;&gt;tpLoginInfo.ZOrder" xml:space="preserve">
+    <value>1</value>
   </data>
-  <data name="btnSave.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+  <data name="btnGeneratePassword.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 12pt</value>
+  </data>
+  <data name="btnGeneratePassword.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
   </data>
-  <data name="lblTitle.TabIndex" type="System.Int32, mscorlib">
-    <value>20</value>
+  <data name="btnGeneratePassword.Location" type="System.Drawing.Point, System.Drawing">
+    <value>617, 344</value>
   </data>
-  <data name="&gt;&gt;btnNext.Parent" xml:space="preserve">
-    <value>tpPersonalInfo</value>
+  <data name="btnGeneratePassword.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 36</value>
   </data>
-  <data name="&gt;&gt;epValidateInput.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ErrorProvider, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="btnGeneratePassword.TabIndex" type="System.Int32, mscorlib">
+    <value>13</value>
   </data>
-  <data name="&gt;&gt;ctrlPersonCardWithSearch1.Type" xml:space="preserve">
-    <value>DVLD_Presentation.People.Controls.ctrlPersonCardWithSearch, DVLD_Presentation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  <data name="btnGeneratePassword.Text" xml:space="preserve">
+    <value>Generate Password</value>
   </data>
-  <data name="tpPersonalInfo.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>3, 3, 3, 3</value>
+  <data name="&gt;&gt;btnGeneratePassword.Name" xml:space="preserve">
+    <value>btnGeneratePassword</value>
   </data>
-  <data name="lblUserIdValue.Text" xml:space="preserve">
-    <value>N/A</value>
+  <data name="&gt;&gt;btnGeneratePassword.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="PbIconID.TabIndex" type="System.Int32, mscorlib">
+  <data name="&gt;&gt;btnGeneratePassword.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;btnGeneratePassword.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="tbConfirmPassword.Location" type="System.Drawing.Point, System.Drawing">
+    <value>276, 246</value>
+  </data>
+  <data name="tbConfirmPassword.Size" type="System.Drawing.Size, System.Drawing">
+    <value>168, 26</value>
+  </data>
+  <data name="tbConfirmPassword.TabIndex" type="System.Int32, mscorlib">
     <value>6</value>
   </data>
-  <data name="lblTitle.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
+  <data name="&gt;&gt;tbConfirmPassword.Name" xml:space="preserve">
+    <value>tbConfirmPassword</value>
+  </data>
+  <data name="&gt;&gt;tbConfirmPassword.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tbConfirmPassword.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;tbConfirmPassword.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="cbShowPassword.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="cbShowPassword.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 12pt</value>
+  </data>
+  <data name="cbShowPassword.Location" type="System.Drawing.Point, System.Drawing">
+    <value>474, 179</value>
+  </data>
+  <data name="cbShowPassword.Size" type="System.Drawing.Size, System.Drawing">
+    <value>138, 25</value>
+  </data>
+  <data name="cbShowPassword.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="cbShowPassword.Text" xml:space="preserve">
+    <value>Show Password</value>
+  </data>
+  <data name="&gt;&gt;cbShowPassword.Name" xml:space="preserve">
+    <value>cbShowPassword</value>
+  </data>
+  <data name="&gt;&gt;cbShowPassword.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;cbShowPassword.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;cbShowPassword.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="btnBack.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 12pt</value>
+  </data>
+  <data name="btnBack.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
   </data>
   <data name="btnBack.Location" type="System.Drawing.Point, System.Drawing">
     <value>20, 344</value>
   </data>
-  <data name="&gt;&gt;btnClose.Type" xml:space="preserve">
+  <data name="btnBack.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 36</value>
+  </data>
+  <data name="btnBack.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="btnBack.Text" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="&gt;&gt;btnBack.Name" xml:space="preserve">
+    <value>btnBack</value>
+  </data>
+  <data name="&gt;&gt;btnBack.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="tcAddEditUser.TabIndex" type="System.Int32, mscorlib">
-    <value>21</value>
+  <data name="&gt;&gt;btnBack.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
   </data>
-  <data name="lblPassword.Size" type="System.Drawing.Size, System.Drawing">
-    <value>86, 21</value>
+  <data name="&gt;&gt;btnBack.ZOrder" xml:space="preserve">
+    <value>3</value>
   </data>
-  <data name="&gt;&gt;lblUserIdValue.ZOrder" xml:space="preserve">
-    <value>11</value>
-  </data>
-  <data name="&gt;&gt;tpPersonalInfo.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="lblUserName.Size" type="System.Drawing.Size, System.Drawing">
-    <value>91, 21</value>
-  </data>
-  <data name="tpLoginInfo.Text" xml:space="preserve">
-    <value>Login Info</value>
-  </data>
-  <data name="lblUserID.AutoSize" type="System.Boolean, mscorlib">
+  <data name="cbIsActive.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="&gt;&gt;lblUserName.ZOrder" xml:space="preserve">
-    <value>10</value>
+  <data name="cbIsActive.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 12pt</value>
   </data>
-  <data name="btnClose.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
+  <data name="cbIsActive.Location" type="System.Drawing.Point, System.Drawing">
+    <value>276, 297</value>
+  </data>
+  <data name="cbIsActive.Size" type="System.Drawing.Size, System.Drawing">
+    <value>86, 25</value>
+  </data>
+  <data name="cbIsActive.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="cbIsActive.Text" xml:space="preserve">
+    <value>Is Active</value>
+  </data>
+  <data name="&gt;&gt;cbIsActive.Name" xml:space="preserve">
+    <value>cbIsActive</value>
+  </data>
+  <data name="&gt;&gt;cbIsActive.Type" xml:space="preserve">
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;cbIsActive.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;cbIsActive.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="tbPassword.Location" type="System.Drawing.Point, System.Drawing">
+    <value>276, 178</value>
+  </data>
+  <data name="tbPassword.Size" type="System.Drawing.Size, System.Drawing">
+    <value>168, 26</value>
+  </data>
+  <data name="tbPassword.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;tbPassword.Name" xml:space="preserve">
+    <value>tbPassword</value>
+  </data>
+  <data name="&gt;&gt;tbPassword.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tbPassword.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;tbPassword.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="tbUserName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>276, 110</value>
+  </data>
+  <data name="tbUserName.Size" type="System.Drawing.Size, System.Drawing">
+    <value>168, 26</value>
+  </data>
+  <data name="tbUserName.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;tbUserName.Name" xml:space="preserve">
+    <value>tbUserName</value>
+  </data>
+  <data name="&gt;&gt;tbUserName.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tbUserName.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;tbUserName.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="lblConfirmPassword.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
   </data>
   <data name="lblConfirmPassword.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 12pt, style=Bold</value>
   </data>
-  <data name="&gt;&gt;pbConfirmationPassword.Name" xml:space="preserve">
-    <value>pbConfirmationPassword</value>
+  <data name="lblConfirmPassword.Location" type="System.Drawing.Point, System.Drawing">
+    <value>48, 249</value>
+  </data>
+  <data name="lblConfirmPassword.Size" type="System.Drawing.Size, System.Drawing">
+    <value>152, 21</value>
+  </data>
+  <data name="lblConfirmPassword.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="lblConfirmPassword.Text" xml:space="preserve">
+    <value>Confirm Password:</value>
+  </data>
+  <data name="&gt;&gt;lblConfirmPassword.Name" xml:space="preserve">
+    <value>lblConfirmPassword</value>
+  </data>
+  <data name="&gt;&gt;lblConfirmPassword.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblConfirmPassword.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;lblConfirmPassword.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="lblPassword.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lblPassword.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 12pt, style=Bold</value>
+  </data>
+  <data name="lblPassword.Location" type="System.Drawing.Point, System.Drawing">
+    <value>114, 181</value>
+  </data>
+  <data name="lblPassword.Size" type="System.Drawing.Size, System.Drawing">
+    <value>86, 21</value>
+  </data>
+  <data name="lblPassword.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="lblPassword.Text" xml:space="preserve">
+    <value>Password:</value>
   </data>
   <data name="&gt;&gt;lblPassword.Name" xml:space="preserve">
     <value>lblPassword</value>
   </data>
-  <data name="PbIconID.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+  <data name="&gt;&gt;lblPassword.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblPassword.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;lblPassword.ZOrder" xml:space="preserve">
+    <value>8</value>
+  </data>
+  <data name="pbIconUserName.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Center</value>
   </data>
   <data name="pbIconUserName.Location" type="System.Drawing.Point, System.Drawing">
     <value>216, 107</value>
   </data>
-  <data name="&gt;&gt;lblUserIdValue.Parent" xml:space="preserve">
-    <value>tpLoginInfo</value>
-  </data>
-  <data name="tbUserName.Size" type="System.Drawing.Size, System.Drawing">
-    <value>168, 26</value>
+  <data name="pbIconUserName.Size" type="System.Drawing.Size, System.Drawing">
+    <value>32, 32</value>
   </data>
   <data name="pbIconUserName.TabIndex" type="System.Int32, mscorlib">
     <value>12</value>
   </data>
-  <data name="&gt;&gt;tbUserName.ZOrder" xml:space="preserve">
-    <value>6</value>
+  <data name="&gt;&gt;pbIconUserName.Name" xml:space="preserve">
+    <value>pbIconUserName</value>
   </data>
-  <data name="&gt;&gt;lblUserIdValue.Name" xml:space="preserve">
-    <value>lblUserIdValue</value>
+  <data name="&gt;&gt;pbIconUserName.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="lblUserName.TabIndex" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="&gt;&gt;btnGeneratePassword.Name" xml:space="preserve">
-    <value>btnGeneratePassword</value>
-  </data>
-  <data name="btnBack.Text" xml:space="preserve">
-    <value>Back</value>
-  </data>
-  <data name="&gt;&gt;lblTitle.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
-  <data name="btnSave.Size" type="System.Drawing.Size, System.Drawing">
-    <value>135, 36</value>
-  </data>
-  <data name="btnNext.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleRight</value>
-  </data>
-  <data name="&gt;&gt;lblTitle.Name" xml:space="preserve">
-    <value>lblTitle</value>
-  </data>
-  <data name="PbIconID.Location" type="System.Drawing.Point, System.Drawing">
-    <value>216, 39</value>
-  </data>
-  <data name="&gt;&gt;lblTitle.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;btnBack.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="lblPassword.Location" type="System.Drawing.Point, System.Drawing">
-    <value>114, 181</value>
-  </data>
-  <data name="lblPassword.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 12pt, style=Bold</value>
-  </data>
-  <data name="&gt;&gt;tpLoginInfo.Name" xml:space="preserve">
+  <data name="&gt;&gt;pbIconUserName.Parent" xml:space="preserve">
     <value>tpLoginInfo</value>
   </data>
-  <data name="&gt;&gt;btnNext.Name" xml:space="preserve">
-    <value>btnNext</value>
-  </data>
-  <data name="lblTitle.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
-    <value>Top</value>
-  </data>
-  <data name="cbIsActive.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 12pt</value>
-  </data>
-  <data name="&gt;&gt;btnClose.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
-  <data name="&gt;&gt;btnSave.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="cbIsActive.TabIndex" type="System.Int32, mscorlib">
-    <value>7</value>
-  </data>
-  <data name="tcAddEditUser.Location" type="System.Drawing.Point, System.Drawing">
-    <value>31, 101</value>
-  </data>
-  <data name="tbPassword.Size" type="System.Drawing.Size, System.Drawing">
-    <value>168, 26</value>
-  </data>
-  <data name="&gt;&gt;tpLoginInfo.Parent" xml:space="preserve">
-    <value>tcAddEditUser</value>
-  </data>
-  <data name="btnSave.Location" type="System.Drawing.Point, System.Drawing">
-    <value>770, 553</value>
-  </data>
-  <data name="&gt;&gt;lblUserID.ZOrder" xml:space="preserve">
-    <value>15</value>
-  </data>
-  <data name="cbShowPassword.Size" type="System.Drawing.Size, System.Drawing">
-    <value>138, 25</value>
-  </data>
-  <data name="&gt;&gt;tpPersonalInfo.Parent" xml:space="preserve">
-    <value>tcAddEditUser</value>
+  <data name="&gt;&gt;pbIconUserName.ZOrder" xml:space="preserve">
+    <value>9</value>
   </data>
   <data name="lblUserName.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
+  <data name="lblUserName.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 12pt, style=Bold</value>
+  </data>
+  <data name="lblUserName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>109, 113</value>
+  </data>
+  <data name="lblUserName.Size" type="System.Drawing.Size, System.Drawing">
+    <value>91, 21</value>
+  </data>
+  <data name="lblUserName.TabIndex" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="lblUserName.Text" xml:space="preserve">
+    <value>Username:</value>
+  </data>
   <data name="&gt;&gt;lblUserName.Name" xml:space="preserve">
     <value>lblUserName</value>
   </data>
-  <data name="&gt;&gt;lblSaveFailed.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="btnNext.Size" type="System.Drawing.Size, System.Drawing">
-    <value>135, 36</value>
-  </data>
-  <data name="tcAddEditUser.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft Sans Serif, 12pt</value>
-  </data>
-  <data name="lblUserID.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 12pt, style=Bold</value>
-  </data>
-  <data name="btnBack.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="&gt;&gt;btnSave.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="ctrlPersonCardWithSearch1.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft Sans Serif, 8.25pt</value>
-  </data>
-  <data name="tpLoginInfo.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>3, 3, 3, 3</value>
-  </data>
-  <data name="&gt;&gt;lblPassword.Type" xml:space="preserve">
+  <data name="&gt;&gt;lblUserName.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;PbIconID.ZOrder" xml:space="preserve">
-    <value>14</value>
+  <data name="&gt;&gt;lblUserName.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
   </data>
-  <data name="lblUserID.Location" type="System.Drawing.Point, System.Drawing">
-    <value>131, 45</value>
+  <data name="&gt;&gt;lblUserName.ZOrder" xml:space="preserve">
+    <value>10</value>
   </data>
-  <data name="lblSaveFailed.Location" type="System.Drawing.Point, System.Drawing">
-    <value>44, 561</value>
+  <data name="lblUserIdValue.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
   </data>
-  <data name="btnGeneratePassword.TabIndex" type="System.Int32, mscorlib">
-    <value>13</value>
+  <data name="lblUserIdValue.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 12pt, style=Bold</value>
+  </data>
+  <data name="lblUserIdValue.Location" type="System.Drawing.Point, System.Drawing">
+    <value>273, 47</value>
+  </data>
+  <data name="lblUserIdValue.Size" type="System.Drawing.Size, System.Drawing">
+    <value>41, 21</value>
+  </data>
+  <data name="lblUserIdValue.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="lblUserIdValue.Text" xml:space="preserve">
+    <value>N/A</value>
+  </data>
+  <data name="&gt;&gt;lblUserIdValue.Name" xml:space="preserve">
+    <value>lblUserIdValue</value>
+  </data>
+  <data name="&gt;&gt;lblUserIdValue.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblUserIdValue.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;lblUserIdValue.ZOrder" xml:space="preserve">
+    <value>11</value>
   </data>
   <data name="pbConfirmationPassword.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Center</value>
   </data>
-  <data name="&gt;&gt;btnNext.ZOrder" xml:space="preserve">
-    <value>1</value>
+  <data name="pbConfirmationPassword.Location" type="System.Drawing.Point, System.Drawing">
+    <value>216, 243</value>
   </data>
-  <data name="pbIconUserName.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+  <data name="pbConfirmationPassword.Size" type="System.Drawing.Size, System.Drawing">
+    <value>32, 32</value>
+  </data>
+  <data name="pbConfirmationPassword.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
+  </data>
+  <data name="&gt;&gt;pbConfirmationPassword.Name" xml:space="preserve">
+    <value>pbConfirmationPassword</value>
+  </data>
+  <data name="&gt;&gt;pbConfirmationPassword.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pbConfirmationPassword.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;pbConfirmationPassword.ZOrder" xml:space="preserve">
+    <value>12</value>
+  </data>
+  <data name="pbPassword.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
     <value>Center</value>
   </data>
-  <data name="cbIsActive.Size" type="System.Drawing.Size, System.Drawing">
-    <value>86, 25</value>
+  <data name="pbPassword.Location" type="System.Drawing.Point, System.Drawing">
+    <value>216, 175</value>
   </data>
-  <data name="ctrlPersonCardWithSearch1.AutoSizeMode" type="System.Windows.Forms.AutoSizeMode, System.Windows.Forms">
-    <value>GrowAndShrink</value>
+  <data name="pbPassword.Size" type="System.Drawing.Size, System.Drawing">
+    <value>32, 32</value>
   </data>
-  <data name="&gt;&gt;lblSaveFailed.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="pbPassword.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
   </data>
-  <data name="&gt;&gt;tbPassword.Name" xml:space="preserve">
-    <value>tbPassword</value>
+  <data name="&gt;&gt;pbPassword.Name" xml:space="preserve">
+    <value>pbPassword</value>
+  </data>
+  <data name="&gt;&gt;pbPassword.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pbPassword.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;pbPassword.ZOrder" xml:space="preserve">
+    <value>13</value>
+  </data>
+  <data name="PbIconID.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Center</value>
+  </data>
+  <data name="PbIconID.Location" type="System.Drawing.Point, System.Drawing">
+    <value>216, 39</value>
+  </data>
+  <data name="PbIconID.Size" type="System.Drawing.Size, System.Drawing">
+    <value>32, 32</value>
+  </data>
+  <data name="PbIconID.TabIndex" type="System.Int32, mscorlib">
+    <value>6</value>
+  </data>
+  <data name="&gt;&gt;PbIconID.Name" xml:space="preserve">
+    <value>PbIconID</value>
+  </data>
+  <data name="&gt;&gt;PbIconID.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;PbIconID.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;PbIconID.ZOrder" xml:space="preserve">
+    <value>14</value>
+  </data>
+  <data name="lblUserID.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lblUserID.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 12pt, style=Bold</value>
+  </data>
+  <data name="lblUserID.Location" type="System.Drawing.Point, System.Drawing">
+    <value>131, 45</value>
   </data>
   <data name="lblUserID.Size" type="System.Drawing.Size, System.Drawing">
     <value>69, 21</value>
   </data>
-  <data name="&gt;&gt;tbUserName.Name" xml:space="preserve">
-    <value>tbUserName</value>
+  <data name="lblUserID.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="lblUserID.Text" xml:space="preserve">
+    <value>User ID:</value>
+  </data>
+  <data name="&gt;&gt;lblUserID.Name" xml:space="preserve">
+    <value>lblUserID</value>
+  </data>
+  <data name="&gt;&gt;lblUserID.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblUserID.Parent" xml:space="preserve">
+    <value>tpLoginInfo</value>
+  </data>
+  <data name="&gt;&gt;lblUserID.ZOrder" xml:space="preserve">
+    <value>15</value>
+  </data>
+  <data name="lblTitle.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="lblTitle.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lblTitle.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Microsoft Sans Serif, 24pt, style=Bold</value>
+  </data>
+  <data name="lblTitle.Location" type="System.Drawing.Point, System.Drawing">
+    <value>470, 31</value>
+  </data>
+  <data name="lblTitle.Size" type="System.Drawing.Size, System.Drawing">
+    <value>0, 37</value>
+  </data>
+  <data name="lblTitle.TabIndex" type="System.Int32, mscorlib">
+    <value>20</value>
+  </data>
+  <data name="lblTitle.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lblTitle.Name" xml:space="preserve">
+    <value>lblTitle</value>
+  </data>
+  <data name="&gt;&gt;lblTitle.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblTitle.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;lblTitle.ZOrder" xml:space="preserve">
+    <value>4</value>
   </data>
   <metadata name="epValidateInput.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
@@ -846,4 +1062,28 @@
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
+  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
+    <value>6, 13</value>
+  </data>
+  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
+    <value>939, 620</value>
+  </data>
+  <data name="$this.StartPosition" type="System.Windows.Forms.FormStartPosition, System.Windows.Forms">
+    <value>CenterParent</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Add / Update User</value>
+  </data>
+  <data name="&gt;&gt;epValidateInput.Name" xml:space="preserve">
+    <value>epValidateInput</value>
+  </data>
+  <data name="&gt;&gt;epValidateInput.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ErrorProvider, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;$this.Name" xml:space="preserve">
+    <value>frmAddUpdateUser</value>
+  </data>
+  <data name="&gt;&gt;$this.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

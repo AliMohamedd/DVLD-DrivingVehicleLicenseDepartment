@@ -37,8 +37,8 @@ namespace DVLD_Presentation.Users.Controls
         private void _FillUserInfo()
         {
             ctrlPersonCard1.LoadPersonInfo(_User.PersonID);
-            lblUserID.Text = _User.Id.ToString();
-            lblUserName.Text = _User.UserName.ToString();
+            lblUserIdValue.Text = _User.Id.ToString();
+            lblUserNameValue.Text = _User.UserName.ToString();
 
             if (_User.IsActive)
                 lblActivityStatusValue.Text = "Active";

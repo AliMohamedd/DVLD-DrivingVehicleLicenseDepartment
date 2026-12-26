@@ -82,8 +82,9 @@
             // 
             // btnClose
             // 
-            resources.ApplyResources(this.btnClose, "btnClose");
             this.btnClose.CausesValidation = false;
+            this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            resources.ApplyResources(this.btnClose, "btnClose");
             this.btnClose.Image = global::DVLD_Presentation.Properties.Resources.Close_32;
             this.btnClose.Name = "btnClose";
             this.btnClose.UseVisualStyleBackColor = true;
@@ -91,20 +92,20 @@
             // 
             // tcAddEditUser
             // 
-            resources.ApplyResources(this.tcAddEditUser, "tcAddEditUser");
             this.tcAddEditUser.Controls.Add(this.tpPersonalInfo);
             this.tcAddEditUser.Controls.Add(this.tpLoginInfo);
             this.tcAddEditUser.Cursor = System.Windows.Forms.Cursors.Arrow;
+            resources.ApplyResources(this.tcAddEditUser, "tcAddEditUser");
             this.tcAddEditUser.Name = "tcAddEditUser";
             this.tcAddEditUser.SelectedIndex = 0;
             this.tcAddEditUser.Selecting += new System.Windows.Forms.TabControlCancelEventHandler(this.tcAddEditUser_Selecting);
             // 
             // tpPersonalInfo
             // 
-            resources.ApplyResources(this.tpPersonalInfo, "tpPersonalInfo");
             this.tpPersonalInfo.BackColor = System.Drawing.Color.White;
             this.tpPersonalInfo.Controls.Add(this.ctrlPersonCardWithSearch1);
             this.tpPersonalInfo.Controls.Add(this.btnNext);
+            resources.ApplyResources(this.tpPersonalInfo, "tpPersonalInfo");
             this.tpPersonalInfo.Name = "tpPersonalInfo";
             // 
             // ctrlPersonCardWithSearch1
@@ -117,8 +118,8 @@
             // 
             // btnNext
             // 
-            resources.ApplyResources(this.btnNext, "btnNext");
             this.btnNext.CausesValidation = false;
+            resources.ApplyResources(this.btnNext, "btnNext");
             this.btnNext.Image = global::DVLD_Presentation.Properties.Resources.Next_32;
             this.btnNext.Name = "btnNext";
             this.btnNext.UseVisualStyleBackColor = true;
@@ -126,7 +127,6 @@
             // 
             // tpLoginInfo
             // 
-            resources.ApplyResources(this.tpLoginInfo, "tpLoginInfo");
             this.tpLoginInfo.BackColor = System.Drawing.Color.White;
             this.tpLoginInfo.Controls.Add(this.btnGeneratePassword);
             this.tpLoginInfo.Controls.Add(this.tbConfirmPassword);
@@ -144,6 +144,7 @@
             this.tpLoginInfo.Controls.Add(this.pbPassword);
             this.tpLoginInfo.Controls.Add(this.PbIconID);
             this.tpLoginInfo.Controls.Add(this.lblUserID);
+            resources.ApplyResources(this.tpLoginInfo, "tpLoginInfo");
             this.tpLoginInfo.Name = "tpLoginInfo";
             // 
             // btnGeneratePassword
@@ -207,8 +208,8 @@
             // 
             // pbIconUserName
             // 
-            resources.ApplyResources(this.pbIconUserName, "pbIconUserName");
             this.pbIconUserName.BackgroundImage = global::DVLD_Presentation.Properties.Resources.Person_32;
+            resources.ApplyResources(this.pbIconUserName, "pbIconUserName");
             this.pbIconUserName.Name = "pbIconUserName";
             this.pbIconUserName.TabStop = false;
             // 
@@ -257,19 +258,21 @@
             // epValidateInput
             // 
             this.epValidateInput.ContainerControl = this;
-            resources.ApplyResources(this.epValidateInput, "epValidateInput");
             // 
             // frmAddUpdateUser
             // 
+            this.AcceptButton = this.btnSave;
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
+            this.CancelButton = this.btnClose;
             this.Controls.Add(this.lblSaveFailed);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.tcAddEditUser);
             this.Controls.Add(this.lblTitle);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
+            this.KeyPreview = true;
             this.Name = "frmAddUpdateUser";
             this.Activated += new System.EventHandler(this.frmAddUpdateUser_Activated);
             this.Load += new System.EventHandler(this.frmAddUpdateUser_Load);
