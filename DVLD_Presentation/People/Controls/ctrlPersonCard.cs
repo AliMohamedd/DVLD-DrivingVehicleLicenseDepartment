@@ -107,6 +107,8 @@ namespace DVLD_Presentation.People.Controls
 
             _PersonID = -1;
 
+            lnklblEditPersonInfo.Visible = false;
+
             lblPersonIdValue.Text = "N/A";
             lblNameValue.Text = defaultValue;
             lblNationalNoValue.Text = defaultValue;

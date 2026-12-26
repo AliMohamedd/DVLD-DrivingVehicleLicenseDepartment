@@ -68,6 +68,12 @@ namespace DVLD_Presentation.People.Controls
             SearchOnPerson();
         }
 
+        public void ResetFilter()
+        {
+            tbFilterValue.Clear();
+            ctrlPersonCard1.ResetPersonInfo();
+        }
+
         private void SearchOnPerson()
         {
             switch (cbSearchFilter.Text)

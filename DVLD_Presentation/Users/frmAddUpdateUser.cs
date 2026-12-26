@@ -69,7 +69,7 @@ namespace DVLD_Presentation.Users
                 MessageBox.Show("This person already exist as a user, Please choose or add new person.",
                     "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
-                ctrlPersonCardWithSearch1.LoadPersonInfo(0);
+                ctrlPersonCardWithSearch1.ResetFilter();
                 ctrlPersonCardWithSearch1.FilterFocus();
             }
         }
@@ -232,8 +232,6 @@ namespace DVLD_Presentation.Users
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            
-
             if (!this.ValidateChildren())
             {
                 //Here we dont continue becuase the form is not valid
