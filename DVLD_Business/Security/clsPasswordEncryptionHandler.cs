@@ -11,7 +11,7 @@ namespace DVLD_Business.Security
 
         public static bool HashPassword(string password, ref string hashedPassword)
         {
-            if (password == null)
+            if (string.IsNullOrEmpty(password))
                 return false;
 
             byte[] salt = new byte[SaltSize];

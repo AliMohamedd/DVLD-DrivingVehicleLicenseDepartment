@@ -59,6 +59,7 @@ namespace DVLD_Presentation.People.Controls
         {
             cbSearchFilter.SelectedIndex = 0;
             tbFilterValue.Focus();
+            ctrlPersonCard1.ResetPersonInfo();
         }
 
         public void LoadPersonInfo(int PersonID)

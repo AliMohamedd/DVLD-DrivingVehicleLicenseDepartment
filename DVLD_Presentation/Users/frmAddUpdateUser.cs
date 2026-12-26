@@ -19,6 +19,7 @@ namespace DVLD_Presentation.Users
         private enMode _Mode;
         private int _UserID = -1;
         clsUser _User;
+        private bool _AllowTabNavigation = false;
 
         public frmAddUpdateUser()
         {
@@ -43,8 +44,6 @@ namespace DVLD_Presentation.Users
                 this.Text = "Add New User";
                 _User = new clsUser();
 
-                tcAddEditUser.TabPages.RemoveAt(1);
-
                 ctrlPersonCardWithSearch1.OnPersonSelected += ctrlPersonCardWithSearch1_OnPersonSelected;
                 ctrlPersonCardWithSearch1.FilterFocus();
             }
@@ -53,25 +52,13 @@ namespace DVLD_Presentation.Users
                 clsUtil.SetLabelTextCentered(lblTitle, "Update User");
                 this.Text = "Update User";
 
-                tcAddEditUser.TabPages.RemoveAt(0);
+                _SelectTab(1);
             }
 
             tbUserName.Text = "";
             tbPassword.Text = "";
             tbConfirmPassword.Text = "";
             cbIsActive.Checked = true;
-        }
-
-        private void ctrlPersonCardWithSearch1_OnPersonSelected(int personId)
-        {
-            if (clsUser.IsUserExistForPersonID(personId))
-            {
-                MessageBox.Show("This person already exist as a user, Please choose or add new person.",
-                    "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-                ctrlPersonCardWithSearch1.ResetFilter();
-                ctrlPersonCardWithSearch1.FilterFocus();
-            }
         }
 
         private void _LoadData()
@@ -109,6 +96,18 @@ namespace DVLD_Presentation.Users
             ctrlPersonCardWithSearch1.FilterFocus();
         }
 
+        private void ctrlPersonCardWithSearch1_OnPersonSelected(int personId)
+        {
+            if (clsUser.IsUserExistForPersonID(personId))
+            {
+                MessageBox.Show("This person already exist as a user, Please choose or add new person.",
+                    "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                ctrlPersonCardWithSearch1.ResetFilter();
+                ctrlPersonCardWithSearch1.FilterFocus();
+            }
+        }
+
         private bool _ValidatePersonID()
         {
             if (ctrlPersonCardWithSearch1.PersonID == -1)
@@ -131,8 +130,7 @@ namespace DVLD_Presentation.Users
                 e.Cancel = true;
                 epValidateInput.SetError(tbUserName, "This field is required.");
             }
-
-            if (!clsValidation.IsValidUserName(tbUserName.Text))
+            else if (!clsValidation.IsValidUserName(tbUserName.Text))
             {
                 e.Cancel = true;
                 epValidateInput.SetError(tbUserName, "Invalid format (allowed: \"a-z\", \"A-Z\" \"0-9\" \"_\"");
@@ -163,14 +161,14 @@ namespace DVLD_Presentation.Users
             {
                 e.Cancel = true;
                 epValidateInput.SetError(tbPassword, @"Invalid format (at least one lowercase letter,
-                                                       one uppercase letter, one number, 
-                                                       one special character, 
-                                                       and a minimum length is 8");
+                                        one uppercase letter, one number, 
+                                        one special character, 
+                                        and a minimum length is 8");
             }
-            else if (tbPassword.Text.Length < 7)
+            else if (tbPassword.Text.Length < 8)
             {
                 e.Cancel = true;
-                epValidateInput.SetError(tbPassword, "Password must be at least 7 chars.");
+                epValidateInput.SetError(tbPassword, "Password must be at least 8 chars.");
             }
             else
                 epValidateInput.SetError(tbPassword, null);
@@ -197,29 +195,51 @@ namespace DVLD_Presentation.Users
             tbPassword.UseSystemPasswordChar = !tbPassword.UseSystemPasswordChar;
         }
 
+        private void tcAddEditUser_Selecting(object sender, TabControlCancelEventArgs e)
+        {
+            // Prevent navigation through clicking tab headers.
+            if (!_AllowTabNavigation)
+                e.Cancel = true;
+        }
+
         private void _FillUserData()
         {
             _User.PersonID = ctrlPersonCardWithSearch1.PersonID;
             _User.UserName = tbUserName.Text;
-            //_User.SetPassword(tbPassword.Text);
+            _User.Password = tbPassword.Text;
             _User.IsActive = cbIsActive.Checked;
-            _User.IsInitiatedPass = true;
+        }
+
+        private bool _IsTheSameData()
+        {
+            return (_User.UserName == tbUserName.Text.Trim() &&
+                _User.Password == tbPassword.Text.Trim());
+        }
+
+        private void _SelectTab(int index)
+        {
+            try
+            {
+                _AllowTabNavigation = true;
+                tcAddEditUser.SelectedIndex = index;
+            }
+            finally
+            {
+                _AllowTabNavigation = false;
+            }
         }
 
         private void btnNext_Click(object sender, EventArgs e)
         {
-            if (!_ValidatePersonID())
+            if (_Mode == enMode.AddNew && !_ValidatePersonID())
                 return;
 
-            tcAddEditUser.TabPages.Add(tpLoginInfo);
-            tcAddEditUser.TabPages.Remove(tpPersonalInfo);
+            _SelectTab(1);
         }
 
         private void btnBack_Click(object sender, EventArgs e)
         {
-            tcAddEditUser.TabPages.Add(tpPersonalInfo);
-            tcAddEditUser.TabPages.Remove(tpLoginInfo);
-            tcAddEditUser.SelectedTab = tpPersonalInfo;
+            _SelectTab(0);
         }
 
         private void btnGeneratePassword_Click(object sender, EventArgs e)
@@ -232,6 +252,14 @@ namespace DVLD_Presentation.Users
 
         private void btnSave_Click(object sender, EventArgs e)
         {
+            if (_Mode == enMode.Update && _IsTheSameData())
+            {
+                //Here we dont continue becuase the form is not valid
+                MessageBox.Show(@"No changes to save.",
+                    "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
             if (!this.ValidateChildren())
             {
                 //Here we dont continue becuase the form is not valid
@@ -244,11 +272,14 @@ namespace DVLD_Presentation.Users
 
             if (_User.Save())
             {
-                lblUserID.Text = _User.Id.ToString();
+                lblUserIdValue.Text = _User.Id.ToString();
                 //change form mode to update.
                 _Mode = enMode.Update;
                 clsUtil.SetLabelTextCentered(lblTitle, "Update User");
                 this.Text = "Update User";
+
+                if (tcAddEditUser.SelectedIndex == 0)
+                    _SelectTab(1);
 
                 ctrlPersonCardWithSearch1.FilterEnabled = false;
 
@@ -263,6 +294,6 @@ namespace DVLD_Presentation.Users
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
-        }   
+        }
     }
 }

@@ -14,18 +14,20 @@ namespace DVLD_Business
         public int PersonID { set; get; }
         public clsPerson PersonInfo;
         public string UserName { set; get; }
-        private string _Password;
+        public string Password { set; get; }
+        private string _HashedPassword;
         public bool IsActive { set; get; }
-        public bool IsInitiatedPass { set; get; }
+        public bool IsInitiatedPass { private set; get; }
 
         public clsUser()
         {
             this.Id = -1;
             this.PersonID = -1;
             this.UserName = string.Empty;
-            this._Password = string.Empty;
+            this.Password = string.Empty;
+            this._HashedPassword = string.Empty;
             this.IsActive = false;
-            this.IsInitiatedPass = false;
+            this.IsInitiatedPass = true;
 
             this._Mode = enMode.AddNew;
         }
@@ -36,7 +38,7 @@ namespace DVLD_Business
             this.PersonID = UserDTO.PersonID;
             this.PersonInfo = clsPerson.Find(PersonID);
             this.UserName = UserDTO.UserName;
-            this._Password = UserDTO.Password;
+            this._HashedPassword = UserDTO.HashedPassword;
             this.IsActive = UserDTO.IsActive;
             this.IsInitiatedPass = UserDTO.IsInitiatedPass;
 
@@ -62,7 +64,7 @@ namespace DVLD_Business
             clsUserDTO userDTO = clsUserData.GetUserInfoByUsername(userName);
 
             return (userDTO == null ||
-                    !clsPasswordEncryptionHandler.VerifyPassword(password, userDTO.Password))
+                    !clsPasswordEncryptionHandler.VerifyPassword(password, userDTO.HashedPassword))
                     ? null : new clsUser(userDTO);
         }
 
@@ -70,10 +72,12 @@ namespace DVLD_Business
         {
             clsUserDTO userDTO = new clsUserDTO();
 
+            clsPasswordEncryptionHandler.HashPassword(Password, ref this._HashedPassword);
+
             userDTO.Id = this.Id;
             userDTO.PersonID = this.PersonID;
             userDTO.UserName = this.UserName;
-            userDTO.Password = this._Password;
+            userDTO.HashedPassword = this._HashedPassword;
             userDTO.IsActive = this.IsActive;
             userDTO.IsInitiatedPass = this.IsInitiatedPass;
 
@@ -130,14 +134,14 @@ namespace DVLD_Business
 
         public bool ChangePassword(string oldPassword, string newPassword)
         {
-            if (!clsPasswordEncryptionHandler.VerifyPassword(oldPassword, this._Password))
+            if (!clsPasswordEncryptionHandler.VerifyPassword(oldPassword, this._HashedPassword))
                 return false;
 
             string newHashedPassword = string.Empty;
             if (!clsPasswordEncryptionHandler.HashPassword(newPassword, ref newHashedPassword))
                 return false;
 
-            return clsUserData.ChangePassword(this.Id, this._Password, newHashedPassword);
+            return clsUserData.ChangePassword(this.Id, this._HashedPassword, newHashedPassword);
         }
 
         public static bool Delete(int ID)
