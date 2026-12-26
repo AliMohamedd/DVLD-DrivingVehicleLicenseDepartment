@@ -54,5 +54,22 @@ namespace DVLD_Presentation.General
             return reg.IsMatch(address);
         }
 
+        public static bool IsValidUserName(string userName)
+        {
+            string pattern = @"^[a-zA-Z0-9_]*$";
+
+            Regex reg = new Regex(pattern, RegexOptions.Multiline);
+
+            return reg.IsMatch(userName);
+        }
+
+        public static bool IsValidPassword(string password)
+        {
+            string pattern = @"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$";
+
+            Regex reg = new Regex(pattern, RegexOptions.Multiline);
+
+            return reg.IsMatch(password);
+        }
     }
 }

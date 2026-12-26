@@ -74,7 +74,6 @@ namespace DVLD_Presentation.People.Controls
             {
                 case "Person ID":
                     ctrlPersonCard1.LoadPersonInfo(int.Parse(tbFilterValue.Text));
-
                     break;
 
                 case "National No.":

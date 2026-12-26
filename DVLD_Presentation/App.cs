@@ -1,4 +1,5 @@
 ﻿using DVLD_Presentation.People;
+using DVLD_Presentation.Users;
 using System;
 using System.Windows.Forms;
 
@@ -14,7 +15,7 @@ namespace DVLD_Presentation
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmMain());
+            Application.Run(new frmAddUpdateUser());
         }
     }
 }
