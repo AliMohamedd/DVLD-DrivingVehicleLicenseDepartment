@@ -224,7 +224,10 @@ namespace DVLD_Presentation.Users
 
         private void btnGeneratePassword_Click(object sender, EventArgs e)
         {
-
+            string password = clsUtil.GeneratePassword();
+            tbPassword.Text = password;
+            tbConfirmPassword.Text = password;
+            cbShowPassword.Checked = true;
         }
 
         private void btnSave_Click(object sender, EventArgs e)

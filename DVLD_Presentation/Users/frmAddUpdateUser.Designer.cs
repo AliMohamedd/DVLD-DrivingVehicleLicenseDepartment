@@ -344,7 +344,6 @@
             this.btnGeneratePassword.TabIndex = 13;
             this.btnGeneratePassword.Text = "Generate Password";
             this.btnGeneratePassword.UseVisualStyleBackColor = true;
-            this.btnGeneratePassword.Visible = false;
             this.btnGeneratePassword.Click += new System.EventHandler(this.btnGeneratePassword_Click);
             // 
             // epValidateInput

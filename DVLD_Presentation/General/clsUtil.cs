@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -284,5 +285,73 @@ namespace DVLD_Presentation.General
             else
                 _DGVShowEmptyMessage(dgv, message);
         }
+
+        private static char GetRandomCharacter(string characters)
+        {
+            byte[] randomNumber = new byte[1];
+
+            using (RandomNumberGenerator rng = RandomNumberGenerator.Create())
+            {
+                rng.GetBytes(randomNumber);
+            }
+
+            return characters[randomNumber[0] % characters.Length];
+        }
+
+        private static void Shuffle(char[] array)
+        {
+            byte[] randomNumber = new byte[1];
+
+            using (RandomNumberGenerator rng = RandomNumberGenerator.Create())
+            {
+                for (int i = array.Length - 1; i > 0; i--)
+                {
+                    int max = i + 1;
+
+                    int limit = 256 - (256 % max);
+
+                    do
+                    {
+                        rng.GetBytes(randomNumber);
+                    }
+                    while (randomNumber[0] >= limit);
+
+                    int j = randomNumber[0] % max;
+
+                    (array[i], array[j]) = (array[j], array[i]);
+                }
+            }
+        }
+
+        public static string GeneratePassword(int length = 12)
+        {
+            if (length < 8)
+                throw new ArgumentException("Password length must be at least 8.");
+
+            const string Lowercase = "abcdefghijklmnopqrstuvwxyz";
+            const string Uppercase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            const string Numbers = "0123456789";
+            const string Special = "@$!%*?&";
+
+            const string AllCharacters =
+                Lowercase + Uppercase + Numbers + Special;
+
+            char[] password = new char[length];
+
+            // Guarantee at least one character from each category.
+            password[0] = GetRandomCharacter(Lowercase);
+            password[1] = GetRandomCharacter(Uppercase);
+            password[2] = GetRandomCharacter(Numbers);
+            password[3] = GetRandomCharacter(Special);
+
+            // Fill the remaining positions.
+            for (int i = 4; i < length; i++)
+                password[i] = GetRandomCharacter(AllCharacters);
+
+            // Shuffle the password.
+            Shuffle(password);
+
+            return new string(password);
+        } 
     }
 }
