@@ -58,6 +58,11 @@ namespace DVLD_Presentation.People
 
             dgvPeople.ClearSelection();
             dgvPeople.CurrentCell = null;
+
+            if (_dtPeople == null)
+                cbSearchFilter.Enabled = false;
+            else
+                cbSearchFilter.Enabled = true;
         }
 
         private void frmListPeople_Shown(object sender, EventArgs e)
@@ -163,6 +168,11 @@ namespace DVLD_Presentation.People
             clsUtil.IsDataGridViewEmpty(dgvPeople, "No people to show");
 
             _BuildColumnsHeaders();
+
+            if (_dtPeople == null)
+                cbSearchFilter.Enabled = false;
+            else
+                cbSearchFilter.Enabled = true;
         }
 
         private void frmListPeople_Load(object sender, EventArgs e)

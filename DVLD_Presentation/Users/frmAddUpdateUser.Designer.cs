@@ -74,6 +74,7 @@
             // 
             // btnSave
             // 
+            this.btnSave.FlatAppearance.BorderSize = 0;
             resources.ApplyResources(this.btnSave, "btnSave");
             this.btnSave.Image = global::DVLD_Presentation.Properties.Resources.Save_32;
             this.btnSave.Name = "btnSave";
