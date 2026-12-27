@@ -15,7 +15,7 @@ namespace DVLD_Presentation
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmUserInfo(19));
+            Application.Run(new frmChangePassword(19));
         }
     }
 }

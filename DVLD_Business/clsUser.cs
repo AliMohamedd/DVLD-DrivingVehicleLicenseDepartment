@@ -141,7 +141,13 @@ namespace DVLD_Business
             if (!clsPasswordEncryptionHandler.HashPassword(newPassword, ref newHashedPassword))
                 return false;
 
-            return clsUserData.ChangePassword(this.Id, this._HashedPassword, newHashedPassword);
+            if(clsUserData.ChangePassword(this.Id, this._HashedPassword, newHashedPassword))
+            {
+                this._HashedPassword = newHashedPassword;
+                return true;
+            }
+            else
+                return false;
         }
 
         public static bool Delete(int ID)
