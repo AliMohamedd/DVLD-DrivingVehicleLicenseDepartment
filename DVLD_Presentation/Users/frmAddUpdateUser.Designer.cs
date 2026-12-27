@@ -30,7 +30,6 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmAddUpdateUser));
-            this.lblSaveFailed = new System.Windows.Forms.Label();
             this.btnSave = new System.Windows.Forms.Button();
             this.btnClose = new System.Windows.Forms.Button();
             this.tcAddEditUser = new System.Windows.Forms.TabControl();
@@ -65,12 +64,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.PbIconID)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.epValidateInput)).BeginInit();
             this.SuspendLayout();
-            // 
-            // lblSaveFailed
-            // 
-            resources.ApplyResources(this.lblSaveFailed, "lblSaveFailed");
-            this.lblSaveFailed.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblSaveFailed.Name = "lblSaveFailed";
             // 
             // btnSave
             // 
@@ -267,7 +260,6 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnClose;
-            this.Controls.Add(this.lblSaveFailed);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.tcAddEditUser);
@@ -292,8 +284,6 @@
         }
 
         #endregion
-
-        private System.Windows.Forms.Label lblSaveFailed;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.TabControl tcAddEditUser;
