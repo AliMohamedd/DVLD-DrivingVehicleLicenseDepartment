@@ -1,6 +1,7 @@
 ﻿using DVLD_Business.Security;
 using DVLD_DataAccess.Data;
 using DVLD_DataAccess.DTOs;
+using System;
 using System.Data;
 
 namespace DVLD_Business
@@ -173,6 +174,11 @@ namespace DVLD_Business
         public static bool IsUserExistForPersonID(int personId)
         {
             return clsUserData.IsUserExistForPersonID(personId);
+        }
+
+        public static bool DeActivateUser(string userName)
+        {
+            return clsUserData.DeActivateUser(userName);
         }
     }
 }

@@ -1,4 +1,6 @@
 ﻿//using DVLD_Presentation.People;
+using DVLD_Presentation.General;
+using DVLD_Presentation.Login;
 using DVLD_Presentation.People;
 using DVLD_Presentation.Properties;
 using System;
@@ -10,6 +12,8 @@ namespace DVLD_Presentation
 {
     public partial class frmMain : Form
     {
+        private frmLogin _frmLogin;
+
         private short _menuSize;
         private short _sup1MenuSize;
         private short _sup2MenuSize;
@@ -20,9 +24,11 @@ namespace DVLD_Presentation
         private ToolStripMenuItem _tsmiUsers;
         private ToolStripMenuItem _tsmiAccountSettings;
 
-        public frmMain()
+        public frmMain(frmLogin frm)
         {
             InitializeComponent();
+
+            _frmLogin = frm;
         }
 
         // Applicatoins Menu section.
@@ -448,7 +454,9 @@ namespace DVLD_Presentation
         // Account Settings section.
         private void tsmiSignOut_Click(object sender, EventArgs e)
         {
-            throw new NotImplementedException();
+            clsGlobal.CurrentUser = null;
+            _frmLogin.Show();
+            this.Close();
         }
 
         private void tsmiChangePassword_Click(object sender, EventArgs e)

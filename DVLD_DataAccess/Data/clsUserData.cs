@@ -407,5 +407,35 @@ namespace DVLD_DataAccess.Data
 
             return (rowsAffected != 0);
         }
+
+        public static bool DeActivateUser(string userName)
+        {
+            int rowsAffected = 0;
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
+                {
+                    string query = @"Update Users SET IsActive = 0
+                                     WHERE UserName = @userName;";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@userName", userName);
+                        
+
+                        connection.Open();
+
+                        rowsAffected = command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch
+            {
+                throw;
+            }
+
+            return (rowsAffected != 0);
+        }
     }
 }

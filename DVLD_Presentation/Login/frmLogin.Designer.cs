@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.lblLoginFailed = new System.Windows.Forms.Label();
+            this.components = new System.ComponentModel.Container();
             this.btnClose = new System.Windows.Forms.Button();
             this.tbPassword = new System.Windows.Forms.TextBox();
             this.pTbPassword = new System.Windows.Forms.Panel();
@@ -42,21 +42,20 @@
             this.lblUserName = new System.Windows.Forms.Label();
             this.pbPassword = new System.Windows.Forms.PictureBox();
             this.pTbUserName = new System.Windows.Forms.Panel();
+            this.tbUserName = new System.Windows.Forms.TextBox();
+            this.textBox2 = new System.Windows.Forms.TextBox();
             this.lblTitle = new System.Windows.Forms.Label();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
-            this.cbShowNewPassword = new System.Windows.Forms.CheckBox();
-            this.lblConfirmPassword = new System.Windows.Forms.Label();
-            this.lblNewPassword = new System.Windows.Forms.Label();
-            this.pbConfirmationPassword = new System.Windows.Forms.PictureBox();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.tbNewPassword = new System.Windows.Forms.TextBox();
-            this.pTbNewPassword = new System.Windows.Forms.Panel();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.tbUserName = new System.Windows.Forms.TextBox();
-            this.pTbConfirmPassword = new System.Windows.Forms.Panel();
             this.gbFirstLogin = new System.Windows.Forms.GroupBox();
-            this.tbConfirmPassword = new System.Windows.Forms.TextBox();
             this.btnSave = new System.Windows.Forms.Button();
+            this.lblNewPassword = new System.Windows.Forms.Label();
+            this.cbShowNewPassword = new System.Windows.Forms.CheckBox();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.pbConfirmationPassword = new System.Windows.Forms.PictureBox();
+            this.tbNewPassword = new System.Windows.Forms.TextBox();
+            this.lblConfirmPassword = new System.Windows.Forms.Label();
+            this.epValidateInput = new System.Windows.Forms.ErrorProvider(this.components);
+            this.tbConfirmPassword = new System.Windows.Forms.TextBox();
             this.pTbPassword.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbLogo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbIconUserName)).BeginInit();
@@ -66,28 +65,18 @@
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
             this.splitContainer1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pbConfirmationPassword)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            this.pTbNewPassword.SuspendLayout();
-            this.pTbConfirmPassword.SuspendLayout();
             this.gbFirstLogin.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbConfirmationPassword)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.epValidateInput)).BeginInit();
             this.SuspendLayout();
-            // 
-            // lblLoginFailed
-            // 
-            this.lblLoginFailed.AutoSize = true;
-            this.lblLoginFailed.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.lblLoginFailed.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblLoginFailed.Location = new System.Drawing.Point(30, 406);
-            this.lblLoginFailed.Name = "lblLoginFailed";
-            this.lblLoginFailed.Size = new System.Drawing.Size(0, 20);
-            this.lblLoginFailed.TabIndex = 22;
-            this.lblLoginFailed.Visible = false;
             // 
             // btnClose
             // 
             this.btnClose.BackgroundImage = global::DVLD_Presentation.Properties.Resources.closeBlack32;
             this.btnClose.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.btnClose.CausesValidation = false;
+            this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             this.btnClose.Location = new System.Drawing.Point(450, 12);
@@ -95,6 +84,7 @@
             this.btnClose.Size = new System.Drawing.Size(36, 36);
             this.btnClose.TabIndex = 4;
             this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // tbPassword
             // 
@@ -114,7 +104,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pTbPassword.BackColor = System.Drawing.Color.Black;
             this.pTbPassword.Controls.Add(this.tbPassword);
-            this.pTbPassword.Location = new System.Drawing.Point(194, 179);
+            this.pTbPassword.Location = new System.Drawing.Point(194, 193);
             this.pTbPassword.Margin = new System.Windows.Forms.Padding(2);
             this.pTbPassword.Name = "pTbPassword";
             this.pTbPassword.Size = new System.Drawing.Size(218, 31);
@@ -126,12 +116,13 @@
             this.btnLogin.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             this.btnLogin.Image = global::DVLD_Presentation.Properties.Resources.sign_in_32;
             this.btnLogin.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnLogin.Location = new System.Drawing.Point(290, 239);
+            this.btnLogin.Location = new System.Drawing.Point(290, 253);
             this.btnLogin.Name = "btnLogin";
             this.btnLogin.Size = new System.Drawing.Size(122, 38);
             this.btnLogin.TabIndex = 3;
             this.btnLogin.Text = "Login";
             this.btnLogin.UseVisualStyleBackColor = true;
+            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
             // 
             // pbLogo
             // 
@@ -160,7 +151,7 @@
             this.lblLogin.AutoSize = true;
             this.lblLogin.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold);
             this.lblLogin.ForeColor = System.Drawing.Color.Black;
-            this.lblLogin.Location = new System.Drawing.Point(137, 73);
+            this.lblLogin.Location = new System.Drawing.Point(134, 73);
             this.lblLogin.Name = "lblLogin";
             this.lblLogin.Size = new System.Drawing.Size(231, 30);
             this.lblLogin.TabIndex = 8;
@@ -170,7 +161,7 @@
             // 
             this.cbRememberMe.AutoSize = true;
             this.cbRememberMe.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbRememberMe.Location = new System.Drawing.Point(194, 212);
+            this.cbRememberMe.Location = new System.Drawing.Point(194, 229);
             this.cbRememberMe.Name = "cbRememberMe";
             this.cbRememberMe.Size = new System.Drawing.Size(116, 21);
             this.cbRememberMe.TabIndex = 2;
@@ -181,7 +172,7 @@
             // 
             this.lblPassword.AutoSize = true;
             this.lblPassword.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblPassword.Location = new System.Drawing.Point(64, 184);
+            this.lblPassword.Location = new System.Drawing.Point(64, 198);
             this.lblPassword.Name = "lblPassword";
             this.lblPassword.Size = new System.Drawing.Size(86, 21);
             this.lblPassword.TabIndex = 8;
@@ -191,7 +182,7 @@
             // 
             this.pbIconUserName.BackgroundImage = global::DVLD_Presentation.Properties.Resources.Person_32;
             this.pbIconUserName.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.pbIconUserName.Location = new System.Drawing.Point(155, 141);
+            this.pbIconUserName.Location = new System.Drawing.Point(155, 155);
             this.pbIconUserName.Name = "pbIconUserName";
             this.pbIconUserName.Size = new System.Drawing.Size(32, 32);
             this.pbIconUserName.TabIndex = 18;
@@ -201,17 +192,17 @@
             // 
             this.lblUserName.AutoSize = true;
             this.lblUserName.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblUserName.Location = new System.Drawing.Point(56, 147);
+            this.lblUserName.Location = new System.Drawing.Point(56, 161);
             this.lblUserName.Name = "lblUserName";
-            this.lblUserName.Size = new System.Drawing.Size(94, 21);
+            this.lblUserName.Size = new System.Drawing.Size(91, 21);
             this.lblUserName.TabIndex = 8;
-            this.lblUserName.Text = "UserName:";
+            this.lblUserName.Text = "Username:";
             // 
             // pbPassword
             // 
             this.pbPassword.BackgroundImage = global::DVLD_Presentation.Properties.Resources.Number_32;
             this.pbPassword.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pbPassword.Location = new System.Drawing.Point(155, 178);
+            this.pbPassword.Location = new System.Drawing.Point(155, 192);
             this.pbPassword.Name = "pbPassword";
             this.pbPassword.Size = new System.Drawing.Size(32, 32);
             this.pbPassword.TabIndex = 15;
@@ -225,11 +216,32 @@
             this.pTbUserName.BackColor = System.Drawing.Color.Black;
             this.pTbUserName.Controls.Add(this.tbUserName);
             this.pTbUserName.Controls.Add(this.textBox2);
-            this.pTbUserName.Location = new System.Drawing.Point(194, 142);
+            this.pTbUserName.Location = new System.Drawing.Point(194, 156);
             this.pTbUserName.Margin = new System.Windows.Forms.Padding(2);
             this.pTbUserName.Name = "pTbUserName";
             this.pTbUserName.Size = new System.Drawing.Size(218, 31);
             this.pTbUserName.TabIndex = 23;
+            // 
+            // tbUserName
+            // 
+            this.tbUserName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.tbUserName.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbUserName.Location = new System.Drawing.Point(2, 2);
+            this.tbUserName.MaxLength = 32;
+            this.tbUserName.Name = "tbUserName";
+            this.tbUserName.Size = new System.Drawing.Size(214, 26);
+            this.tbUserName.TabIndex = 2;
+            // 
+            // textBox2
+            // 
+            this.textBox2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.textBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.textBox2.Location = new System.Drawing.Point(2, -38);
+            this.textBox2.MaxLength = 32;
+            this.textBox2.Name = "textBox2";
+            this.textBox2.Size = new System.Drawing.Size(214, 26);
+            this.textBox2.TabIndex = 2;
+            this.textBox2.UseSystemPasswordChar = true;
             // 
             // lblTitle
             // 
@@ -265,7 +277,6 @@
             this.splitContainer1.Panel2.BackColor = System.Drawing.Color.White;
             this.splitContainer1.Panel2.Controls.Add(this.gbFirstLogin);
             this.splitContainer1.Panel2.Controls.Add(this.pTbPassword);
-            this.splitContainer1.Panel2.Controls.Add(this.lblLoginFailed);
             this.splitContainer1.Panel2.Controls.Add(this.btnClose);
             this.splitContainer1.Panel2.Controls.Add(this.btnLogin);
             this.splitContainer1.Panel2.Controls.Add(this.lblLogin);
@@ -280,26 +291,40 @@
             this.splitContainer1.TabIndex = 9;
             this.splitContainer1.TabStop = false;
             // 
-            // cbShowNewPassword
+            // gbFirstLogin
             // 
-            this.cbShowNewPassword.AutoSize = true;
-            this.cbShowNewPassword.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbShowNewPassword.Location = new System.Drawing.Point(299, 64);
-            this.cbShowNewPassword.Name = "cbShowNewPassword";
-            this.cbShowNewPassword.Size = new System.Drawing.Size(129, 24);
-            this.cbShowNewPassword.TabIndex = 40;
-            this.cbShowNewPassword.Text = "Show Password";
-            this.cbShowNewPassword.UseVisualStyleBackColor = true;
+            this.gbFirstLogin.CausesValidation = false;
+            this.gbFirstLogin.Controls.Add(this.tbNewPassword);
+            this.gbFirstLogin.Controls.Add(this.tbConfirmPassword);
+            this.gbFirstLogin.Controls.Add(this.btnSave);
+            this.gbFirstLogin.Controls.Add(this.lblNewPassword);
+            this.gbFirstLogin.Controls.Add(this.cbShowNewPassword);
+            this.gbFirstLogin.Controls.Add(this.pictureBox1);
+            this.gbFirstLogin.Controls.Add(this.pbConfirmationPassword);
+            this.gbFirstLogin.Controls.Add(this.lblConfirmPassword);
+            this.gbFirstLogin.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.gbFirstLogin.Location = new System.Drawing.Point(16, 137);
+            this.gbFirstLogin.Name = "gbFirstLogin";
+            this.gbFirstLogin.Size = new System.Drawing.Size(466, 177);
+            this.gbFirstLogin.TabIndex = 49;
+            this.gbFirstLogin.TabStop = false;
+            this.gbFirstLogin.Text = "First Login";
+            this.gbFirstLogin.Visible = false;
             // 
-            // lblConfirmPassword
+            // btnSave
             // 
-            this.lblConfirmPassword.AutoSize = true;
-            this.lblConfirmPassword.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblConfirmPassword.Location = new System.Drawing.Point(7, 95);
-            this.lblConfirmPassword.Name = "lblConfirmPassword";
-            this.lblConfirmPassword.Size = new System.Drawing.Size(152, 21);
-            this.lblConfirmPassword.TabIndex = 44;
-            this.lblConfirmPassword.Text = "Confirm Password:";
+            this.btnSave.CausesValidation = false;
+            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.btnSave.Image = global::DVLD_Presentation.Properties.Resources.Save_32;
+            this.btnSave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnSave.Location = new System.Drawing.Point(291, 128);
+            this.btnSave.Name = "btnSave";
+            this.btnSave.Size = new System.Drawing.Size(122, 38);
+            this.btnSave.TabIndex = 49;
+            this.btnSave.Text = "Save";
+            this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // lblNewPassword
             // 
@@ -311,15 +336,18 @@
             this.lblNewPassword.TabIndex = 45;
             this.lblNewPassword.Text = "New Password:";
             // 
-            // pbConfirmationPassword
+            // cbShowNewPassword
             // 
-            this.pbConfirmationPassword.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.pbConfirmationPassword.Image = global::DVLD_Presentation.Properties.Resources.Password_32;
-            this.pbConfirmationPassword.Location = new System.Drawing.Point(161, 89);
-            this.pbConfirmationPassword.Name = "pbConfirmationPassword";
-            this.pbConfirmationPassword.Size = new System.Drawing.Size(32, 32);
-            this.pbConfirmationPassword.TabIndex = 42;
-            this.pbConfirmationPassword.TabStop = false;
+            this.cbShowNewPassword.AutoSize = true;
+            this.cbShowNewPassword.CausesValidation = false;
+            this.cbShowNewPassword.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cbShowNewPassword.Location = new System.Drawing.Point(293, 64);
+            this.cbShowNewPassword.Name = "cbShowNewPassword";
+            this.cbShowNewPassword.Size = new System.Drawing.Size(129, 24);
+            this.cbShowNewPassword.TabIndex = 40;
+            this.cbShowNewPassword.Text = "Show Password";
+            this.cbShowNewPassword.UseVisualStyleBackColor = true;
+            this.cbShowNewPassword.CheckedChanged += new System.EventHandler(this.cbShowNewPassword_CheckedChanged);
             // 
             // pictureBox1
             // 
@@ -331,110 +359,60 @@
             this.pictureBox1.TabIndex = 43;
             this.pictureBox1.TabStop = false;
             // 
+            // pbConfirmationPassword
+            // 
+            this.pbConfirmationPassword.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.pbConfirmationPassword.Image = global::DVLD_Presentation.Properties.Resources.Password_32;
+            this.pbConfirmationPassword.Location = new System.Drawing.Point(161, 89);
+            this.pbConfirmationPassword.Name = "pbConfirmationPassword";
+            this.pbConfirmationPassword.Size = new System.Drawing.Size(32, 32);
+            this.pbConfirmationPassword.TabIndex = 42;
+            this.pbConfirmationPassword.TabStop = false;
+            // 
             // tbNewPassword
             // 
             this.tbNewPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tbNewPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbNewPassword.Location = new System.Drawing.Point(2, 2);
+            this.tbNewPassword.Location = new System.Drawing.Point(199, 32);
             this.tbNewPassword.MaxLength = 40;
             this.tbNewPassword.Name = "tbNewPassword";
             this.tbNewPassword.Size = new System.Drawing.Size(214, 26);
             this.tbNewPassword.TabIndex = 46;
+            this.tbNewPassword.UseSystemPasswordChar = true;
+            this.tbNewPassword.Validating += new System.ComponentModel.CancelEventHandler(this.tbNewPassword_Validating);
             // 
-            // pTbNewPassword
+            // lblConfirmPassword
             // 
-            this.pTbNewPassword.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.pTbNewPassword.BackColor = System.Drawing.Color.Black;
-            this.pTbNewPassword.Controls.Add(this.tbNewPassword);
-            this.pTbNewPassword.Location = new System.Drawing.Point(202, 30);
-            this.pTbNewPassword.Margin = new System.Windows.Forms.Padding(2);
-            this.pTbNewPassword.Name = "pTbNewPassword";
-            this.pTbNewPassword.Size = new System.Drawing.Size(218, 31);
-            this.pTbNewPassword.TabIndex = 47;
+            this.lblConfirmPassword.AutoSize = true;
+            this.lblConfirmPassword.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            this.lblConfirmPassword.Location = new System.Drawing.Point(7, 95);
+            this.lblConfirmPassword.Name = "lblConfirmPassword";
+            this.lblConfirmPassword.Size = new System.Drawing.Size(152, 21);
+            this.lblConfirmPassword.TabIndex = 44;
+            this.lblConfirmPassword.Text = "Confirm Password:";
             // 
-            // textBox2
+            // epValidateInput
             // 
-            this.textBox2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.textBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox2.Location = new System.Drawing.Point(2, -38);
-            this.textBox2.MaxLength = 32;
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(214, 26);
-            this.textBox2.TabIndex = 2;
-            this.textBox2.UseSystemPasswordChar = true;
-            // 
-            // tbUserName
-            // 
-            this.tbUserName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.tbUserName.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbUserName.Location = new System.Drawing.Point(2, 2);
-            this.tbUserName.MaxLength = 32;
-            this.tbUserName.Name = "tbUserName";
-            this.tbUserName.Size = new System.Drawing.Size(214, 26);
-            this.tbUserName.TabIndex = 2;
-            this.tbUserName.UseSystemPasswordChar = true;
-            // 
-            // pTbConfirmPassword
-            // 
-            this.pTbConfirmPassword.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.pTbConfirmPassword.BackColor = System.Drawing.Color.Black;
-            this.pTbConfirmPassword.Controls.Add(this.tbConfirmPassword);
-            this.pTbConfirmPassword.Location = new System.Drawing.Point(202, 90);
-            this.pTbConfirmPassword.Margin = new System.Windows.Forms.Padding(2);
-            this.pTbConfirmPassword.Name = "pTbConfirmPassword";
-            this.pTbConfirmPassword.Size = new System.Drawing.Size(218, 31);
-            this.pTbConfirmPassword.TabIndex = 48;
-            // 
-            // gbFirstLogin
-            // 
-            this.gbFirstLogin.Controls.Add(this.btnSave);
-            this.gbFirstLogin.Controls.Add(this.lblNewPassword);
-            this.gbFirstLogin.Controls.Add(this.pTbConfirmPassword);
-            this.gbFirstLogin.Controls.Add(this.cbShowNewPassword);
-            this.gbFirstLogin.Controls.Add(this.pictureBox1);
-            this.gbFirstLogin.Controls.Add(this.pbConfirmationPassword);
-            this.gbFirstLogin.Controls.Add(this.pTbNewPassword);
-            this.gbFirstLogin.Controls.Add(this.lblConfirmPassword);
-            this.gbFirstLogin.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.gbFirstLogin.Location = new System.Drawing.Point(15, 140);
-            this.gbFirstLogin.Name = "gbFirstLogin";
-            this.gbFirstLogin.Size = new System.Drawing.Size(466, 177);
-            this.gbFirstLogin.TabIndex = 49;
-            this.gbFirstLogin.TabStop = false;
-            this.gbFirstLogin.Text = "First Login";
-            this.gbFirstLogin.Enter += new System.EventHandler(this.gbFirstLogin_Enter);
+            this.epValidateInput.ContainerControl = this;
             // 
             // tbConfirmPassword
             // 
             this.tbConfirmPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tbConfirmPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbConfirmPassword.Location = new System.Drawing.Point(2, 2);
+            this.tbConfirmPassword.Location = new System.Drawing.Point(199, 92);
             this.tbConfirmPassword.MaxLength = 40;
             this.tbConfirmPassword.Name = "tbConfirmPassword";
             this.tbConfirmPassword.Size = new System.Drawing.Size(214, 26);
             this.tbConfirmPassword.TabIndex = 50;
-            // 
-            // btnSave
-            // 
-            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.btnSave.Image = global::DVLD_Presentation.Properties.Resources.Save_32;
-            this.btnSave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnSave.Location = new System.Drawing.Point(298, 130);
-            this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(122, 38);
-            this.btnSave.TabIndex = 49;
-            this.btnSave.Text = "Save";
-            this.btnSave.UseVisualStyleBackColor = true;
+            this.tbConfirmPassword.UseSystemPasswordChar = true;
+            this.tbConfirmPassword.Validating += new System.ComponentModel.CancelEventHandler(this.tbConfirmPassword_Validating);
             // 
             // frmLogin
             // 
+            this.AcceptButton = this.btnLogin;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.CancelButton = this.btnClose;
             this.ClientSize = new System.Drawing.Size(877, 491);
             this.ControlBox = false;
             this.Controls.Add(this.splitContainer1);
@@ -444,6 +422,7 @@
             this.MinimizeBox = false;
             this.Name = "frmLogin";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Load += new System.EventHandler(this.frmLogin_Load);
             this.pTbPassword.ResumeLayout(false);
             this.pTbPassword.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbLogo)).EndInit();
@@ -457,20 +436,16 @@
             this.splitContainer1.Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).EndInit();
             this.splitContainer1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pbConfirmationPassword)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            this.pTbNewPassword.ResumeLayout(false);
-            this.pTbNewPassword.PerformLayout();
-            this.pTbConfirmPassword.ResumeLayout(false);
-            this.pTbConfirmPassword.PerformLayout();
             this.gbFirstLogin.ResumeLayout(false);
             this.gbFirstLogin.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pbConfirmationPassword)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.epValidateInput)).EndInit();
             this.ResumeLayout(false);
 
         }
 
         #endregion
-        private System.Windows.Forms.Label lblLoginFailed;
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.TextBox tbPassword;
         private System.Windows.Forms.Panel pTbPassword;
@@ -492,12 +467,11 @@
         private System.Windows.Forms.PictureBox pbConfirmationPassword;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.TextBox tbNewPassword;
-        private System.Windows.Forms.Panel pTbNewPassword;
         private System.Windows.Forms.TextBox tbUserName;
         private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.Panel pTbConfirmPassword;
         private System.Windows.Forms.GroupBox gbFirstLogin;
         private System.Windows.Forms.Button btnSave;
+        private System.Windows.Forms.ErrorProvider epValidateInput;
         private System.Windows.Forms.TextBox tbConfirmPassword;
     }
 }
