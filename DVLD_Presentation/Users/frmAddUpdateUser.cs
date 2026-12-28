@@ -68,7 +68,7 @@ namespace DVLD_Presentation.Users
             }
 
             //the following code will not be executed if the user was not found
-            lblUserID.Text = _User.Id.ToString();
+            lblUserIdValue.Text = _User.Id.ToString();
             tbUserName.Text = _User.UserName;
             cbIsActive.Checked = _User.IsActive;
             ctrlPersonCardWithSearch1.LoadPersonInfo(_User.PersonID);
