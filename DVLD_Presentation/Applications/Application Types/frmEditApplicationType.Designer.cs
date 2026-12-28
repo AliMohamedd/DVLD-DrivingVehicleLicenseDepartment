@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.lblIDValuee = new System.Windows.Forms.Label();
+            this.lblIdValue = new System.Windows.Forms.Label();
             this.tbFees = new System.Windows.Forms.TextBox();
             this.tbTitle = new System.Windows.Forms.TextBox();
             this.lblFees = new System.Windows.Forms.Label();
@@ -48,15 +48,15 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
-            // lblIDValuee
+            // lblIdValue
             // 
-            this.lblIDValuee.AutoSize = true;
-            this.lblIDValuee.Font = new System.Drawing.Font("Segoe UI", 12F);
-            this.lblIDValuee.Location = new System.Drawing.Point(119, 64);
-            this.lblIDValuee.Name = "lblIDValuee";
-            this.lblIDValuee.Size = new System.Drawing.Size(31, 21);
-            this.lblIDValuee.TabIndex = 43;
-            this.lblIDValuee.Text = "???";
+            this.lblIdValue.AutoSize = true;
+            this.lblIdValue.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.lblIdValue.Location = new System.Drawing.Point(119, 64);
+            this.lblIdValue.Name = "lblIdValue";
+            this.lblIdValue.Size = new System.Drawing.Size(31, 21);
+            this.lblIdValue.TabIndex = 43;
+            this.lblIdValue.Text = "???";
             // 
             // tbFees
             // 
@@ -66,6 +66,7 @@
             this.tbFees.Name = "tbFees";
             this.tbFees.Size = new System.Drawing.Size(239, 26);
             this.tbFees.TabIndex = 34;
+            this.tbFees.Validating += new System.ComponentModel.CancelEventHandler(this.tbFees_Validating);
             // 
             // tbTitle
             // 
@@ -75,6 +76,7 @@
             this.tbTitle.Name = "tbTitle";
             this.tbTitle.Size = new System.Drawing.Size(239, 26);
             this.tbTitle.TabIndex = 33;
+            this.tbTitle.Validating += new System.ComponentModel.CancelEventHandler(this.tbTitle_Validating);
             // 
             // lblFees
             // 
@@ -124,6 +126,7 @@
             // 
             // btnSave
             // 
+            this.btnSave.CausesValidation = false;
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             this.btnSave.Image = global::DVLD_Presentation.Properties.Resources.Save_32;
@@ -134,10 +137,12 @@
             this.btnSave.TabIndex = 36;
             this.btnSave.Text = "Save";
             this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // btnClose
             // 
             this.btnClose.CausesValidation = false;
+            this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             this.btnClose.Image = global::DVLD_Presentation.Properties.Resources.Close_32;
@@ -148,6 +153,7 @@
             this.btnClose.TabIndex = 35;
             this.btnClose.Text = "Close";
             this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // pbFees
             // 
@@ -184,8 +190,9 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
+            this.CancelButton = this.btnClose;
             this.ClientSize = new System.Drawing.Size(424, 241);
-            this.Controls.Add(this.lblIDValuee);
+            this.Controls.Add(this.lblIdValue);
             this.Controls.Add(this.tbFees);
             this.Controls.Add(this.tbTitle);
             this.Controls.Add(this.lblFees);
@@ -199,8 +206,9 @@
             this.Controls.Add(this.pbTitle);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Name = "frmEditApplicationType";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Edit Application Type";
-            this.Load += new System.EventHandler(this.frmEditApplicationType_Load);
+            this.Load += new System.EventHandler(this.frmUpdateApplicationType_Load);
             ((System.ComponentModel.ISupportInitialize)(this.epValidateInput)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbFees)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbTitle)).EndInit();
@@ -211,7 +219,7 @@
         }
 
         #endregion
-        private System.Windows.Forms.Label lblIDValuee;
+        private System.Windows.Forms.Label lblIdValue;
         private System.Windows.Forms.TextBox tbFees;
         private System.Windows.Forms.TextBox tbTitle;
         private System.Windows.Forms.Label lblFees;

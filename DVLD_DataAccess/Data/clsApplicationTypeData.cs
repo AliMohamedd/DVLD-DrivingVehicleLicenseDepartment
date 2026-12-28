@@ -54,7 +54,7 @@ namespace DVLD_DataAccess.Data
                 {
                     string query = @"Update ApplicationTypes SET 
                              ApplicationTypeTitle = @title,
-                             ApplicationFees = @fees,
+                             ApplicationFees = @fees
                              WHERE ApplicationTypeID = @ID;";
 
                     using (SqlCommand command = new SqlCommand(query, connection))

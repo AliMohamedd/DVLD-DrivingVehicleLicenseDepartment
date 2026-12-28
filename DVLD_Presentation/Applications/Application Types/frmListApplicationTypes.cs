@@ -41,8 +41,6 @@ namespace DVLD_Presentation.Applications.Application_Types
 
         private void _OnLoad()
         {
-            _PrepareContextMenueOptions();
-
             _dtAllApplicationTypes = clsApplicationType.GetAllApplicationTypes();
             dgvApplicationTypes.DataSource = _dtAllApplicationTypes;
             dgvApplicationTypes.ReadOnly = true;
@@ -58,6 +56,8 @@ namespace DVLD_Presentation.Applications.Application_Types
 
         private void frmManageApplicationTypes_Load(object sender, EventArgs e)
         {
+            _PrepareContextMenueOptions();
+
             _OnLoad();
         }
 
@@ -94,9 +94,10 @@ namespace DVLD_Presentation.Applications.Application_Types
                 return;
             }
 
-            // frmEditApplicationType frm = new frmEditApplicationType((int)dgvApplicationTypes.CurrentRow.Cells[0].Value);
-            // frm.ShowDialog();
-            frmManageApplicationTypes_Load(null, null);
+            frmEditApplicationType frm = new frmEditApplicationType(
+                (int)dgvApplicationTypes.CurrentRow.Cells[0].Value);
+            frm.ShowDialog();
+            _OnLoad();
         }
 
         private void btnClose_Click(object sender, EventArgs e)

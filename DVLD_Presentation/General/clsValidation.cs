@@ -71,5 +71,23 @@ namespace DVLD_Presentation.General
 
             return reg.IsMatch(password);
         }
+
+        public static bool IsValidTitle(string text)
+        {
+            string pattern = @"^[a-zA-Z)( ]*$";
+
+            Regex reg = new Regex(pattern, RegexOptions.Multiline);
+
+            return reg.IsMatch(text);
+        }
+
+        public static bool IsValidFloat(string Number)
+        {
+            var pattern = @"^[0-9]*(?:\.[0-9]*)?$";
+
+            var regex = new Regex(pattern);
+
+            return regex.IsMatch(Number);
+        }
     }
 }
