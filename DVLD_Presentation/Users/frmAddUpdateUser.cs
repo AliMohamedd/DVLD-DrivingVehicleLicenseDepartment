@@ -133,7 +133,8 @@ namespace DVLD_Presentation.Users
                 e.Cancel = true;
                 epValidateInput.SetError(tbUserName, "Username must be at least 7 chars.");
             }
-            else if (clsUser.IsUserExist(tbUserName.Text.Trim()))
+            else if (_User.UserName != tbUserName.Text.Trim()
+                && clsUser.IsUserExist(tbUserName.Text.Trim()))
             {
                 e.Cancel = true;
                 epValidateInput.SetError(tbUserName, "Username is already taken.");
@@ -201,6 +202,7 @@ namespace DVLD_Presentation.Users
             _User.UserName = tbUserName.Text;
             _User.Password = tbPassword.Text;
             _User.IsActive = cbIsActive.Checked;
+            _User.IsInitiatedPass = true;
         }
 
         private bool _IsTheSameData()

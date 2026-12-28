@@ -18,7 +18,7 @@ namespace DVLD_Business
         public string Password { set; get; }
         private string _HashedPassword;
         public bool IsActive { set; get; }
-        public bool IsInitiatedPass { private set; get; }
+        public bool IsInitiatedPass { set; get; }
 
         public clsUser()
         {
