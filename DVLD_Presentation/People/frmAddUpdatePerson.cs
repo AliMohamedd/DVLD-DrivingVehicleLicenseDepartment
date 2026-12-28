@@ -63,10 +63,15 @@ namespace DVLD_Presentation.People
             if (_Mode == enMode.AddNew)
             {
                 clsUtil.SetLabelTextCentered(lblTitle, "Add New Person");
+                this.Text = "Add New Person";
                 _Person = new clsPerson();
             }
             else
+            {
                 clsUtil.SetLabelTextCentered(lblTitle, "Update Person");
+                this.Text = "Update Person";
+            }
+                
 
             //Load default image for the person.
             pbPersonImage.Image = Resources.Male_512;
@@ -445,6 +450,7 @@ namespace DVLD_Presentation.People
                 //change form mode to update.
                 _Mode = enMode.Update;
                 clsUtil.SetLabelTextCentered(lblTitle, "Update Person");
+                this.Text = "Update Person";
 
                 if (pbPersonImage.ImageLocation != null)
                     _LoadedImagePath = clsUtil.LoadImagePath(_Person.ImagePath);
