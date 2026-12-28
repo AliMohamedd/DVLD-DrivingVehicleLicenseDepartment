@@ -468,5 +468,10 @@ namespace DVLD_Presentation
         {
             throw new NotImplementedException();
         }
+
+        private void frmMain_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            Application.Exit();
+        }
     }
 }
