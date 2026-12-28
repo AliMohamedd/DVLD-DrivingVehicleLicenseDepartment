@@ -115,7 +115,7 @@ namespace DVLD_Presentation.People
             tbThirdName.Text = _Person.ThirdName;
             tbLastName.Text = _Person.LastName;
             tbNationalNo.Text = _Person.NationalNumber;
-            dtpDateOfBirth.Value = (DateTime)_Person.DateOfBirth;
+            dtpDateOfBirth.Value = _Person.DateOfBirth;
 
             if (_Person.Gendor == (byte)enGendor.Male)
                 rbMale.Select();

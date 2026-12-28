@@ -4,7 +4,7 @@ namespace DVLD_DataAccess.DTOs
 {
     public class clsPersonDTO
     {
-        public int? Id { set; get; }
+        public int Id { set; get; }
 
         public string NationalNumber { set; get; }
 
@@ -16,9 +16,9 @@ namespace DVLD_DataAccess.DTOs
 
         public string LastName { set; get; }
 
-        public DateTime? DateOfBirth { set; get; }
+        public DateTime DateOfBirth { set; get; }
 
-        public byte? Gendor { set; get; }
+        public byte Gendor { set; get; }
 
         public string Address { set; get; }
 
@@ -26,7 +26,7 @@ namespace DVLD_DataAccess.DTOs
 
         public string Email { set; get; }
 
-        public int? NationalityCountryID { set; get; }
+        public int NationalityCountryID { set; get; }
 
         public string ImagePath { set; get; }
     }

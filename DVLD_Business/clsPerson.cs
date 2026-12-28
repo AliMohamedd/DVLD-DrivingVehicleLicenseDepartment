@@ -10,7 +10,7 @@ namespace DVLD_Business
         private enum enMode { AddNew = 0, Update = 1 }
         private enMode _Mode;
 
-        public int? Id { private set; get; }
+        public int Id { private set; get; }
 
         public string NationalNumber { set; get; }
 
@@ -30,9 +30,9 @@ namespace DVLD_Business
             }
         }
 
-        public DateTime? DateOfBirth { set; get; }
+        public DateTime DateOfBirth { set; get; }
 
-        public byte? Gendor { set; get; }
+        public byte Gendor { set; get; }
 
         public string Address { set; get; }
 
@@ -40,7 +40,7 @@ namespace DVLD_Business
 
         public string Email { set; get; }
 
-        public int? NationalityCountryID { set; get; }
+        public int NationalityCountryID { set; get; }
 
         public clsCountry countryInfo;
 
@@ -67,20 +67,20 @@ namespace DVLD_Business
 
         private clsPerson(clsPersonDTO personDTO)
         {
-            this.Id = (int)personDTO.Id;
+            this.Id = personDTO.Id;
             this.NationalNumber = personDTO.NationalNumber;
             this.FirstName = personDTO.FirstName;
             this.SecondName = personDTO.SecondName;
             this.ThirdName = personDTO.ThirdName;
             this.LastName = personDTO.LastName;
             this.DateOfBirth = (DateTime)personDTO.DateOfBirth;
-            this.Gendor = (byte)personDTO.Gendor;
+            this.Gendor = personDTO.Gendor;
             this.Address = personDTO.Address;
             this.Phone = personDTO.Phone;
             this.Email = personDTO.Email;
             this.NationalityCountryID = personDTO.NationalityCountryID;
             this.ImagePath = personDTO.ImagePath;
-            this.countryInfo = clsCountry.Find((int)this.NationalityCountryID);
+            this.countryInfo = clsCountry.Find(this.NationalityCountryID);
 
             _Mode = enMode.Update;
         }
@@ -103,19 +103,19 @@ namespace DVLD_Business
         {
             clsPersonDTO personDTO = new clsPersonDTO();
 
-            personDTO.Id = Id;
-            personDTO.NationalNumber = NationalNumber;
-            personDTO.FirstName = FirstName;
-            personDTO.SecondName = SecondName;
-            personDTO.ThirdName = ThirdName;
-            personDTO.LastName = LastName;
-            personDTO.DateOfBirth = DateOfBirth;
-            personDTO.Gendor = Gendor;
-            personDTO.Address = Address;
-            personDTO.Phone = Phone;
-            personDTO.Email = Email;
-            personDTO.NationalityCountryID = NationalityCountryID;
-            personDTO.ImagePath = ImagePath;
+            personDTO.Id = this.Id;
+            personDTO.NationalNumber = this.NationalNumber;
+            personDTO.FirstName = this.FirstName;
+            personDTO.SecondName = this.SecondName;
+            personDTO.ThirdName = this.ThirdName;
+            personDTO.LastName = this.LastName;
+            personDTO.DateOfBirth = this.DateOfBirth;
+            personDTO.Gendor = this.Gendor;
+            personDTO.Address = this.Address;
+            personDTO.Phone = this.Phone;
+            personDTO.Email = this.Email;
+            personDTO.NationalityCountryID = this.NationalityCountryID;
+            personDTO.ImagePath = this.ImagePath;
 
             return personDTO;
         }
@@ -172,7 +172,7 @@ namespace DVLD_Business
 
         public static bool Delete(int ID)
         {
-            return (clsPersonData.DeletePerson(ID));
+            return clsPersonData.DeletePerson(ID);
         }
 
         public static DataTable GetAllPeople()

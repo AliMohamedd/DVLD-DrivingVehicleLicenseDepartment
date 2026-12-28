@@ -304,7 +304,7 @@ namespace DVLD_Presentation.People
 
             string columnName = "DateOfBirth";
 
-            string filterDate = dtpFilterValue.Value.ToString("MM/dd/yyyy");
+            string filterDate = clsFormat.StringDate(dtpFilterValue.Value);
 
             _dtPeople.DefaultView.RowFilter =
                 $"[{columnName}] >= #{filterDate}#";

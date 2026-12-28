@@ -85,14 +85,14 @@ namespace DVLD_Presentation.People.Controls
         {
             lnklblEditPersonInfo.Visible = true;
 
-            _PersonID = (int)_Person.Id;
+            _PersonID = _Person.Id;
             lblPersonIdValue.Text = _Person.Id.ToString();
             lblNameValue.Text = _Person.FullName;
             lblNationalNoValue.Text = _Person.NationalNumber;
             lblGendorValue.Text = (_Person.Gendor == 0) ? "Male" : "Female";
             lblEmailValue.Text = _Person.Email;
             lblAddressValue.Text = _Person.Address;
-            lblDateOfBirthValue.Text = clsFormat.StringDate((DateTime)_Person.DateOfBirth);
+            lblDateOfBirthValue.Text = clsFormat.StringDate(_Person.DateOfBirth);
             lblPhoneValue.Text = _Person.Phone;
             lblCountryValue.Text = _Person.countryInfo.CountryName;
 
