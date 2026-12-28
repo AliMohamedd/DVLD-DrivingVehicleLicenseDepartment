@@ -29,13 +29,15 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             this.btnClose = new System.Windows.Forms.Button();
             this.lblRecordsValue = new System.Windows.Forms.Label();
             this.lblRecords = new System.Windows.Forms.Label();
             this.dgvApplicationTypes = new System.Windows.Forms.DataGridView();
+            this.cmsApplicationTypesOptions = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.lblTitle = new System.Windows.Forms.Label();
             this.pbApplicationTypesImage = new System.Windows.Forms.PictureBox();
-            this.cmsApplicationTypes = new System.Windows.Forms.ContextMenuStrip(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.dgvApplicationTypes)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbApplicationTypesImage)).BeginInit();
             this.SuspendLayout();
@@ -55,6 +57,7 @@
             this.btnClose.TabIndex = 17;
             this.btnClose.Text = "Close";
             this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // lblRecordsValue
             // 
@@ -78,13 +81,42 @@
             // 
             // dgvApplicationTypes
             // 
+            this.dgvApplicationTypes.AllowUserToAddRows = false;
+            this.dgvApplicationTypes.AllowUserToDeleteRows = false;
+            this.dgvApplicationTypes.AllowUserToResizeColumns = false;
+            this.dgvApplicationTypes.AllowUserToResizeRows = false;
             this.dgvApplicationTypes.BackgroundColor = System.Drawing.Color.White;
+            this.dgvApplicationTypes.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvApplicationTypes.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
             this.dgvApplicationTypes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvApplicationTypes.ContextMenuStrip = this.cmsApplicationTypesOptions;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvApplicationTypes.DefaultCellStyle = dataGridViewCellStyle4;
             this.dgvApplicationTypes.Location = new System.Drawing.Point(25, 293);
             this.dgvApplicationTypes.Name = "dgvApplicationTypes";
+            this.dgvApplicationTypes.ReadOnly = true;
+            this.dgvApplicationTypes.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             this.dgvApplicationTypes.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvApplicationTypes.Size = new System.Drawing.Size(750, 425);
             this.dgvApplicationTypes.TabIndex = 14;
+            // 
+            // cmsApplicationTypesOptions
+            // 
+            this.cmsApplicationTypesOptions.Name = "cmsApplicationTypes";
+            this.cmsApplicationTypesOptions.Size = new System.Drawing.Size(181, 26);
             // 
             // lblTitle
             // 
@@ -110,15 +142,11 @@
             this.pbApplicationTypesImage.TabIndex = 13;
             this.pbApplicationTypesImage.TabStop = false;
             // 
-            // cmsApplicationTypes
-            // 
-            this.cmsApplicationTypes.Name = "cmsApplicationTypes";
-            this.cmsApplicationTypes.Size = new System.Drawing.Size(181, 26);
-            // 
             // frmListApplicationTypes
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.CancelButton = this.btnClose;
             this.ClientSize = new System.Drawing.Size(800, 781);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.lblRecordsValue);
@@ -130,6 +158,8 @@
             this.Name = "frmListApplicationTypes";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "List Application Types";
+            this.Load += new System.EventHandler(this.frmManageApplicationTypes_Load);
+            this.Shown += new System.EventHandler(this.frmListApplicationTypes_Shown);
             ((System.ComponentModel.ISupportInitialize)(this.dgvApplicationTypes)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbApplicationTypesImage)).EndInit();
             this.ResumeLayout(false);
@@ -145,6 +175,6 @@
         private System.Windows.Forms.DataGridView dgvApplicationTypes;
         private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.PictureBox pbApplicationTypesImage;
-        private System.Windows.Forms.ContextMenuStrip cmsApplicationTypes;
+        private System.Windows.Forms.ContextMenuStrip cmsApplicationTypesOptions;
     }
 }
