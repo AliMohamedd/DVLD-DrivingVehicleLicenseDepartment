@@ -3,6 +3,7 @@ using DVLD_Presentation.General;
 using DVLD_Presentation.Login;
 using DVLD_Presentation.People;
 using DVLD_Presentation.Properties;
+using DVLD_Presentation.Users;
 using System;
 using System.CodeDom;
 using System.Drawing;
@@ -362,6 +363,7 @@ namespace DVLD_Presentation
             _PrepareContextMenueOptions();
         }
 
+        //TSMI
         // Applications section.
         //--------------------------
         //------------
@@ -448,25 +450,28 @@ namespace DVLD_Presentation
         // Users section.
         private void tsmiUsers_Click(object sender, EventArgs e)
         {
-            throw new NotImplementedException();
+            frmListUsers frm = new frmListUsers();
+            frm.ShowDialog();
         }
 
         // Account Settings section.
+        private void tsmiCurrentUserInfo_Click(object sender, EventArgs e)
+        {
+            frmUserInfo frm = new frmUserInfo(clsGlobal.CurrentUser.Id);
+            frm.ShowDialog();
+        }
+
+        private void tsmiChangePassword_Click(object sender, EventArgs e)
+        {
+            frmChangePassword frm = new frmChangePassword(clsGlobal.CurrentUser.Id);
+            frm.ShowDialog();
+        }
+
         private void tsmiSignOut_Click(object sender, EventArgs e)
         {
             clsGlobal.CurrentUser = null;
             _frmLogin.Show();
             this.Close();
-        }
-
-        private void tsmiChangePassword_Click(object sender, EventArgs e)
-        {
-            throw new NotImplementedException();
-        }
-
-        private void tsmiCurrentUserInfo_Click(object sender, EventArgs e)
-        {
-            throw new NotImplementedException();
         }
 
         private void frmMain_FormClosing(object sender, FormClosingEventArgs e)
