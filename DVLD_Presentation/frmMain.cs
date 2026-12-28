@@ -1,4 +1,4 @@
-﻿//using DVLD_Presentation.People;
+﻿using DVLD_Presentation.Applications.Application_Types;
 using DVLD_Presentation.General;
 using DVLD_Presentation.Login;
 using DVLD_Presentation.People;
@@ -426,7 +426,8 @@ namespace DVLD_Presentation
         //--------------------------
         private void tsmiManageApplicationTypes_Click(object sender, EventArgs e)
         {
-            throw new NotImplementedException();
+            frmListApplicationTypes frm = new frmListApplicationTypes();
+            frm.ShowDialog();
         }
         //--------------------------
         private void tsmiManageTestTypes_Click(object sender, EventArgs e)
