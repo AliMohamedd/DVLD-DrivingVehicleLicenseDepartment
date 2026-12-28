@@ -1,12 +1,55 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Data;
+using DVLD_DataAccess.Data;
+using DVLD_DataAccess.DTOs;
 
 namespace DVLD_Business
 {
-    internal class clsApplicationType
+    public class clsApplicationType
     {
+        public int ID { private set; get; }
+        public string Title { set; get; }
+        public decimal Fees { set; get; }
+
+        private clsApplicationType(clsApplicationTypeDTO applicationTypeDTO)
+        {
+            this.ID = applicationTypeDTO.ID;
+            this.Title = applicationTypeDTO.Title;
+            this.Fees = applicationTypeDTO.Fees;
+        }
+
+        public static clsApplicationType Find(int ID)
+        {
+            clsApplicationTypeDTO applicationTypeDTO = clsApplicationTypeData.Find(ID);
+
+            return (applicationTypeDTO == null) ? null : new clsApplicationType(applicationTypeDTO);
+        }
+
+        private clsApplicationTypeDTO _ToDTO()
+        {
+            clsApplicationTypeDTO applicationTypeDTO = new clsApplicationTypeDTO();
+
+            applicationTypeDTO.ID = this.ID;
+            applicationTypeDTO.Title = this.Title;
+            applicationTypeDTO.Fees = this.Fees;
+
+            return applicationTypeDTO;
+        }
+
+        private bool _UpdateApplicationType()
+        {
+            clsApplicationTypeDTO applicationTypeDTO = _ToDTO();
+
+            return (clsApplicationTypeData.Update(applicationTypeDTO));
+        }
+
+        public bool Save()
+        {
+            return _UpdateApplicationType();
+        }
+
+        public static DataTable GetAllApplicationTypes()
+        {
+            return clsApplicationTypeData.GetAllApplicationTypes();
+        }
     }
 }
