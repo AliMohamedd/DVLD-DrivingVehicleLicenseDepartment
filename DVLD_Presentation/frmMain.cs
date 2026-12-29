@@ -15,9 +15,9 @@ namespace DVLD_Presentation
     {
         private frmLogin _frmLogin;
 
-        private short _menuSize;
-        private short _sup1MenuSize;
-        private short _sup2MenuSize;
+        private short _MenuSize;
+        private short _Sup1MenuSize;
+        private short _Sup2MenuSize;
         
         private ToolStripMenuItem _tsmiApplications;
         private ToolStripMenuItem _tsmiPeople;
@@ -39,7 +39,7 @@ namespace DVLD_Presentation
             ToolStripMenuItem tsmiLocalLicense = new ToolStripMenuItem("Local License",
                Resources.Local_16);
 
-            tsmiLocalLicense.Font = new Font("Segoe UI", _sup2MenuSize, FontStyle.Bold);
+            tsmiLocalLicense.Font = new Font("Segoe UI", _Sup2MenuSize, FontStyle.Bold);
             tsmiLocalLicense.ImageScaling = ToolStripItemImageScaling.None;
 
             ParentMenu.DropDownItems.Add(tsmiLocalLicense);
@@ -50,7 +50,7 @@ namespace DVLD_Presentation
             ToolStripMenuItem tsmiInternationalLicense = new ToolStripMenuItem("International License",
                Resources.International__16);
 
-            tsmiInternationalLicense.Font = new Font("Segoe UI", _sup2MenuSize, FontStyle.Bold);
+            tsmiInternationalLicense.Font = new Font("Segoe UI", _Sup2MenuSize, FontStyle.Bold);
             tsmiInternationalLicense.ImageScaling = ToolStripItemImageScaling.None;
 
             ParentMenu.DropDownItems.Add(tsmiInternationalLicense);
@@ -64,7 +64,7 @@ namespace DVLD_Presentation
             ToolStripMenuItem tsmiDrivingLicensesServices = new ToolStripMenuItem("Driving Licenses Services",
                Resources.Driver_License_48);
 
-            tsmiDrivingLicensesServices.Font = new Font("Segoe UI", _menuSize, FontStyle.Bold);
+            tsmiDrivingLicensesServices.Font = new Font("Segoe UI", _MenuSize, FontStyle.Bold);
             tsmiDrivingLicensesServices.ImageScaling = ToolStripItemImageScaling.None;
 
             ParentMenu.DropDownItems.Add(tsmiDrivingLicensesServices);
@@ -73,7 +73,7 @@ namespace DVLD_Presentation
             ToolStripMenuItem tsmiNewDrivingLicense = new ToolStripMenuItem("New Driving License",
                Resources.New_Driving_License_32);
 
-            tsmiNewDrivingLicense.Font = new Font("Segoe UI", _sup1MenuSize, FontStyle.Bold);
+            tsmiNewDrivingLicense.Font = new Font("Segoe UI", _Sup1MenuSize, FontStyle.Bold);
             tsmiNewDrivingLicense.ImageScaling = ToolStripItemImageScaling.None;
 
             tsmiDrivingLicensesServices.DropDownItems.Add(tsmiNewDrivingLicense);
@@ -84,7 +84,7 @@ namespace DVLD_Presentation
             ToolStripMenuItem tsmiRenewDrivingLicense = new ToolStripMenuItem("Renew Driving License",
                Resources.Renew_Driving_License_32);
 
-            tsmiRenewDrivingLicense.Font = new Font("Segoe UI", _sup1MenuSize, FontStyle.Bold);
+            tsmiRenewDrivingLicense.Font = new Font("Segoe UI", _Sup1MenuSize, FontStyle.Bold);
             tsmiRenewDrivingLicense.ImageScaling = ToolStripItemImageScaling.None;
 
             tsmiDrivingLicensesServices.DropDownItems.Add(tsmiRenewDrivingLicense);
@@ -96,7 +96,7 @@ namespace DVLD_Presentation
             ToolStripMenuItem tsmiReplacementForLostOrDamagedLicense = new ToolStripMenuItem("Replacement For Lost Or Damaged License",
                Resources.Damaged_Driving_License_32);
 
-            tsmiReplacementForLostOrDamagedLicense.Font = new Font("Segoe UI", _sup1MenuSize, FontStyle.Bold);
+            tsmiReplacementForLostOrDamagedLicense.Font = new Font("Segoe UI", _Sup1MenuSize, FontStyle.Bold);
             tsmiReplacementForLostOrDamagedLicense.ImageScaling = ToolStripItemImageScaling.None;
 
             tsmiDrivingLicensesServices.DropDownItems.Add(tsmiReplacementForLostOrDamagedLicense);
@@ -109,7 +109,7 @@ namespace DVLD_Presentation
             ToolStripMenuItem tsmiReleaseDetainedDrivingLicense = new ToolStripMenuItem("Release Detained Driving License",
                Resources.Detained_Driving_License_32);
 
-            tsmiReleaseDetainedDrivingLicense.Font = new Font("Segoe UI", _sup1MenuSize, FontStyle.Bold);
+            tsmiReleaseDetainedDrivingLicense.Font = new Font("Segoe UI", _Sup1MenuSize, FontStyle.Bold);
             tsmiReleaseDetainedDrivingLicense.ImageScaling = ToolStripItemImageScaling.None;
 
             tsmiDrivingLicensesServices.DropDownItems.Add(tsmiReleaseDetainedDrivingLicense);
@@ -121,7 +121,7 @@ namespace DVLD_Presentation
             ToolStripMenuItem tsmiRetakeTest = new ToolStripMenuItem("Retake Test",
                Resources.Retake_Test_32);
 
-            tsmiRetakeTest.Font = new Font("Segoe UI", _sup1MenuSize, FontStyle.Bold);
+            tsmiRetakeTest.Font = new Font("Segoe UI", _Sup1MenuSize, FontStyle.Bold);
             tsmiRetakeTest.ImageScaling = ToolStripItemImageScaling.None;
 
             tsmiDrivingLicensesServices.DropDownItems.Add(tsmiRetakeTest);
@@ -135,7 +135,7 @@ namespace DVLD_Presentation
             ToolStripMenuItem tsmiManageApplications = new ToolStripMenuItem("Manage Applications",
                Resources.Manage_Applications_64);
 
-            tsmiManageApplications.Font = new Font("Segoe UI", _menuSize, FontStyle.Bold);
+            tsmiManageApplications.Font = new Font("Segoe UI", _MenuSize, FontStyle.Bold);
             tsmiManageApplications.ImageScaling = ToolStripItemImageScaling.None;
 
             ParentMenu.DropDownItems.Add(tsmiManageApplications);
@@ -144,7 +144,7 @@ namespace DVLD_Presentation
             ToolStripMenuItem tsmiLocalDrivingLicenseApplications = new ToolStripMenuItem("Local Driving License Applications",
                Resources.Driver_License_32);
 
-            tsmiLocalDrivingLicenseApplications.Font = new Font("Segoe UI", _sup1MenuSize, FontStyle.Bold);
+            tsmiLocalDrivingLicenseApplications.Font = new Font("Segoe UI", _Sup1MenuSize, FontStyle.Bold);
             tsmiLocalDrivingLicenseApplications.ImageScaling = ToolStripItemImageScaling.None;
 
             tsmiManageApplications.DropDownItems.Add(tsmiLocalDrivingLicenseApplications);
@@ -155,7 +155,7 @@ namespace DVLD_Presentation
             ToolStripMenuItem tsmiInternationalLicenseApplications = new ToolStripMenuItem("International License Applications",
                Resources.International_32);
 
-            tsmiInternationalLicenseApplications.Font = new Font("Segoe UI", _sup1MenuSize, FontStyle.Bold);
+            tsmiInternationalLicenseApplications.Font = new Font("Segoe UI", _Sup1MenuSize, FontStyle.Bold);
             tsmiInternationalLicenseApplications.ImageScaling = ToolStripItemImageScaling.None;
 
             tsmiManageApplications.DropDownItems.Add(tsmiInternationalLicenseApplications);
@@ -170,7 +170,7 @@ namespace DVLD_Presentation
             ToolStripMenuItem tsmiDetainLicenses = new ToolStripMenuItem("Detain Licenses",
                Resources.Detain_64);
 
-            tsmiDetainLicenses.Font = new Font("Segoe UI", _menuSize, FontStyle.Bold);
+            tsmiDetainLicenses.Font = new Font("Segoe UI", _MenuSize, FontStyle.Bold);
             tsmiDetainLicenses.ImageScaling = ToolStripItemImageScaling.None;
 
             ParentMenu.DropDownItems.Add(tsmiDetainLicenses);
@@ -179,7 +179,7 @@ namespace DVLD_Presentation
             ToolStripMenuItem tsmiManageDetainedLicenses = new ToolStripMenuItem("Manage Detained Licenses",
                Resources.Detain_32);
 
-            tsmiManageDetainedLicenses.Font = new Font("Segoe UI", _sup1MenuSize, FontStyle.Bold);
+            tsmiManageDetainedLicenses.Font = new Font("Segoe UI", _Sup1MenuSize, FontStyle.Bold);
             tsmiManageDetainedLicenses.ImageScaling = ToolStripItemImageScaling.None;
 
             tsmiDetainLicenses.DropDownItems.Add(tsmiManageDetainedLicenses);
@@ -190,7 +190,7 @@ namespace DVLD_Presentation
             ToolStripMenuItem tsmiDetainLicense = new ToolStripMenuItem("Detain License",
                Resources.Detain_32);
 
-            tsmiDetainLicense.Font = new Font("Segoe UI", _sup1MenuSize, FontStyle.Bold);
+            tsmiDetainLicense.Font = new Font("Segoe UI", _Sup1MenuSize, FontStyle.Bold);
             tsmiDetainLicense.ImageScaling = ToolStripItemImageScaling.None;
 
             tsmiDetainLicenses.DropDownItems.Add(tsmiDetainLicense);
@@ -214,7 +214,7 @@ namespace DVLD_Presentation
             ToolStripMenuItem tsmiManageApplicationTypes = new ToolStripMenuItem("Manage Application Types",
                Resources.Application_Types_64);
 
-            tsmiManageApplicationTypes.Font = new Font("Segoe UI", _menuSize, FontStyle.Bold);
+            tsmiManageApplicationTypes.Font = new Font("Segoe UI", _MenuSize, FontStyle.Bold);
             tsmiManageApplicationTypes.ImageScaling = ToolStripItemImageScaling.None;
 
             ParentMenu.DropDownItems.Add(tsmiManageApplicationTypes);
@@ -227,7 +227,7 @@ namespace DVLD_Presentation
             ToolStripMenuItem tsmiManageTestTypes = new ToolStripMenuItem("Manage Test Types",
                Resources.Test_Type_64);
 
-            tsmiManageTestTypes.Font = new Font("Segoe UI", _menuSize, FontStyle.Bold);
+            tsmiManageTestTypes.Font = new Font("Segoe UI", _MenuSize, FontStyle.Bold);
             tsmiManageTestTypes.ImageScaling = ToolStripItemImageScaling.None;
 
             ParentMenu.DropDownItems.Add(tsmiManageTestTypes);
@@ -260,7 +260,7 @@ namespace DVLD_Presentation
             ToolStripMenuItem tsmiCurrentUserInfo = new ToolStripMenuItem("Current User Info",
                 Resources.PersonDetails_32);
 
-            tsmiCurrentUserInfo.Font = new Font("Segoe UI", _menuSize, FontStyle.Bold);
+            tsmiCurrentUserInfo.Font = new Font("Segoe UI", _MenuSize, FontStyle.Bold);
             tsmiCurrentUserInfo.ImageScaling = ToolStripItemImageScaling.None;
 
             ParentMenu.DropDownItems.Add(tsmiCurrentUserInfo);
@@ -273,7 +273,7 @@ namespace DVLD_Presentation
             ToolStripMenuItem tsmiChangePassword = new ToolStripMenuItem("Change Password",
                 Resources.Password_32);
 
-            tsmiChangePassword.Font = new Font("Segoe UI", _menuSize, FontStyle.Bold);
+            tsmiChangePassword.Font = new Font("Segoe UI", _MenuSize, FontStyle.Bold);
             tsmiChangePassword.ImageScaling = ToolStripItemImageScaling.None;
 
             ParentMenu.DropDownItems.Add(tsmiChangePassword);
@@ -286,7 +286,7 @@ namespace DVLD_Presentation
             ToolStripMenuItem tsmiSignOut = new ToolStripMenuItem("Sign Out",
                 Resources.sign_out_32__2);
 
-            tsmiSignOut.Font = new Font("Segoe UI", _menuSize, FontStyle.Bold);
+            tsmiSignOut.Font = new Font("Segoe UI", _MenuSize, FontStyle.Bold);
             tsmiSignOut.ImageScaling = ToolStripItemImageScaling.None;
 
             ParentMenu.DropDownItems.Add(tsmiSignOut);
@@ -310,30 +310,30 @@ namespace DVLD_Presentation
         {
             _tsmiApplications = new ToolStripMenuItem("Applications",
                 Resources.Applications_64);
-            _tsmiApplications.Font = new Font("Segoe UI", _menuSize, FontStyle.Bold);
+            _tsmiApplications.Font = new Font("Segoe UI", _MenuSize, FontStyle.Bold);
             _tsmiApplications.ImageScaling = ToolStripItemImageScaling.None;
 
             _tsmiPeople = new ToolStripMenuItem("People",
                 Resources.People_64);
-            _tsmiPeople.Font = new Font("Segoe UI", _menuSize, FontStyle.Bold);
+            _tsmiPeople.Font = new Font("Segoe UI", _MenuSize, FontStyle.Bold);
             _tsmiPeople.ImageScaling = ToolStripItemImageScaling.None;
             _tsmiPeople.Click += tsmiPeople_Click;
 
             _tsmiDrivers = new ToolStripMenuItem("Drivers",
                 Resources.Drivers_64);
-            _tsmiDrivers.Font = new Font("Segoe UI", _menuSize, FontStyle.Bold);
+            _tsmiDrivers.Font = new Font("Segoe UI", _MenuSize, FontStyle.Bold);
             _tsmiDrivers.ImageScaling = ToolStripItemImageScaling.None;
             _tsmiDrivers.Click += tsmiDrivers_Click;
 
             _tsmiUsers = new ToolStripMenuItem("Users",
                 Resources.users_64);
-            _tsmiUsers.Font = new Font("Segoe UI", _menuSize, FontStyle.Bold);
+            _tsmiUsers.Font = new Font("Segoe UI", _MenuSize, FontStyle.Bold);
             _tsmiUsers.ImageScaling = ToolStripItemImageScaling.None;
             _tsmiUsers.Click += tsmiUsers_Click;
 
             _tsmiAccountSettings = new ToolStripMenuItem("Account Settings",
                 Resources.account_settings_64);
-            _tsmiAccountSettings.Font = new Font("Segoe UI", _menuSize, FontStyle.Bold);
+            _tsmiAccountSettings.Font = new Font("Segoe UI", _MenuSize, FontStyle.Bold);
             _tsmiAccountSettings.ImageScaling = ToolStripItemImageScaling.None;
 
             msMainMenu.Items.Add(_tsmiApplications);
@@ -354,9 +354,9 @@ namespace DVLD_Presentation
 
         private void frmMain_Load(object sender, EventArgs e)
         {
-            _menuSize = 12;
-            _sup1MenuSize = 12;
-            _sup2MenuSize = 12;
+            _MenuSize = 12;
+            _Sup1MenuSize = 12;
+            _Sup2MenuSize = 12;
 
             this.Icon = Resources.DVLD_Icon;
 
