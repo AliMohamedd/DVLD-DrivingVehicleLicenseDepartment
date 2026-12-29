@@ -103,9 +103,9 @@ namespace DVLD_Presentation.Tests.Test_Types
                 return;
             }
 
-            //frmEditApplicationType frm = new frmEditApplicationType(
-            //    (int)dgvTestTypes.CurrentRow.Cells[0].Value);
-            //frm.ShowDialog();
+            frmEditTestType frm = new frmEditTestType(
+                (int)dgvTestTypes.CurrentRow.Cells[0].Value);
+            frm.ShowDialog();
             _OnLoad();
         }
 

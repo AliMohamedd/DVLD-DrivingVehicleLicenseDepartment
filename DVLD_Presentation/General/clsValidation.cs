@@ -89,5 +89,14 @@ namespace DVLD_Presentation.General
 
             return regex.IsMatch(Number);
         }
+
+        public static bool IsValidDescription(string text)
+        {
+            string pattern = @"^[a-zA-Z0-9)(.,' ]*$";
+
+            Regex reg = new Regex(pattern, RegexOptions.Multiline);
+
+            return reg.IsMatch(text);
+        }
     }
 }

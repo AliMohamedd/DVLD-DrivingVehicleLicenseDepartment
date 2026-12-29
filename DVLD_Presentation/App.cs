@@ -18,8 +18,8 @@ namespace DVLD_Presentation
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            //Application.Run(new frmLogin());
-            Application.Run(new frmListTestTypes());
+            Application.Run(new frmLogin());
+            //Application.Run(new frmListTestTypes());
         }
     }
 }

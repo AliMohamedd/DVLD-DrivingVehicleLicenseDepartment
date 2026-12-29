@@ -3,9 +3,9 @@ using DVLD_Presentation.General;
 using DVLD_Presentation.Login;
 using DVLD_Presentation.People;
 using DVLD_Presentation.Properties;
+using DVLD_Presentation.Tests.Test_Types;
 using DVLD_Presentation.Users;
 using System;
-using System.CodeDom;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -432,7 +432,8 @@ namespace DVLD_Presentation
         //--------------------------
         private void tsmiManageTestTypes_Click(object sender, EventArgs e)
         {
-            throw new NotImplementedException();
+            frmListTestTypes frm = new frmListTestTypes();
+            frm.ShowDialog();
         }
 
         // People section.

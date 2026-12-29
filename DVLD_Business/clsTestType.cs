@@ -7,9 +7,9 @@ namespace DVLD_Business
     public class clsTestType
     {
         public int ID { private set; get; }
-        private string Title { set; get; }
-        private string Description { set; get; }
-        private decimal Fees { set; get; }
+        public string Title { set; get; }
+        public string Description { set; get; }
+        public decimal Fees { set; get; }
 
         private clsTestType(clsTestTypeDTO testTypeDTO)
         {
