@@ -11,11 +11,11 @@ namespace DVLD_Presentation.Applications.Application_Types
         private clsApplicationType _applicationType;
         private int _ID;
 
-        public frmEditApplicationType(int ID)
+        public frmEditApplicationType(int iD)
         {
             InitializeComponent();
 
-            this._ID = ID;
+            this._ID = iD;
         }
 
         private void _OnLoad()
