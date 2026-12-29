@@ -45,10 +45,12 @@
     <Compile Include="Data\clsApplicationTypeData.cs" />
     <Compile Include="Data\clsCountryData.cs" />
     <Compile Include="Data\clsPersonData.cs" />
+    <Compile Include="Data\clsTestTypeData.cs" />
     <Compile Include="Data\clsUserData.cs" />
     <Compile Include="DTOs\clsApplicationTypeDTO.cs" />
     <Compile Include="DTOs\clsCountryDTO.cs" />
     <Compile Include="DTOs\clsPersonDTO.cs" />
+    <Compile Include="DTOs\clsTestTypeDTO.cs" />
     <Compile Include="DTOs\clsUserDTO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

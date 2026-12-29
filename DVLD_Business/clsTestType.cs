@@ -17,10 +17,6 @@ namespace DVLD_Business
             this.Title = testTypeDTO.Title;
             this.Description = testTypeDTO.Description;
             this.Fees = testTypeDTO.Fees;
-
-            _TitleChanged = false;
-            _DescriptionChanged = false;
-            _FeesChanged = false;
         }
 
         public static clsTestType Find(int ID)
@@ -38,9 +34,6 @@ namespace DVLD_Business
             testTypeDTO.Title = this.Title;
             testTypeDTO.Description = this.Description;
             testTypeDTO.Fees = this.Fees;
-            testTypeDTO.TitleChanged = this._TitleChanged;
-            testTypeDTO.DescriptionChanged = this._DescriptionChanged;
-            testTypeDTO.FeesChanged = this._FeesChanged;
 
             return testTypeDTO;
         }
@@ -49,7 +42,7 @@ namespace DVLD_Business
         {
             clsTestTypeDTO testTypeDTO = _ToDTO();
 
-            return (clsTestTypeData.Update(testTypeDTO));
+            return (clsTestTypeData.UpdateTestType(testTypeDTO));
         }
 
         public bool Save()
