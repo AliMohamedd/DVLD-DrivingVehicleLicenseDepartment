@@ -1,6 +1,8 @@
-﻿namespace DVLD_Presentation.Tests.Test_Types
+﻿using System.Windows.Forms.VisualStyles;
+
+namespace DVLD_Presentation.Tests.Test_Types
 {
-    partial class frmListTypeTests
+    partial class frmListTestTypes
     {
         /// <summary>
         /// Required designer variable.
@@ -29,6 +31,8 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblRecordsValue = new System.Windows.Forms.Label();
             this.lblRecords = new System.Windows.Forms.Label();
             this.dgvTestTypes = new System.Windows.Forms.DataGridView();
@@ -63,8 +67,24 @@
             // dgvTestTypes
             // 
             this.dgvTestTypes.BackgroundColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvTestTypes.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvTestTypes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvTestTypes.ContextMenuStrip = this.cmsTestTypesOptions;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvTestTypes.DefaultCellStyle = dataGridViewCellStyle2;
             this.dgvTestTypes.Location = new System.Drawing.Point(26, 295);
             this.dgvTestTypes.Name = "dgvTestTypes";
             this.dgvTestTypes.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
@@ -74,7 +94,7 @@
             // cmsTestTypesOptions
             // 
             this.cmsTestTypesOptions.Name = "cmsTestTypesOption";
-            this.cmsTestTypesOptions.Size = new System.Drawing.Size(181, 26);
+            this.cmsTestTypesOptions.Size = new System.Drawing.Size(61, 4);
             // 
             // btnClose
             // 
@@ -91,6 +111,7 @@
             this.btnClose.TabIndex = 23;
             this.btnClose.Text = "Close";
             this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // lblTitle
             // 
@@ -116,10 +137,11 @@
             this.pbTestTypesImage.TabIndex = 19;
             this.pbTestTypesImage.TabStop = false;
             // 
-            // frmListTypeTests
+            // frmListTestTypes
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.CancelButton = this.btnClose;
             this.ClientSize = new System.Drawing.Size(1084, 784);
             this.Controls.Add(this.lblRecordsValue);
             this.Controls.Add(this.lblRecords);
@@ -128,8 +150,11 @@
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.pbTestTypesImage);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
-            this.Name = "frmListTypeTests";
+            this.Name = "frmListTestTypes";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "List Type Tests";
+            this.Load += new System.EventHandler(this.frmManageTestTypes_Load);
+            this.Shown += new System.EventHandler(this.frmListTestTypes_Shown);
             ((System.ComponentModel.ISupportInitialize)(this.dgvTestTypes)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbTestTypesImage)).EndInit();
             this.ResumeLayout(false);
