@@ -147,7 +147,7 @@ namespace DVLD_Presentation.Login
             if (!this.ValidateChildren())
             {
                 //Here we dont continue becuase the form is not valid
-                MessageBox.Show("Some fields are not valid!, put the mouse over the red icon(s) to see the error(s)",
+                MessageBox.Show("Some fields are not valid!, put the mouse over the red icon(s) to see the error(s).",
                     "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }

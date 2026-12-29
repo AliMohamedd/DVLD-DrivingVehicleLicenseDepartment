@@ -250,7 +250,7 @@ namespace DVLD_Presentation.Users
             if (_Mode == enMode.Update && _IsTheSameData())
             {
                 //Here we dont continue becuase the form is not valid
-                MessageBox.Show(@"No changes to save.",
+                MessageBox.Show("No changes to save.",
                     "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
@@ -258,7 +258,7 @@ namespace DVLD_Presentation.Users
             if (!this.ValidateChildren())
             {
                 //Here we dont continue becuase the form is not valid
-                MessageBox.Show(@"Some fields are not valid!, put the mouse over the red icon(s) to see the error(s)",
+                MessageBox.Show("Some fields are not valid!, put the mouse over the red icon(s) to see the error(s).",
                     "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
