@@ -9,18 +9,18 @@ namespace DVLD_Presentation.Applications.Application_Types
     public partial class frmEditApplicationType : Form
     {
         private clsApplicationType _applicationType;
-        private int _ID;
+        private int _Id;
 
         public frmEditApplicationType(int iD)
         {
             InitializeComponent();
 
-            this._ID = iD;
+            this._Id = iD;
         }
 
         private void _OnLoad()
         {
-            _applicationType = clsApplicationType.Find(_ID);
+            _applicationType = clsApplicationType.Find(_Id);
 
             if (_applicationType == null)
             {
@@ -86,7 +86,7 @@ namespace DVLD_Presentation.Applications.Application_Types
                 _applicationType.Fees == fees);
         }
 
-        private void _FillUserData()
+        private void _FillApplicationTypeData()
         {
             _applicationType.Title = tbTitle.Text;
             _applicationType.Fees = Convert.ToDecimal(tbFees.Text.Trim());
@@ -103,12 +103,12 @@ namespace DVLD_Presentation.Applications.Application_Types
 
             if (!this.ValidateChildren())
             {
-                MessageBox.Show("Some fields are not valid!, put the mouse over the red icon(s) to see the errors",
+                MessageBox.Show("Some fields are not valid!, put the mouse over the red icon(s) to see the error(s).",
                     "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            _FillUserData();
+            _FillApplicationTypeData();
 
             if (_applicationType.Save())
             {
