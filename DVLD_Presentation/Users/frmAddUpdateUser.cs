@@ -278,11 +278,11 @@ namespace DVLD_Presentation.Users
 
                 ctrlPersonCardWithSearch1.FilterEnabled = false;
 
-                MessageBox.Show("Data Saved Successfully.", "Saved",
+                MessageBox.Show("Data saved successfully.", "Saved",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
-                MessageBox.Show("Data Is not Saved Successfully.", "Error",
+                MessageBox.Show("Data is not Saved Successfully.", "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 

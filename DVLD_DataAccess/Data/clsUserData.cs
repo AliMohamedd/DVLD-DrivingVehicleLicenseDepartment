@@ -386,7 +386,7 @@ namespace DVLD_DataAccess.Data
                     string query = @"Update  Users SET Password = @newPassword,
                                                        IsInitiatedPass = 0
                                      WHERE UserID = @userID AND 
-                                     (IsInitiatedPass = 1 OR Password = @oldPassword)";
+                                     Password = @oldPassword;";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
