@@ -1,7 +1,6 @@
 ﻿using DVLD_Business.Security;
 using DVLD_DataAccess.Data;
 using DVLD_DataAccess.DTOs;
-using System;
 using System.Data;
 
 namespace DVLD_Business
@@ -13,7 +12,7 @@ namespace DVLD_Business
 
         public int Id { private set; get; }
         public int PersonID { set; get; }
-        public clsPerson PersonInfo;
+        public clsPerson PersonInfo { private set; get; }
         public string UserName { set; get; }
         public string Password { set; get; }
         private string _HashedPassword;
@@ -33,29 +32,29 @@ namespace DVLD_Business
             this._Mode = enMode.AddNew;
         }
 
-        private clsUser(clsUserDTO UserDTO)
+        private clsUser(clsUserDTO userDTO)
         {
-            this.Id = UserDTO.Id;
-            this.PersonID = UserDTO.PersonID;
+            this.Id = userDTO.Id;
+            this.PersonID = userDTO.PersonID;
             this.PersonInfo = clsPerson.Find(PersonID);
-            this.UserName = UserDTO.UserName;
-            this._HashedPassword = UserDTO.HashedPassword;
-            this.IsActive = UserDTO.IsActive;
-            this.IsInitiatedPass = UserDTO.IsInitiatedPass;
+            this.UserName = userDTO.UserName;
+            this._HashedPassword = userDTO.HashedPassword;
+            this.IsActive = userDTO.IsActive;
+            this.IsInitiatedPass = userDTO.IsInitiatedPass;
 
             _Mode = enMode.Update;
         }
 
-        public static clsUser FindByUserID(int iD)
+        public static clsUser FindByUserId(int userId)
         {
-            clsUserDTO userDTO = clsUserData.GetUserInfoByUserID(iD);
+            clsUserDTO userDTO = clsUserData.GetUserInfoByUserId(userId);
 
             return (userDTO == null) ? null : new clsUser(userDTO);
         }
 
-        public static clsUser FindByPersonID(int iD)
+        public static clsUser FindByPersonId(int personId)
         {
-            clsUserDTO userDTO = clsUserData.GetUserInfoByPersonID(iD);
+            clsUserDTO userDTO = clsUserData.GetUserInfoByPersonId(personId);
 
             return (userDTO == null) ? null : new clsUser(userDTO);
         }
@@ -103,12 +102,12 @@ namespace DVLD_Business
 
         public bool Save()
         {
-            switch (_Mode)
+            switch (this._Mode)
             {
                 case enMode.AddNew:
                     if (_AddNewUser())
                     {
-                        _Mode = enMode.Update;
+                        this._Mode = enMode.Update;
                         return true;
                     }
                     else
@@ -126,6 +125,11 @@ namespace DVLD_Business
                     }
             }
             return false;
+        }
+
+        public static bool Delete(int userId)
+        {
+            return clsUserData.DeleteUser(userId);
         }
 
         public bool Delete()
@@ -151,34 +155,29 @@ namespace DVLD_Business
                 return false;
         }
 
-        public static bool Delete(int ID)
-        {
-            return clsUserData.DeleteUser(ID);
-        }
-
-        public static DataTable GetAllUsers()
-        {
-            return clsUserData.GetAllUsers();
-        }
-
         public static bool IsUserExist(int userId)
         {
             return clsUserData.IsUserExist(userId);
         }
         
-        public static bool IsUserExist(string UserName)
+        public static bool IsUserExist(string userName)
         {
-            return clsUserData.IsUserExist(UserName);
+            return clsUserData.IsUserExist(userName);
         }
 
         public static bool IsUserExistForPersonID(int personId)
         {
-            return clsUserData.IsUserExistForPersonID(personId);
+            return clsUserData.IsUserExistForPersonId(personId);
         }
 
         public static bool DeActivateUser(string userName)
         {
             return clsUserData.DeActivateUser(userName);
+        }
+
+        public static DataTable GetAllUsers()
+        {
+            return clsUserData.GetAllUsers();
         }
     }
 }

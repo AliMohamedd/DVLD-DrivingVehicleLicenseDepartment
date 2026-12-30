@@ -56,7 +56,7 @@ namespace DVLD_Presentation.Users
 
         private void _LoadData()
         {
-            _User = clsUser.FindByUserID(_UserID);
+            _User = clsUser.FindByUserId(_UserID);
             ctrlPersonCardWithSearch1.FilterEnabled = false;
 
             if (_User == null)

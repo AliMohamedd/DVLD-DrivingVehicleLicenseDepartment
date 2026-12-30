@@ -19,9 +19,9 @@ namespace DVLD_Business
             this.Fees = testTypeDTO.Fees;
         }
 
-        public static clsTestType Find(int ID)
+        public static clsTestType Find(int testTypeId)
         {
-            clsTestTypeDTO testTypeDTO = clsTestTypeData.Find(ID);
+            clsTestTypeDTO testTypeDTO = clsTestTypeData.GetTestTypeInfo(testTypeId);
 
             return (testTypeDTO == null) ? null : new clsTestType(testTypeDTO);
         }

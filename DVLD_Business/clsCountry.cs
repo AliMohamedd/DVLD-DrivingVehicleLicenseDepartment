@@ -6,8 +6,7 @@ namespace DVLD_Business
 {
     public class clsCountry
     {
-        public int? Id { private set; get; }
-
+        public int Id { private set; get; }
         public string CountryName { set; get; }
 
         public clsCountry()
@@ -22,16 +21,16 @@ namespace DVLD_Business
             this.CountryName = countryDTO.CountryName;
         }
 
-        public static clsCountry Find(int iD)
+        public static clsCountry Find(int countryId)
         {
-            clsCountryDTO countryDTO = clsCountryData.Find(iD);
+            clsCountryDTO countryDTO = clsCountryData.GetCountryInfo(countryId);
 
             return (countryDTO == null) ? null : new clsCountry(countryDTO);
         }
 
         public static clsCountry Find(string countryName)
         {
-            clsCountryDTO countryDTO = clsCountryData.Find(countryName);
+            clsCountryDTO countryDTO = clsCountryData.GetCountryInfo(countryName);
 
             return (countryDTO == null) ? null : new clsCountry(countryDTO);
         }

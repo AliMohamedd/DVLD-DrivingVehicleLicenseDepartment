@@ -11,17 +11,11 @@ namespace DVLD_Business
         private enMode _Mode;
 
         public int Id { private set; get; }
-
         public string NationalNumber { set; get; }
-
         public string FirstName { set; get; }
-
         public string SecondName { set; get; }
-
         public string ThirdName { set; get; }
-
         public string LastName { set; get; }
-
         public string FullName
         {
             get
@@ -29,40 +23,32 @@ namespace DVLD_Business
                 return FirstName + ' ' + SecondName + ' ' + ThirdName + ' ' + LastName;
             }
         }
-
         public DateTime DateOfBirth { set; get; }
-
         public byte Gendor { set; get; }
-
         public string Address { set; get; }
-
         public string Phone { set; get; }
-
         public string Email { set; get; }
-
         public int NationalityCountryID { set; get; }
-
-        public clsCountry countryInfo;
-
+        public clsCountry CountryInfo { private set; get; }
         public string ImagePath { set; get; }
 
         public clsPerson()
         {
-            Id = -1;
-            NationalNumber = string.Empty;
-            FirstName = string.Empty;
-            SecondName = string.Empty;
-            ThirdName = string.Empty;
-            LastName = string.Empty;
-            DateOfBirth = default;
-            Gendor = default;
-            Address = string.Empty;
-            Phone = string.Empty;
-            Email = string.Empty;
-            NationalityCountryID = default;
-            ImagePath = string.Empty;
-
-            _Mode = enMode.AddNew;
+            this.Id = -1;
+            this.NationalNumber = string.Empty;
+            this.FirstName = string.Empty;
+            this.SecondName = string.Empty;
+            this.ThirdName = string.Empty;
+            this.LastName = string.Empty;
+            this.DateOfBirth = default;
+            this.Gendor = default;
+            this.Address = string.Empty;
+            this.Phone = string.Empty;
+            this.Email = string.Empty;
+            this.NationalityCountryID = default;
+            this.ImagePath = string.Empty;
+            
+            this._Mode = enMode.AddNew;
         }
 
         private clsPerson(clsPersonDTO personDTO)
@@ -80,21 +66,21 @@ namespace DVLD_Business
             this.Email = personDTO.Email;
             this.NationalityCountryID = personDTO.NationalityCountryID;
             this.ImagePath = personDTO.ImagePath;
-            this.countryInfo = clsCountry.Find(this.NationalityCountryID);
+            this.CountryInfo = clsCountry.Find(this.NationalityCountryID);
 
-            _Mode = enMode.Update;
+            this._Mode = enMode.Update;
         }
 
-        public static clsPerson Find(int ID)
+        public static clsPerson Find(int personId)
         {
-            clsPersonDTO personDTO = clsPersonData.GetPersonInfo(ID);
+            clsPersonDTO personDTO = clsPersonData.GetPersonInfo(personId);
 
             return personDTO == null ? null : new clsPerson(personDTO);
         }
 
-        public static clsPerson Find(string NationalNumber)
+        public static clsPerson Find(string nationalNumber)
         {
-            clsPersonDTO personDTO = clsPersonData.GetPersonInfo(NationalNumber);
+            clsPersonDTO personDTO = clsPersonData.GetPersonInfo(nationalNumber);
 
             return personDTO == null ? null : new clsPerson(personDTO);
         }
@@ -138,13 +124,13 @@ namespace DVLD_Business
 
         public bool Save()
         {
-            switch (_Mode)
+            switch (this._Mode)
             {
                 case enMode.AddNew:
                     if (_AddNewPerson())
                     {
-                        _Mode = enMode.Update;
-                        countryInfo = clsCountry.Find((int)this.NationalityCountryID);
+                        this._Mode = enMode.Update;
+                        this.CountryInfo = clsCountry.Find(this.NationalityCountryID);
                         return true;
                     }
                     else
@@ -154,7 +140,7 @@ namespace DVLD_Business
                 case enMode.Update:
                     if (_UpdatePerson())
                     {
-                        countryInfo = clsCountry.Find((int)this.NationalityCountryID);
+                        this.CountryInfo = clsCountry.Find((int)this.NationalityCountryID);
                         return true;
                     }
                     else
@@ -167,27 +153,27 @@ namespace DVLD_Business
 
         public bool Delete()
         {
-            return (clsPersonData.DeletePerson((int)this.Id));
+            return (clsPersonData.DeletePerson(this.Id));
         }
 
-        public static bool Delete(int ID)
+        public static bool Delete(int personId)
         {
-            return clsPersonData.DeletePerson(ID);
+            return clsPersonData.DeletePerson(personId);
+        }
+
+        public static bool IsPersonExist(int personId)
+        {
+            return clsPersonData.IsPersonExist(personId);
+        }
+
+        public static bool IsPersonExist(string nationalNumber)
+        {
+            return clsPersonData.IsPersonExist(nationalNumber);
         }
 
         public static DataTable GetAllPeople()
         {
             return clsPersonData.GetAllPeople();
-        }
-
-        public static bool IsPersonExist(int ID)
-        {
-            return clsPersonData.IsPersonExist(ID);
-        }
-
-        public static bool IsPersonExist(string NationalNumber)
-        {
-            return clsPersonData.IsPersonExist(NationalNumber);
         }
     }
 }

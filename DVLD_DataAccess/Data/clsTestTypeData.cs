@@ -6,7 +6,7 @@ namespace DVLD_DataAccess.Data
 {
     public class clsTestTypeData
     {
-        public static clsTestTypeDTO Find(int testTypeId)
+        public static clsTestTypeDTO GetTestTypeInfo(int testTypeId)
         {
             clsTestTypeDTO testTypeDTO = null;
 
@@ -14,11 +14,11 @@ namespace DVLD_DataAccess.Data
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = "SELECT * FROM TestTypes WHERE TestTypeID = @ID";
+                    string query = "SELECT * FROM TestTypes WHERE TestTypeID = @testTypeId";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@ID", testTypeId);
+                        command.Parameters.AddWithValue("@testTypeId", testTypeId);
 
                         connection.Open();
 
@@ -57,11 +57,11 @@ namespace DVLD_DataAccess.Data
                                      TestTypeTitle = @title, 
                                      TestTypeDescription = @description, 
                                      TestTypeFees = @fees
-                                     WHERE TestTypeID = @ID;";
+                                     WHERE TestTypeID = @testTypeId;";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@ID", testTypeDTO.ID);
+                        command.Parameters.AddWithValue("@testTypeId", testTypeDTO.ID);
                         command.Parameters.AddWithValue("@title", testTypeDTO.Title);
                         command.Parameters.AddWithValue("@description", testTypeDTO.Description);
                         command.Parameters.AddWithValue("@fees", testTypeDTO.Fees);
@@ -77,18 +77,18 @@ namespace DVLD_DataAccess.Data
                 throw;
             }
 
-            return (affectedRows != 0);
+            return (affectedRows > 0);
         }
 
         public static DataTable GetAllTestTypes()
         {
-            DataTable dtTestTypesTable = null;
+            DataTable dtTestTypes = null;
 
             try
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = "SELECT * FROM TestTypes;";
+                    string query = "SELECT * FROM TestTypes ORDER BY TestTypeID;";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -98,8 +98,8 @@ namespace DVLD_DataAccess.Data
                         {
                             if (reader.HasRows)
                             {
-                                dtTestTypesTable = new DataTable();
-                                dtTestTypesTable.Load(reader);
+                                dtTestTypes = new DataTable();
+                                dtTestTypes.Load(reader);
                             }
                         }
 
@@ -111,7 +111,7 @@ namespace DVLD_DataAccess.Data
                 throw;
             }
 
-            return dtTestTypesTable;
+            return dtTestTypes;
         }
     }
 }

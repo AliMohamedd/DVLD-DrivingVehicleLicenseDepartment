@@ -7,7 +7,7 @@ namespace DVLD_DataAccess.Data
 {
     public class clsUserData
     {
-        public static clsUserDTO GetUserInfoByUserID(int iD)
+        public static clsUserDTO GetUserInfoByUserId(int userId)
         {
             clsUserDTO userDTO = null;
 
@@ -15,11 +15,11 @@ namespace DVLD_DataAccess.Data
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = "SELECT * FROM Users WHERE UserID = @userID";
+                    string query = "SELECT * FROM Users WHERE UserID = @userId";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@userID", iD);
+                        command.Parameters.AddWithValue("@userId", userId);
 
                         connection.Open();
 
@@ -29,7 +29,7 @@ namespace DVLD_DataAccess.Data
                             {
                                 userDTO = new clsUserDTO();
 
-                                userDTO.Id = iD;
+                                userDTO.Id = userId;
                                 userDTO.PersonID = (int)reader["PersonID"];
                                 userDTO.UserName = reader["UserName"].ToString();                    
                                 userDTO.HashedPassword = reader["Password"].ToString();
@@ -48,7 +48,7 @@ namespace DVLD_DataAccess.Data
             return userDTO;
         }
 
-        public static clsUserDTO GetUserInfoByPersonID(int iD)
+        public static clsUserDTO GetUserInfoByPersonId(int personId)
         {
             clsUserDTO userDTO = null;
 
@@ -60,7 +60,7 @@ namespace DVLD_DataAccess.Data
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@personId", iD);
+                        command.Parameters.AddWithValue("@personId", personId);
 
                         connection.Open();
 
@@ -71,7 +71,7 @@ namespace DVLD_DataAccess.Data
                                 userDTO = new clsUserDTO();
 
                                 userDTO.Id = (int)reader["UserID"];
-                                userDTO.PersonID = iD;
+                                userDTO.PersonID = personId;
                                 userDTO.UserName = reader["UserName"].ToString();
                                 userDTO.HashedPassword = reader["Password"].ToString();
                                 userDTO.IsActive = (bool)reader["IsActive"];
@@ -193,11 +193,12 @@ namespace DVLD_DataAccess.Data
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = @"Update Users SET UserName = @userName, 
-                                              Password = @password,
-                                              IsActive = @isActive,
-                                              IsInitiatedPass = @isInitiatedPass
-                                              WHERE UserID = @userId;";
+                    string query = @"Update Users SET
+                                     UserName = @userName, 
+                                     Password = @password,
+                                     IsActive = @isActive,
+                                     IsInitiatedPass = @isInitiatedPass
+                                     WHERE UserID = @userId;";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -219,47 +220,7 @@ namespace DVLD_DataAccess.Data
                 throw;
             }
 
-            return (affectedRows != 0);
-        }
-
-        public static DataTable GetAllUsers()
-        {
-            DataTable dtUsersTable = null;
-
-            try
-            {
-                using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
-                {
-                    string query =
-                                 @"SELECT Users.UserID, Users.PersonID,
-                                   CONCAT_WS(' ',People.FirstName, People.SecondName,
-                                   People.ThirdName, People.LastName) AS FullName,
-                                   Users.UserName, Users.IsActive
-                                   FROM            People INNER JOIN
-                                   Users ON People.PersonID = Users.PersonID";
-
-                    using (SqlCommand command = new SqlCommand(query, connection))
-                    {
-                        connection.Open();
-
-                        using (SqlDataReader reader = command.ExecuteReader())
-                        {
-                            if (reader.HasRows)
-                            {
-                                dtUsersTable = new DataTable();
-                                dtUsersTable.Load(reader);
-                            }
-                        }
-
-                    }
-                }
-            }
-            catch
-            {
-                throw;
-            }
-
-            return dtUsersTable;
+            return (affectedRows > 0);
         }
 
         public static bool DeleteUser(int userId)
@@ -270,7 +231,7 @@ namespace DVLD_DataAccess.Data
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = "DELETE FROM Users WHERE UserID = @userID";
+                    string query = "DELETE Users WHERE UserID = @userID";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -282,12 +243,12 @@ namespace DVLD_DataAccess.Data
                     }
                 }
             }
-            catch
+            catch (SqlException ex)
             {
-                throw;
+                if (ex.Number == 547) return false;
             }
 
-            return (affectedRows != 0);
+            return (affectedRows > 0);
         }
 
         public static bool IsUserExist(int userId)
@@ -298,7 +259,7 @@ namespace DVLD_DataAccess.Data
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = "SELECT * FROM Users WHERE UserID = @userId";
+                    string query = "SELECT FOUND = 1 FROM Users WHERE UserID = @userId";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -326,7 +287,7 @@ namespace DVLD_DataAccess.Data
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = "SELECT * FROM Users WHERE UserName = @userName";
+                    string query = "SELECT FOUND = 1 FROM Users WHERE UserName = @userName";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -346,7 +307,7 @@ namespace DVLD_DataAccess.Data
             return !(result == null);
         }
 
-        public static bool IsUserExistForPersonID(int personId)
+        public static bool IsUserExistForPersonId(int personId)
         {
             object result = null;
 
@@ -354,7 +315,7 @@ namespace DVLD_DataAccess.Data
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = "SELECT * FROM Users WHERE PersonID = @personId";
+                    string query = "SELECT FOUND = 1 FROM Users WHERE PersonID = @personId";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -377,7 +338,7 @@ namespace DVLD_DataAccess.Data
         public static bool ChangePassword(int userId, string oldHashedPassword,
             string newHashedPassword)
         {
-            int rowsAffected = 0;
+            int affectedRows = 0;
 
             try
             {
@@ -396,7 +357,7 @@ namespace DVLD_DataAccess.Data
 
                         connection.Open();
 
-                        rowsAffected = command.ExecuteNonQuery();
+                        affectedRows = command.ExecuteNonQuery();
                     }
                 }
             }
@@ -405,12 +366,12 @@ namespace DVLD_DataAccess.Data
                 throw;
             }
 
-            return (rowsAffected != 0);
+            return (affectedRows > 0);
         }
 
         public static bool DeActivateUser(string userName)
         {
-            int rowsAffected = 0;
+            int affectedRows = 0;
 
             try
             {
@@ -426,7 +387,7 @@ namespace DVLD_DataAccess.Data
 
                         connection.Open();
 
-                        rowsAffected = command.ExecuteNonQuery();
+                        affectedRows = command.ExecuteNonQuery();
                     }
                 }
             }
@@ -435,7 +396,47 @@ namespace DVLD_DataAccess.Data
                 throw;
             }
 
-            return (rowsAffected != 0);
+            return (affectedRows > 0);
+        }
+
+        public static DataTable GetAllUsers()
+        {
+            DataTable dtUsers = null;
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
+                {
+                    string query =
+                                 @"SELECT Users.UserID, Users.PersonID,
+                                   CONCAT_WS(' ',People.FirstName, People.SecondName,
+                                   People.ThirdName, People.LastName) AS FullName,
+                                   Users.UserName, Users.IsActive
+                                   FROM            People INNER JOIN
+                                   Users ON People.PersonID = Users.PersonID";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        connection.Open();
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.HasRows)
+                            {
+                                dtUsers = new DataTable();
+                                dtUsers.Load(reader);
+                            }
+                        }
+
+                    }
+                }
+            }
+            catch
+            {
+                throw;
+            }
+
+            return dtUsers;
         }
     }
 }

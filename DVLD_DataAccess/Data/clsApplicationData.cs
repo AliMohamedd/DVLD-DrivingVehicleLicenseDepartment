@@ -7,7 +7,7 @@ namespace DVLD_DataAccess.Data
 {
     public class clsApplicationData
     {
-        public static clsApplicationDTO GetApplicationInfoByID(int iD)
+        public static clsApplicationDTO GetApplicationInfo(int applicationId)
         {
             clsApplicationDTO applicationDTO = null;
 
@@ -15,11 +15,11 @@ namespace DVLD_DataAccess.Data
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = "SELECT * FROM Applications WHERE ApplicationID = @ID";
+                    string query = "SELECT * FROM Applications WHERE ApplicationID = @applicationId";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@ID", iD);
+                        command.Parameters.AddWithValue("@applicationId", applicationId);
 
                         connection.Open();
 
@@ -29,7 +29,7 @@ namespace DVLD_DataAccess.Data
                             {
                                 applicationDTO = new clsApplicationDTO();
 
-                                applicationDTO.Id = iD;
+                                applicationDTO.Id = applicationId;
                                 applicationDTO.ApplicantPersonId = (int)reader["ApplicantPersonID"];
                                 applicationDTO.ApplicationDate = (DateTime)reader["ApplicationDate"];
                                 applicationDTO.ApplicationTypeId = (int)reader["ApplicationTypeID"];
@@ -103,8 +103,8 @@ namespace DVLD_DataAccess.Data
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = @"Update Applications
-                                     SET ApplicantPersonID = @applicantPersonId,
+                    string query = @"Update Applications SET
+                                     ApplicantPersonID = @applicantPersonId,
                                      ApplicationDate = @applicationDate,
                                      ApplicationTypeID = @applicationTypeId,
                                      ApplicationStatus = @applicationStatus,
@@ -138,7 +138,7 @@ namespace DVLD_DataAccess.Data
             return (affectedRows > 0);
         }
 
-        public static bool DeleteApplication(int iD)
+        public static bool DeleteApplication(int applicationId)
         {
             int affectedRows = 0;
 
@@ -146,11 +146,11 @@ namespace DVLD_DataAccess.Data
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = "DELETE FROM Applications WHERE ApplicationID = @ID";
+                    string query = "DELETE Applications WHERE ApplicationID = @applicationId";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@ID", iD);
+                        command.Parameters.AddWithValue("@applicationId", applicationId);
 
                         connection.Open();
 
@@ -166,7 +166,7 @@ namespace DVLD_DataAccess.Data
             return (affectedRows > 0);
         }
 
-        public static bool IsApplicationExist(int iD)
+        public static bool IsApplicationExist(int applicationId)
         {
             object result = null;
 
@@ -174,11 +174,12 @@ namespace DVLD_DataAccess.Data
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = "SELECT FOUND = 1 FROM Applications WHERE ApplicationID = @ID";
+                    string query = @"SELECT FOUND = 1 FROM Applications 
+                                     WHERE ApplicationID = @applicationId";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@ID", iD);
+                        command.Parameters.AddWithValue("@applicationId", applicationId);
 
                         connection.Open();
 
@@ -285,8 +286,8 @@ namespace DVLD_DataAccess.Data
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = @"Update  Applications  
-                                     SET ApplicationStatus = @applicationStatus, 
+                    string query = @"Update Applications SET
+                                     ApplicationStatus = @applicationStatus, 
                                      LastStatusDate = @lastStatusDate
                                      WHERE ApplicationID = @applicationId;";
 

@@ -298,7 +298,7 @@ namespace DVLD_Presentation.Users
                 return;
 
             _DeletedUser = 
-                clsUser.FindByUserID((int)dgvUsers.CurrentRow.Cells["UserID"].Value);
+                clsUser.FindByUserId((int)dgvUsers.CurrentRow.Cells["UserID"].Value);
             if (_DeletedUser != null)
             {
                 if (_DeletedUser.Delete())

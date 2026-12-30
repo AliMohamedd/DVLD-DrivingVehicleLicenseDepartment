@@ -32,7 +32,7 @@ namespace DVLD_Presentation.Users
 
             _ResetDefualtValues();
 
-            _User = clsUser.FindByUserID(_UserID);
+            _User = clsUser.FindByUserId(_UserID);
 
             if (_User == null)
             {

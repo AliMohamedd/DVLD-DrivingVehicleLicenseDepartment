@@ -6,7 +6,7 @@ namespace DVLD_DataAccess.Data
 {
     public class clsCountryData
     {
-        public static clsCountryDTO Find(int iD)
+        public static clsCountryDTO GetCountryInfo(int countryId)
         {
             clsCountryDTO countryDTO = null;
 
@@ -14,11 +14,11 @@ namespace DVLD_DataAccess.Data
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = "SELECT * FROM Countries WHERE CountryID = @countryID";
+                    string query = "SELECT * FROM Countries WHERE CountryID = @countryId";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@countryID", iD);
+                        command.Parameters.AddWithValue("@countryId", countryId);
 
                         connection.Open();
 
@@ -43,7 +43,7 @@ namespace DVLD_DataAccess.Data
             }
         }
 
-        public static clsCountryDTO Find(string countryName)
+        public static clsCountryDTO GetCountryInfo(string countryName)
         {
             clsCountryDTO countryDTO = null;
 
@@ -88,7 +88,7 @@ namespace DVLD_DataAccess.Data
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = "SELECT * FROM Countries;";
+                    string query = "SELECT * FROM Countries ORDER BY CountryName;";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {

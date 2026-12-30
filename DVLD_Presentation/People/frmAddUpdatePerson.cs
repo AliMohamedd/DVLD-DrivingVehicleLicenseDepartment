@@ -129,7 +129,7 @@ namespace DVLD_Presentation.People
 
             tbPhone.Text = _Person.Phone;
             tbEmail.Text = _Person.Email;
-            cbCountry.SelectedIndex = (byte)_Person.NationalityCountryID - 1;
+            cbCountry.SelectedIndex = cbCountry.FindString(_Person.CountryInfo.CountryName);
             tbAddress.Text = _Person.Address;
             pbPersonImage.ImageLocation = _Person.ImagePath;
 
@@ -405,7 +405,7 @@ namespace DVLD_Presentation.People
 
         private void _FillPersonData()
         {
-            int NationalityCountryID = (int)clsCountry.Find(cbCountry.Text.Trim()).Id;
+            int NationalityCountryID = clsCountry.Find(cbCountry.Text.Trim()).Id;
 
             _Person.FirstName = tbFirstName.Text.Trim();
             _Person.SecondName = tbSecondName.Text.Trim();

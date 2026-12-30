@@ -17,9 +17,9 @@ namespace DVLD_Business
             this.Fees = applicationTypeDTO.Fees;
         }
 
-        public static clsApplicationType Find(int ID)
+        public static clsApplicationType Find(int applicationTypeId)
         {
-            clsApplicationTypeDTO applicationTypeDTO = clsApplicationTypeData.Find(ID);
+            clsApplicationTypeDTO applicationTypeDTO = clsApplicationTypeData.GetApplicationTypeInfo(applicationTypeId);
 
             return (applicationTypeDTO == null) ? null : new clsApplicationType(applicationTypeDTO);
         }
@@ -39,7 +39,7 @@ namespace DVLD_Business
         {
             clsApplicationTypeDTO applicationTypeDTO = _ToDTO();
 
-            return (clsApplicationTypeData.Update(applicationTypeDTO));
+            return (clsApplicationTypeData.UpdateApplicationType(applicationTypeDTO));
         }
 
         public bool Save()

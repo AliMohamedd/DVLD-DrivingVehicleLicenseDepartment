@@ -20,7 +20,7 @@ namespace DVLD_Presentation.Users.Controls
 
         public void LoadUserInfo(int UserID)
         {
-            _User = clsUser.FindByUserID(UserID);
+            _User = clsUser.FindByUserId(UserID);
 
             if (_User == null)
             {

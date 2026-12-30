@@ -1,6 +1,7 @@
 ﻿using DVLD_DataAccess.Data;
 using DVLD_DataAccess.DTOs;
 using System;
+using System.Data;
 
 namespace DVLD_Business
 {
@@ -56,7 +57,7 @@ namespace DVLD_Business
             this.PaidFees = 0;
             this.CreatedByUserId = -1;
 
-            _Mode = enMode.AddNew;
+            this._Mode = enMode.AddNew;
         }
 
         private clsApplication(clsApplicationDTO applicationDTO)
@@ -71,14 +72,14 @@ namespace DVLD_Business
             this.LastStatusDate = applicationDTO.LastStatusDate;
             this.PaidFees = applicationDTO.PaidFees;
             this.CreatedByUserId = applicationDTO.CreatedByUserId;
-            this.CreatedByUserInfo = clsUser.FindByUserID(this.CreatedByUserId);
+            this.CreatedByUserInfo = clsUser.FindByUserId(this.CreatedByUserId);
 
-            _Mode = enMode.Update;
+            this._Mode = enMode.Update;
         }
 
-        public static clsApplication FindBaseApplication(int iD)
+        public static clsApplication FindBaseApplication(int applicationId)
         {
-            clsApplicationDTO applicationDTO = clsApplicationData.GetApplicationInfoByID(iD);
+            clsApplicationDTO applicationDTO = clsApplicationData.GetApplicationInfo(applicationId);
 
             return applicationDTO == null ? null : new clsApplication(applicationDTO);
         }
@@ -129,16 +130,16 @@ namespace DVLD_Business
 
         public bool Save()
         {
-            switch (_Mode)
+            switch (this._Mode)
             {
                 case enMode.AddNew:
                     if (_AddNewApplication())
                     {
-                        _Mode = enMode.Update;
+                        this._Mode = enMode.Update;
 
                         this.ApplicantPersonInfo = clsPerson.Find(this.ApplicantPersonId);
                         this.ApplicationTypeInfo = clsApplicationType.Find(this.ApplicationTypeId);
-                        this.CreatedByUserInfo = clsUser.FindByUserID(this.CreatedByUserId);
+                        this.CreatedByUserInfo = clsUser.FindByUserId(this.CreatedByUserId);
 
                         return true;
                     }
@@ -152,7 +153,7 @@ namespace DVLD_Business
                     {
                         this.ApplicantPersonInfo = clsPerson.Find(this.ApplicantPersonId);
                         this.ApplicationTypeInfo = clsApplicationType.Find(this.ApplicationTypeId);
-                        this.CreatedByUserInfo = clsUser.FindByUserID(this.CreatedByUserId);
+                        this.CreatedByUserInfo = clsUser.FindByUserId(this.CreatedByUserId);
 
                         return true;
                     }
@@ -200,6 +201,11 @@ namespace DVLD_Business
         {
             return clsApplicationData.GetActiveApplicationIdForLicenseClass(personId,
                 (int)applicationTypeId, licenseClassId);
+        }
+
+        public static DataTable GetAllApplications()
+        {
+            return clsApplicationData.GetAllApplications();
         }
     }
 }

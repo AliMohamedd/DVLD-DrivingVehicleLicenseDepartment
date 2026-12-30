@@ -6,7 +6,7 @@ namespace DVLD_DataAccess.Data
 {
     public class clsApplicationTypeData
     {
-        public static clsApplicationTypeDTO Find(int applicationTypeId)
+        public static clsApplicationTypeDTO GetApplicationTypeInfo(int applicationTypeId)
         {
             clsApplicationTypeDTO applicationTypeDTO = null;
 
@@ -44,7 +44,7 @@ namespace DVLD_DataAccess.Data
             return applicationTypeDTO;
         }
 
-        public static bool Update(clsApplicationTypeDTO applicationTypeDTO)
+        public static bool UpdateApplicationType(clsApplicationTypeDTO applicationTypeDTO)
         {
             int affectedRows = 0;
 
@@ -53,13 +53,14 @@ namespace DVLD_DataAccess.Data
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
                     string query = @"Update ApplicationTypes SET 
-                             ApplicationTypeTitle = @title,
-                             ApplicationFees = @fees
-                             WHERE ApplicationTypeID = @ID;";
+                                     ApplicationTypeTitle = @title,
+                                     ApplicationFees = @fees
+                                     WHERE ApplicationTypeID = @applicationTypeId;";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@ID", applicationTypeDTO.ID);
+                        command.Parameters.AddWithValue("@applicationTypeId",
+                            applicationTypeDTO.ID);
                         command.Parameters.AddWithValue("@title", applicationTypeDTO.Title);
                         command.Parameters.AddWithValue("@fees", applicationTypeDTO.Fees);
 
@@ -74,18 +75,18 @@ namespace DVLD_DataAccess.Data
                 throw;
             }
 
-            return (affectedRows != 0);
+            return (affectedRows > 0);
         }
 
         public static DataTable GetAllApplicationTypes()
         {
-            DataTable ApplicationTypesTable = null;
+            DataTable dtApplicationTypes = null;
 
             try
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = "SELECT * FROM ApplicationTypes;";
+                    string query = "SELECT * FROM ApplicationTypes ORDER BY ApplicationTypeTitle;";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -95,8 +96,8 @@ namespace DVLD_DataAccess.Data
                         {
                             if (reader.HasRows)
                             {
-                                ApplicationTypesTable = new DataTable();
-                                ApplicationTypesTable.Load(reader);
+                                dtApplicationTypes = new DataTable();
+                                dtApplicationTypes.Load(reader);
                             }
                         }
 
@@ -108,7 +109,7 @@ namespace DVLD_DataAccess.Data
                 throw;
             }
 
-            return ApplicationTypesTable;
+            return dtApplicationTypes;
         }
     }
 }

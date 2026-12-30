@@ -7,7 +7,7 @@ namespace DVLD_DataAccess.Data
 {
     public class clsPersonData
     {
-        public static clsPersonDTO GetPersonInfo(int iD)
+        public static clsPersonDTO GetPersonInfo(int personId)
         {
             clsPersonDTO personDTO = null;
 
@@ -15,11 +15,11 @@ namespace DVLD_DataAccess.Data
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = "SELECT * FROM People WHERE PersonID = @PersonID";
+                    string query = "SELECT * FROM People WHERE PersonID = @personId";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@PersonID", iD);
+                        command.Parameters.AddWithValue("@personId", personId);
 
                         connection.Open();
 
@@ -29,7 +29,7 @@ namespace DVLD_DataAccess.Data
                             {
                                 personDTO = new clsPersonDTO();
 
-                                personDTO.Id = iD;
+                                personDTO.Id = personId;
                                 personDTO.NationalNumber = reader["NationalNo"].ToString();
                                 personDTO.FirstName = reader["FirstName"].ToString();
                                 personDTO.SecondName = reader["SecondName"].ToString();
@@ -77,11 +77,11 @@ namespace DVLD_DataAccess.Data
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = "SELECT * FROM People WHERE NationalNo = @NationalNumber";
+                    string query = "SELECT * FROM People WHERE NationalNo = @nationalNo";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@NationalNumber", nationalNumber);
+                        command.Parameters.AddWithValue("@nationalNo", nationalNumber);
 
                         connection.Open();
 
@@ -212,12 +212,12 @@ namespace DVLD_DataAccess.Data
                                      Email = @email,
                                      NationalityCountryID = @nationalityCountryID,
                                      ImagePath = @imagePath
-                                     WHERE PersonID = @PersonID;";
+                                     WHERE PersonID = @personId;";
 
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@PersonID", personDTO.Id);
+                        command.Parameters.AddWithValue("@personId", personDTO.Id);
                         command.Parameters.AddWithValue("@nationalNumber", personDTO.NationalNumber);
                         command.Parameters.AddWithValue("@firstName", personDTO.FirstName);
                         command.Parameters.AddWithValue("@secondName", personDTO.SecondName);
@@ -254,10 +254,10 @@ namespace DVLD_DataAccess.Data
                 throw;
             }
 
-            return (affectedRows != 0);
+            return (affectedRows > 0);
         }
 
-        public static bool DeletePerson(int iD)
+        public static bool DeletePerson(int personId)
         {
             int affectedRows = 0;
 
@@ -265,11 +265,11 @@ namespace DVLD_DataAccess.Data
             {
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
-                    string query = "DELETE FROM People WHERE PersonID = @ID";
+                    string query = "DELETE People WHERE PersonID = @ID";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@ID", iD);
+                        command.Parameters.AddWithValue("@ID", personId);
 
                         connection.Open();
 
@@ -282,7 +282,63 @@ namespace DVLD_DataAccess.Data
                 if (ex.Number == 547) return false;
             }
 
-            return (affectedRows != 0);
+            return (affectedRows > 0);
+        }
+
+        public static bool IsPersonExist(int personId)
+        {
+            object result = null;
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
+                {
+                    string query = "SELECT FOUND = 1 FROM People WHERE PersonID = @personId";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@personId", personId);
+
+                        connection.Open();
+
+                        result = command.ExecuteScalar();
+                    }
+                }
+            }
+            catch
+            {
+                throw;
+            }
+
+            return !(result == null);
+        }
+
+        public static bool IsPersonExist(string nationalNumber)
+        {
+            object result = null;
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
+                {
+                    string query = "SELECT FOUND = 1 FROM People WHERE NationalNo = @nationalNo";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@nationalNo", nationalNumber);
+
+                        connection.Open();
+
+                        result = command.ExecuteScalar();
+                    }
+                }
+            }
+            catch
+            {
+                throw;
+            }
+
+            return !(result == null);
         }
 
         public static DataTable GetAllPeople()
@@ -294,20 +350,18 @@ namespace DVLD_DataAccess.Data
                 using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
                 {
                     string query =
-                                 @"SELECT People.PersonID, People.NationalNo,
-                                 People.FirstName, People.SecondName, People.ThirdName, People.LastName,
-			                     People.DateOfBirth, People.Gendor,  
-			           	         CASE
-                                     WHEN People.Gendor = 0 THEN 'Male'
-                                 
+                                 @"SELECT P.PersonID, P.NationalNo, P.FirstName, P.SecondName,
+                                   P.ThirdName, P.LastName, P.DateOfBirth, P.Gendor,  
+			           	           CASE
+                                     WHEN P.Gendor = 0 THEN 'Male'
                                      ELSE 'Female'
-                                 
-                                 END as GendorCaption ,
-			                     People.Address, People.Phone, People.Email, 
-                                 People.NationalityCountryID, Countries.CountryName, People.ImagePath
-                                 FROM            People INNER JOIN
-                                             Countries ON People.NationalityCountryID = Countries.CountryID
-                                 ORDER BY People.FirstName ";
+                                   END as GendorCaption ,
+			                       P.Address, P.Phone, P.Email, P.NationalityCountryID,
+                                   C.CountryName, P.ImagePath
+                                   FROM People P
+                                   INNER JOIN Countries C
+                                   ON P.NationalityCountryID = C.CountryID
+                                   ORDER BY P.FirstName ";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -331,62 +385,6 @@ namespace DVLD_DataAccess.Data
             }
 
             return dtPeople;
-        }
-
-        public static bool IsPersonExist(int iD)
-        {
-            object result = null;
-
-            try
-            {
-                using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
-                {
-                    string query = "SELECT * FROM People WHERE PersonID = @PersonID";
-
-                    using (SqlCommand command = new SqlCommand(query, connection))
-                    {
-                        command.Parameters.AddWithValue("@PersonID", iD);
-
-                        connection.Open();
-
-                        result = command.ExecuteScalar();
-                    }
-                }
-            }
-            catch
-            {
-                throw;
-            }
-
-            return !(result == null);
-        }
-
-        public static bool IsPersonExist(string nationalNo)
-        {
-            object result = null;
-
-            try
-            {
-                using (SqlConnection connection = new SqlConnection(clsSettings.connectionString))
-                {
-                    string query = "SELECT * FROM People WHERE NationalNo = @nationalNo";
-
-                    using (SqlCommand command = new SqlCommand(query, connection))
-                    {
-                        command.Parameters.AddWithValue("@nationalNo", nationalNo);
-
-                        connection.Open();
-
-                        result = command.ExecuteScalar();
-                    }
-                }
-            }
-            catch
-            {
-                throw;
-            }
-
-            return !(result == null);
         }
     }
 }

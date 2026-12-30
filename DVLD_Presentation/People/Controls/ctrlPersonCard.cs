@@ -94,7 +94,7 @@ namespace DVLD_Presentation.People.Controls
             lblAddressValue.Text = _Person.Address;
             lblDateOfBirthValue.Text = clsFormat.StringDate(_Person.DateOfBirth);
             lblPhoneValue.Text = _Person.Phone;
-            lblCountryValue.Text = _Person.countryInfo.CountryName;
+            lblCountryValue.Text = _Person.CountryInfo.CountryName;
 
             _LoadPersonImage();
 
